@@ -12,63 +12,63 @@
     <style>
       :root {
         color-scheme: dark;
-        --bg: #060b16;
+        --bg: #05080f;
         --surface: #0d1626;
         --surface2: #142238;
         --text: #f2f6fc;
         --dim: #b8c9dd;
         --border: #263a5e;
         --accent: #f5b301;
-        --on-accent: #131a08;
-        --blue: #3b82f6;
         --sky: #7dd3fc;
         --good: #22c55e;
         --bad: #f87171;
-        --bad-bg: #7e2a2d;
         --warn: #f59e0b;
-        --sidebar: #04070f;
         --radius: 10px;
       }
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; }
       body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--text);
+        margin: 0; background: var(--bg); color: var(--text);
         font-family: "Barlow", system-ui, sans-serif;
         font-variant-numeric: tabular-nums;
-        padding-bottom: max(env(safe-area-inset-bottom, 0px), 0px);
+        padding-bottom: 34px;
       }
       h1, h2, h3, .display { font-family: "Barlow Condensed", "Barlow", system-ui, sans-serif; letter-spacing: .02em; }
       .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
       a { color: var(--sky); }
       p { line-height: 1.45; }
-      .shell { display: flex; min-height: 100vh; }
-      nav.side {
-        width: 218px; flex: 0 0 218px; background: var(--sidebar);
-        border-right: 3px solid #02040a; padding: 16px 12px;
-        position: sticky; top: 0; height: 100vh; overflow-y: auto;
+
+      /* ---------- sticky top nav (mirrors main desk) ---------- */
+      header.topbar {
+        position: sticky; top: 0; z-index: 60;
+        background: rgba(4,7,15,.96); border-bottom: 3px solid #02040a;
+        backdrop-filter: blur(6px);
       }
-      nav.side .brand { font-family: "Barlow Condensed", sans-serif; font-size: 27px; font-weight: 700; line-height: 1.05; text-transform: uppercase; }
-      nav.side .brand span { color: var(--accent); }
-      nav.side .sub { color: var(--dim); font-size: 12.5px; margin-top: 4px; line-height: 1.35; }
-      .navlist { display: flex; flex-direction: column; gap: 4px; margin-top: 18px; }
-      a.navlink {
-        display: flex; align-items: center; gap: 8px; padding: 8px 10px; min-height: 2.25rem;
-        border-radius: 8px; color: #e8effa; text-decoration: none; font-weight: 600; font-size: 15px;
+      .topbar-in { max-width: 1240px; margin: 0 auto; padding: 8px 18px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+      .brand { font-family: "Barlow Condensed", sans-serif; font-size: 26px; font-weight: 700; text-transform: uppercase; line-height: 1; white-space: nowrap; }
+      .brand span { color: var(--accent); }
+      .brand small { display: block; font-family: "Barlow", sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: .14em; color: var(--dim); text-transform: uppercase; margin-top: 2px; }
+      nav.sections { display: flex; gap: 2px; flex-wrap: wrap; margin-left: 6px; }
+      nav.sections a {
+        color: #e8effa; text-decoration: none; font-weight: 600; font-size: 14.5px;
+        padding: 7px 10px; border-radius: 8px; min-height: 2.25rem; display: inline-flex; align-items: center;
       }
-      a.navlink:hover, a.navlink:focus-visible { background: var(--surface2); color: var(--accent); }
-      a.navlink .cnt { margin-left: auto; font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--dim); }
-      .sidefoot { margin-top: 22px; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); font-size: 12.5px; color: var(--dim); line-height: 1.45; }
-      main { flex: 1 1 auto; min-width: 0; padding: 22px 26px 60px; max-width: 1060px; }
-      section { margin-bottom: 38px; scroll-margin-top: 14px; }
-      h2.sec {
-        font-size: 27px; font-weight: 700; text-transform: uppercase; margin: 0 0 4px;
-        display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
-      }
+      nav.sections a:hover, nav.sections a:focus-visible { background: var(--surface2); color: var(--accent); }
+      nav.sections a .gh { font-size: 10px; color: var(--accent); border: 1px solid rgba(245,179,1,.5); border-radius: 4px; padding: 0 4px; margin-left: 5px; letter-spacing: .06em; }
+      .clockbox { margin-left: auto; text-align: right; }
+      .clockbox .et { font-family: "IBM Plex Mono", monospace; font-size: 17px; font-weight: 700; }
+      .clockbox .sess { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+      .sess.on { color: #4ade80; } .sess.off { color: var(--warn); }
+
+      main { max-width: 1240px; margin: 0 auto; padding: 20px 18px 40px; }
+      section { margin-bottom: 40px; scroll-margin-top: 86px; }
+      h2.sec { font-size: 28px; font-weight: 700; text-transform: uppercase; margin: 0 0 4px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
       h2.sec .tag { font-family: "Barlow", sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .08em; }
-      .secsub { color: var(--dim); font-size: 14.5px; margin: 0 0 14px; max-width: 72ch; }
-      .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; }
+      .secsub { color: var(--dim); font-size: 14.5px; margin: 0 0 14px; max-width: 78ch; }
+      .src { font-size: 12px; color: var(--dim); }
+      .src b { color: var(--sky); font-weight: 700; }
+
+      .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
       .tile { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 13px; }
       .tile .k { font-size: 11.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--dim); }
       .tile .v { font-family: "Barlow Condensed", sans-serif; font-size: 31px; font-weight: 700; line-height: 1.1; margin-top: 2px; }
@@ -100,67 +100,368 @@
       .caveat { border: 1px solid rgba(245,158,11,.55); background: rgba(245,158,11,.08); border-radius: var(--radius); padding: 12px 15px; font-size: 14.5px; line-height: 1.45; }
       .caveat strong { color: #fbbf24; }
       .honest { border-left: 4px solid var(--accent); background: var(--surface); padding: 12px 16px; border-radius: 0 var(--radius) var(--radius) 0; font-size: 15px; line-height: 1.5; }
-      footer { color: var(--dim); font-size: 13px; line-height: 1.55; border-top: 1px solid var(--border); padding-top: 16px; max-width: 78ch; }
+      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      @media (max-width: 820px) { .grid2 { grid-template-columns: 1fr; } }
       .sym { font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 14.5px; white-space: nowrap; }
       .sname { color: var(--dim); font-size: 12.5px; }
-      @media (max-width: 860px) {
-        .shell { flex-direction: column; }
-        nav.side { width: 100%; flex: none; height: auto; position: static; border-right: none; border-bottom: 3px solid #02040a; }
-        .navlist { flex-direction: row; flex-wrap: wrap; }
-        a.navlink { font-size: 14px; padding: 7px 9px; }
-        .sidefoot { display: none; }
-        main { padding: 18px 14px 50px; }
+      footer { color: var(--dim); font-size: 13px; line-height: 1.55; border-top: 1px solid var(--border); padding-top: 16px; max-width: 82ch; }
+
+      /* ---------- THE FLOOR ---------- */
+      .floor {
+        position: relative; border: 1px solid #39448f; border-radius: 14px; overflow: hidden;
+        background:
+          linear-gradient(180deg, #262e63 0, #1d2450 118px, #181e45 119px, #141a3d 100%);
+        box-shadow: 0 0 0 4px #0a0e28, 0 18px 50px rgba(0,0,0,.55);
+        transition: filter .8s ease;
+      }
+      .floor.night { filter: brightness(.62) saturate(.8); }
+      .floor .wallstrip {
+        height: 8px;
+        background: repeating-linear-gradient(90deg, #7dd3fc 0 46px, #f5b301 46px 60px, #3b82f6 60px 106px);
+        opacity: .75;
+      }
+      .wallchart-zone { display: flex; align-items: stretch; gap: 10px; padding: 12px 14px 4px; }
+      .banner {
+        flex: 0 0 44px; display: flex; flex-direction: column; align-items: center; gap: 4px;
+        background: linear-gradient(180deg, #2c3877, #1a2150); border: 1px solid #46539e; border-radius: 6px 6px 14px 14px;
+        color: var(--accent); font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 19px; padding: 8px 0 12px;
+      }
+      .banner small { font-size: 8.5px; letter-spacing: .18em; color: #aab8ff; writing-mode: vertical-rl; }
+      .plant { flex: 0 0 30px; display: flex; align-items: flex-end; justify-content: center; }
+      .wallchart {
+        flex: 1 1 auto; min-width: 0; background: #070d1f; border: 2px solid #46539e; border-radius: 8px;
+        padding: 8px 10px 6px; box-shadow: inset 0 0 24px rgba(59,130,246,.18);
+      }
+      .wc-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .wc-head .symname { font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 14px; }
+      .wc-head .lastpx { font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 15px; color: #4ade80; }
+      .wc-tabs { margin-left: auto; display: flex; gap: 4px; }
+      .wc-tabs button {
+        background: var(--surface2); color: var(--dim); border: 1px solid var(--border); border-radius: 6px;
+        font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 700; padding: 4px 9px; cursor: pointer; min-height: 1.9rem;
+      }
+      .wc-tabs button[aria-pressed="true"] { background: var(--accent); color: #131a08; border-color: var(--accent); }
+      #wallCanvas { width: 100%; height: 168px; display: block; margin-top: 6px; }
+      .wc-foot { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 11px; color: var(--dim); margin-top: 4px; }
+      .floor-tagline { text-align: center; font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .22em; color: #8fa3ff; padding: 2px 0 0; text-transform: uppercase; }
+      .skyline { position: relative; height: 26px; overflow: hidden; }
+      .jet {
+        position: absolute; top: 4px; left: -260px; display: flex; align-items: center; gap: 7px;
+        animation: flyby 46s linear infinite; animation-delay: 6s; white-space: nowrap;
+      }
+      .jet .plane { color: #cfe4ff; font-size: 15px; transform: scaleX(-1); display: inline-block; }
+      .jet .jlabel { font-family: "IBM Plex Mono", monospace; font-size: 10px; color: #0b1026; background: #cfe4ff; border-radius: 4px; padding: 1px 6px; font-weight: 700; }
+      @keyframes flyby { 0% { left: -260px; } 12% { left: 104%; } 100% { left: 104%; } }
+
+      .desks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 12px 14px 6px; }
+      .desk {
+        background: linear-gradient(180deg, #2a3468, #202757);
+        border: 1px solid #46539e; border-radius: 10px; padding: 9px 10px 8px;
+        cursor: pointer; position: relative; text-align: left; color: var(--text); font-family: inherit;
+        transition: outline-color .15s; outline: 2px solid transparent; width: 100%;
+      }
+      .desk:hover, .desk:focus-visible { outline-color: var(--sky); }
+      .desk[aria-pressed="true"] { outline-color: var(--accent); }
+      .desk .mons { display: flex; gap: 5px; justify-content: center; }
+      .desk .mon { background: #05080f; border: 1px solid #5563ad; border-radius: 4px; padding: 2px; }
+      .desk .mon canvas { display: block; width: 64px; height: 30px; }
+      .desk .mon.wide canvas { width: 92px; }
+      .desk .plate {
+        margin-top: 7px; display: flex; align-items: center; gap: 8px;
+      }
+      .desk .plate .nm { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 17px; letter-spacing: .06em; }
+      .desk .plate .who { font-size: 11px; color: #aab8ff; }
+      .desk .plate .st { margin-left: auto; font-size: 10px; font-weight: 700; letter-spacing: .07em; padding: 1px 7px; border-radius: 999px; text-transform: uppercase; }
+      .st.run { background: rgba(34,197,94,.2); color: #4ade80; }
+      .st.idle { background: rgba(245,158,11,.18); color: #fbbf24; }
+      .st.owed { background: rgba(248,113,113,.16); color: #fca5a5; }
+      .bot { position: absolute; right: 10px; top: 8px; width: 18px; text-align: center; animation: bob 2.6s ease-in-out infinite; }
+      .bot .head { width: 16px; height: 13px; border-radius: 4px; margin: 0 auto; border: 1px solid rgba(0,0,0,.45); position: relative; }
+      .bot .head::after { content: ""; position: absolute; left: 3px; right: 3px; top: 5px; height: 3px; border-radius: 2px; background: rgba(5,8,15,.75); }
+      .bot .body { width: 12px; height: 8px; border-radius: 3px; margin: 1px auto 0; border: 1px solid rgba(0,0,0,.45); }
+      @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+      .lounge { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 2px 14px 10px; flex-wrap: wrap; }
+      .couch { display: flex; gap: 5px; align-items: flex-end; }
+      .couch .seat { width: 44px; height: 22px; background: #6d4c41; border: 1px solid #4e342e; border-radius: 6px 6px 3px 3px; position: relative; }
+      .couch .seat::before { content: ""; position: absolute; left: 4px; right: 4px; top: -8px; height: 10px; background: #795548; border: 1px solid #4e342e; border-radius: 5px 5px 0 0; }
+      .cornerbox { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; color: #aab8ff; border: 1px dashed #46539e; border-radius: 8px; padding: 6px 10px; background: rgba(7,13,31,.55); }
+      .cornerbox b { color: var(--accent); }
+      .gatesboard { margin: 0 14px 10px; background: #070d1f; border: 1px solid #46539e; border-radius: 8px; padding: 8px 12px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+      .gatesboard .gb-t { font-family: "Barlow Condensed", sans-serif; font-weight: 700; letter-spacing: .08em; font-size: 15px; color: #8fa3ff; }
+      .gatesboard .gb { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; }
+      .tapewrap { border-top: 2px solid #46539e; background: #04060f; overflow: hidden; height: 32px; display: flex; align-items: center; }
+      .tape { display: inline-flex; gap: 34px; white-space: nowrap; padding-left: 12px; animation: crawl 60s linear infinite; will-change: transform; }
+      .tape span { font-family: "IBM Plex Mono", monospace; font-size: 13px; }
+      .tape .tp { color: var(--text); font-weight: 700; }
+      @keyframes crawl { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+      .nightbadge {
+        position: absolute; top: 52px; right: 12px; z-index: 5;
+        font-family: "IBM Plex Mono", monospace; font-size: 10.5px; font-weight: 700; letter-spacing: .14em;
+        background: rgba(4,6,15,.85); border: 1px solid var(--warn); color: #fbbf24; border-radius: 6px; padding: 3px 8px; display: none;
+      }
+      .floor.night .nightbadge { display: block; }
+      .deskdetail { margin-top: 12px; }
+      @media (max-width: 900px) {
+        .desks { grid-template-columns: repeat(2, 1fr); }
+        .banner, .plant { display: none; }
+      }
+      @media (max-width: 560px) {
+        .desks { grid-template-columns: 1fr; }
+        #wallCanvas { height: 132px; }
+        .clockbox { margin-left: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tape, .jet, .bot { animation: none !important; }
+        html { scroll-behavior: auto; }
       }
     </style>
   </head>
   <body>
-    <div class="shell">
-      <nav class="side">
-        <div class="brand">Trade <span>Desk</span></div>
-        <div class="sub">Portfolio trading system — the best of every stream that passes the gate, run under one risk governor.</div>
-        <div class="navlist">
-          <a class="navlink" href="#overview">Overview</a>
-          <a class="navlink" href="#flagship">Flagship <span class="cnt">PF 2.38</span></a>
-          <a class="navlink" href="#registry">Stream registry</a>
-          <a class="navlink" href="#gates">Gates</a>
-          <a class="navlink" href="#governor">Risk governor</a>
-          <a class="navlink" href="#growth">Growth plan</a>
-          <a class="navlink" href="#watchlist">Watchlist <span class="cnt">GH only</span></a>
+    <header class="topbar">
+      <div class="topbar-in">
+        <div class="brand">Trade <span>Desk</span><small>GitHub copy · portfolio system</small></div>
+        <nav class="sections" aria-label="Desk sections">
+          <a href="#overview">Overview</a>
+          <a href="#floor">Floor</a>
+          <a href="#feeds">Feeds</a>
+          <a href="#radar">Radar</a>
+          <a href="#social">Social</a>
+          <a href="#flights">Flights</a>
+          <a href="#playbook">Playbook</a>
+          <a href="#watchlist">Watchlist<span class="gh">GH ONLY</span></a>
+          <a href="#chat">Chat</a>
+        </nav>
+        <div class="clockbox">
+          <div class="et mono" id="etClock">--:--:-- ET</div>
+          <div class="sess off" id="sessState">Checking session…</div>
         </div>
-        <div class="sidefoot">
-          GitHub Pages copy of the Muse Trade Desk, built from the verified Dec&nbsp;16, 2026 record. The watchlist section exists only in this copy — it is not tracked on the main desk.
+      </div>
+    </header>
+    <main>
+      <section id="overview">
+        <h2 class="sec">Overview <span class="tag pill gold">Final verdicts · Dec 16, 2026</span></h2>
+        <p class="secsub">One stream has earned its place in the book. Everything else tested on Dec 16 was excluded — with its evidence kept on the record. The desk grows by admission, never by hope. This GitHub copy mirrors the main Muse Trade Desk as a timestamped snapshot; the only panels that move on their own are the Binance crypto prices (labeled live) and the floor's playback animation.</p>
+        <div class="tiles">
+          <div class="tile"><div class="k">Flagship PF — venue-true</div><div class="v">2.38</div><div class="n">Setup A+ on Vembit prices, Tier 1 gate passed</div></div>
+          <div class="tile"><div class="k">Flagship PF — full-year</div><div class="v">2.11</div><div class="n">35 trades · +17.45R · max DD 4.58R</div></div>
+          <div class="tile"><div class="k">Streams admitted</div><div class="v">1</div><div class="n">of 9 lines of work tested</div></div>
+          <div class="tile"><div class="k">Gates</div><div class="v" style="font-size:21px;line-height:1.35">Backtest ✓<br/>Paper ●<br/>Live ✕</div><div class="n">Paper = shadow runner, active</div></div>
+          <div class="tile"><div class="k">Vembit balance</div><div class="v">$0.00</div><div class="n">No deposit yet · no demo trades placed · no live trades</div></div>
+          <div class="tile"><div class="k">Shadow runner</div><div class="v" style="font-size:23px">MISSED DEC 17</div><div class="n">First session Thu Dec 17 — MISSED: runner terminated ~11:24 AM ET before its finalize step; no signal logged during the entry window; outcome not certified. Read-only, cannot place orders</div></div>
+          <div class="tile"><div class="k">BTC / USD</div><div class="v" data-btc-price>45,549.09</div><div class="n"><span data-btc-chg class="pos">+6.14% (24h)</span> · <span data-feed-label>Binance · snapshot Dec 17, 11:21 AM ET</span></div></div>
+          <div class="tile"><div class="k">ETH / USD</div><div class="v" data-eth-price>1,468.20</div><div class="n"><span data-eth-chg class="pos">+11.26% (24h)</span> · <span data-feed-label2>Binance · snapshot Dec 17, 11:21 AM ET</span></div></div>
         </div>
-      </nav>
-      <main>
-        <section id="overview">
-          <h2 class="sec">Overview <span class="tag pill gold">Final verdicts · Dec 16, 2026</span></h2>
-          <p class="secsub">One stream has earned its place in the book. Everything else tested on Dec 16 was excluded — with its evidence kept on the record. The desk grows by admission, never by hope.</p>
-          <div class="tiles">
-            <div class="tile"><div class="k">Flagship PF — venue-true</div><div class="v">2.38</div><div class="n">Setup A+ on Vembit prices, Tier 1 gate passed</div></div>
-            <div class="tile"><div class="k">Flagship PF — full-year</div><div class="v">2.11</div><div class="n">35 trades · +17.45R · max DD 4.58R</div></div>
-            <div class="tile"><div class="k">Streams admitted</div><div class="v">1</div><div class="n">of 9 lines of work tested</div></div>
-            <div class="tile"><div class="k">Gates</div><div class="v" style="font-size:21px;line-height:1.35">Backtest ✓<br/>Paper ●<br/>Live ✕</div><div class="n">Paper = shadow runner, active</div></div>
-            <div class="tile"><div class="k">Vembit balance</div><div class="v">$0.00</div><div class="n">No deposit yet · no demo trades placed · no live trades</div></div>
-            <div class="tile"><div class="k">Shadow runner</div><div class="v" style="font-size:23px">LIVE</div><div class="n">Weekdays 09:25 ET from Dec 17 — read-only, cannot place orders</div></div>
-          </div>
-          <div style="height:12px"></div>
-          <div class="caveat"><strong>Unmeasured cost:</strong> Vembit publishes no spread or bid/ask anywhere in its API, so the venue's real round-trip cost (spread + slippage) is still unknown. Every PF on this page was charged a placeholder 1.5 pts/side. The true cost gets measured from fills during the paper phase — it is the one number that can still move the flagship's verdict.</div>
-        </section>
+        <div style="height:12px"></div>
+        <div class="caveat"><strong>Unmeasured cost:</strong> Vembit publishes no spread or bid/ask anywhere in its API, so the venue's real round-trip cost (spread + slippage) is still unknown. Every PF on this page was charged a placeholder 1.5 pts/side. The true cost gets measured from fills during the paper phase — it is the one number that can still move the flagship's verdict.</div>
+      </section>
 
-        <section id="flagship">
-          <h2 class="sec">Flagship — Setup A+ <span class="tag pill good">Admitted</span></h2>
-          <p class="secsub">Filtered FVG with prior-day levels and winner-extension exits. NAS100, entries 09:30–10:30 ET only, flat by 11:30 ET. The raw unfiltered pattern measured PF 0.68 — the filter stack is the product.</p>
+      <section id="floor">
+        <h2 class="sec">The Floor</h2>
+        <p class="secsub">The desk floor, rebuilt from the main desk's animated view. The wall chart plays back real 15-minute candles baked at build time (labeled per source); the room dims to night crew outside the 09:30–10:30 ET flagship window, driven by your clock. Tap any desk for its detail.</p>
+        <div class="floor" id="floorBox">
+          <div class="wallstrip"></div>
+          <div class="nightbadge">NIGHT CREW · DESK DIMMED</div>
+          <div class="wallchart-zone">
+            <div class="plant" aria-hidden="true"><svg width="28" height="46" viewBox="0 0 28 46"><path d="M14 26 C6 18 4 8 5 2 C11 6 14 14 14 22 C14 14 17 6 23 2 C24 8 22 18 14 26Z" fill="#2e9e5b"/><rect x="7" y="26" width="14" height="12" rx="2" fill="#8d6e63"/></svg></div>
+            <div class="banner" aria-hidden="true">T<small>TRADE DESK</small></div>
+            <div class="wallchart">
+              <div class="wc-head">
+                <span class="symname" id="wcSym">NAS100 · 15M</span>
+                <span class="lastpx" id="wcLast">—</span>
+                <span class="pill info" id="wcMode">Snapshot playback</span>
+                <div class="wc-tabs" role="group" aria-label="Wall chart symbol">
+                  <button type="button" data-wc="NAS100" aria-pressed="true">NAS100</button>
+                  <button type="button" data-wc="XAUUSD" aria-pressed="false">XAU/USD</button>
+                  <button type="button" data-wc="BTCUSD" aria-pressed="false">BTC/USD</button>
+                </div>
+              </div>
+              <canvas id="wallCanvas" width="900" height="168" aria-label="Wall chart candlesticks"></canvas>
+              <div class="wc-foot"><span id="wcSrc">Source: Yahoo Finance (NQ=F) 15m candles · snapshot baked Thu Dec 17, 2026, 11:21 AM ET · playback animation, not a live feed</span><span id="wcRange"></span></div>
+            </div>
+            <div class="banner" aria-hidden="true">D<small>EST. 2026</small></div>
+            <div class="plant" aria-hidden="true"><svg width="28" height="46" viewBox="0 0 28 46"><path d="M14 26 C6 18 4 8 5 2 C11 6 14 14 14 22 C14 14 17 6 23 2 C24 8 22 18 14 26Z" fill="#2e9e5b"/><rect x="7" y="26" width="14" height="12" rx="2" fill="#8d6e63"/></svg></div>
+          </div>
+          <div class="floor-tagline">Desk not set up for live cash · 1 market admitted to the wall · paper phase</div>
+          <div class="skyline" aria-hidden="true">
+            <div class="jet"><span class="plane">✈</span><span class="jlabel">SKYLINE · NO TRACKED MOVEMENT ON THE VERIFIED RECORD</span></div>
+          </div>
+          <div class="desks" id="deskGrid">
+            <button type="button" class="desk" data-desk="scan" aria-pressed="false">
+              <span class="bot" style="animation-delay:.1s"><span class="head" style="background:#f87171"></span><span class="body" style="background:#b91c1c"></span></span>
+              <span class="mons"><span class="mon wide"><canvas width="92" height="30"></canvas></span><span class="mon"><canvas width="64" height="30"></canvas></span></span>
+              <span class="plate"><span class="nm">SCAN</span><span class="who">Shadow runner</span><span class="st owed">Missed Dec 17</span></span>
+            </button>
+            <button type="button" class="desk" data-desk="vet" aria-pressed="false">
+              <span class="bot" style="animation-delay:.7s"><span class="head" style="background:#fbcfe8"></span><span class="body" style="background:#db2777"></span></span>
+              <span class="mons"><span class="mon"><canvas width="64" height="30"></canvas></span><span class="mon wide"><canvas width="92" height="30"></canvas></span></span>
+              <span class="plate"><span class="nm">VET</span><span class="who">Claude · technicals</span><span class="st run">Active</span></span>
+            </button>
+            <button type="button" class="desk" data-desk="chief" aria-pressed="true">
+              <span class="bot" style="animation-delay:1.3s"><span class="head" style="background:#e2e8f0"></span><span class="body" style="background:#475569"></span></span>
+              <span class="mons"><span class="mon wide"><canvas width="92" height="30"></canvas></span><span class="mon wide"><canvas width="92" height="30"></canvas></span></span>
+              <span class="plate"><span class="nm">CHIEF</span><span class="who">Jett · risk gate</span><span class="st run">On duty</span></span>
+            </button>
+            <button type="button" class="desk" data-desk="fills" aria-pressed="false">
+              <span class="bot" style="animation-delay:.4s"><span class="head" style="background:#fde68a"></span><span class="body" style="background:#d97706"></span></span>
+              <span class="mons"><span class="mon"><canvas width="64" height="30"></canvas></span><span class="mon"><canvas width="64" height="30"></canvas></span></span>
+              <span class="plate"><span class="nm">FILLS</span><span class="who">Execution log</span><span class="st idle">No fills yet</span></span>
+            </button>
+            <button type="button" class="desk" data-desk="size" aria-pressed="false">
+              <span class="bot" style="animation-delay:1s"><span class="head" style="background:#bfdbfe"></span><span class="body" style="background:#2563eb"></span></span>
+              <span class="mons"><span class="mon wide"><canvas width="92" height="30"></canvas></span><span class="mon"><canvas width="64" height="30"></canvas></span></span>
+              <span class="plate"><span class="nm">SIZE</span><span class="who">Governor sizing</span><span class="st run">Caps armed</span></span>
+            </button>
+            <button type="button" class="desk" data-desk="social" aria-pressed="false">
+              <span class="bot" style="animation-delay:1.7s"><span class="head" style="background:#bbf7d0"></span><span class="body" style="background:#16a34a"></span></span>
+              <span class="mons"><span class="mon"><canvas width="64" height="30"></canvas></span><span class="mon wide"><canvas width="92" height="30"></canvas></span></span>
+              <span class="plate"><span class="nm">SOCIAL</span><span class="who">Grok · sentiment</span><span class="st owed">Owed items</span></span>
+            </button>
+            <button type="button" class="desk" data-desk="risk" aria-pressed="false">
+              <span class="bot" style="animation-delay:.9s"><span class="head" style="background:#fcd34d"></span><span class="body" style="background:#92400e"></span></span>
+              <span class="mons"><span class="mon"><canvas width="64" height="30"></canvas></span><span class="mon"><canvas width="64" height="30"></canvas></span></span>
+              <span class="plate"><span class="nm">RISK</span><span class="who">Kill switch</span><span class="st run">Armed −5%</span></span>
+            </button>
+            <button type="button" class="desk" data-desk="crawler" aria-pressed="false">
+              <span class="bot" style="animation-delay:1.5s"><span class="head" style="background:#ddd6fe"></span><span class="body" style="background:#7c3aed"></span></span>
+              <span class="mons"><span class="mon wide"><canvas width="92" height="30"></canvas></span><span class="mon"><canvas width="64" height="30"></canvas></span></span>
+              <span class="plate"><span class="nm">CRAWLER</span><span class="who">Grok · radar &amp; deep search</span><span class="st idle">Watching</span></span>
+            </button>
+            <div class="desk" style="cursor:default" aria-label="Canton corner">
+              <span class="mons"><span class="mon wide"><canvas width="92" height="30"></canvas></span></span>
+              <span class="plate"><span class="nm" style="color:var(--accent)">CANTON CORNER</span><span class="who">CC · watch-only</span><span class="st idle">No venue</span></span>
+            </div>
+          </div>
+          <div class="lounge" aria-hidden="true">
+            <span class="cornerbox">🛰 <b>CRAWLER</b> · dish + rocket corner · deep-search watches running</span>
+            <span class="couch"><span class="seat"></span><span class="seat"></span><span class="seat"></span></span>
+            <span class="cornerbox">▦ <b>SERVER RACK</b> · shadow runner logs · experiment registry</span>
+          </div>
+          <div class="gatesboard" aria-label="Gates board">
+            <span class="gb-t">GATES BOARD</span>
+            <span class="gb">BACKTEST <b style="color:#4ade80">PASSED · PF 2.11</b></span>
+            <span class="gb">VENUE-TRUE <b style="color:#4ade80">PASSED · PF 2.38</b></span>
+            <span class="gb">PAPER <b style="color:#93c5fd">ACTIVE · SHADOW</b></span>
+            <span class="gb">LIVE <b style="color:#fca5a5">BLOCKED · $0.00</b></span>
+            <span class="gb">KILL SWITCH <b style="color:#fbbf24">−5% ARMED</b></span>
+          </div>
+          <div class="tapewrap" aria-label="Ticker tape">
+            <div class="tape" id="tape"></div>
+          </div>
+        </div>
+        <div class="card deskdetail" id="deskDetail" aria-live="polite"></div>
+      </section>
+
+      <section id="feeds">
+        <h2 class="sec">Feeds</h2>
+        <p class="secsub">Every feed carries its source and freshness — the desk rule. On this static page, only the Binance crypto prices poll live in your browser; everything else is a labeled snapshot.</p>
+        <div class="grid2">
           <div class="card">
-            <h3>How it trades</h3>
+            <h3>Crypto — Binance <span class="pill good" data-live-pill>Live-capable</span></h3>
+            <table>
+              <tbody>
+                <tr><td><span class="sym">BTC/USD</span><div class="sname">Bitcoin · BTCUSDT</div></td><td class="num" data-btc-price>45,549.09</td><td class="num pos" data-btc-chg>+6.14%</td></tr>
+                <tr><td><span class="sym">ETH/USD</span><div class="sname">Ethereum · ETHUSDT</div></td><td class="num" data-eth-price>1,468.20</td><td class="num pos" data-eth-chg>+11.26%</td></tr>
+              </tbody>
+            </table>
+            <p class="src">Source: <b>Binance public API</b> · <span data-feed-status>baked snapshot Thu Dec 17, 2026, 11:21 AM ET — this panel polls Binance every ~30s while the page is open and relabels itself live when a poll succeeds. 24h change shown.</span></p>
+          </div>
+          <div class="card">
+            <h3>Venue — Vembit <span class="pill warn">Snapshot</span></h3>
+            <p>Account <strong>DenzelRobinson · Standard</strong> — balance <strong>$0.00</strong>, equity $0.00, no positions, no orders. API key “Muse-fx” (Read + trade) verified working Dec 16, 12:54 PM ET. NAS100 specs verified from the venue: 1000:1 max leverage, $1/pt per lot, min 0.01 lots — margin used in the $200 replay peaked at $1.53.</p>
+            <p class="src">Source: <b>Vembit API</b> · verified record, Dec 16, 2026. Vembit publishes <b>no spread</b> — real cost awaits paper fills.</p>
+          </div>
+          <div class="card">
+            <h3>Shadow runner <span class="pill info">Forward record</span></h3>
+            <p><strong>First session: Thu Dec 17, 2026 — officially MISSED.</strong> The runner started 09:26 AM ET on the live Vembit feed, recovered from five feed 503s with a full backfill, and logged <strong>no signal through the 09:30–10:30 ET entry window while it was alive</strong> — but the process was terminated at ~11:24 AM ET, before its 11:35 finalize step, so no session summary was written and the session <strong>cannot be certified</strong> as a no-setup day. A retry logged <span class="mono">session_missed</span> (started late). Per the runner's rules, nothing is reconstructed and no setup outcome is claimed. Sessions run weekdays 09:25 ET; the runner is read-only by construction and cannot place orders.</p>
+            <p class="src">Source: <b>shadow runner session log</b> · Dec 17, 2026. One open check: whether the runner's exit module includes the adopted winner extension is being verified before its logs count as flagship evidence.</p>
+          </div>
+          <div class="card">
+            <h3>Venezuela tracker <span class="pill info">Snapshot</span></h3>
+            <table>
+              <thead><tr><th>Symbol</th><th class="num">Dec 15 base</th><th class="num">Dec 17 · 11:21 AM ET</th><th class="num">1D</th><th class="num">vs base</th></tr></thead>
+              <tbody>
+                <tr><td><span class="sym">CVX</span><div class="sname">Chevron</div></td><td class="num">191.42</td><td class="num">196.45</td><td class="num pos">+1.90%</td><td class="num pos">+2.63%</td></tr>
+                <tr><td><span class="sym">SLB</span><div class="sname">SLB N.V.</div></td><td class="num">41.79</td><td class="num">42.97</td><td class="num pos">+2.58%</td><td class="num pos">+2.82%</td></tr>
+                <tr><td><span class="sym">NU</span><div class="sname">Nu Holdings</div></td><td class="num">12.54</td><td class="num">12.72</td><td class="num pos">+3.21%</td><td class="num pos">+1.40%</td></tr>
+              </tbody>
+            </table>
+            <p class="src">Source: <b>Yahoo Finance</b> · snapshot Thu Dec 17, 2026, 11:21 AM ET · baselines are Dec 15, 2026 closes from the tracker record. Watch-only names — not traded on the desk's venues. Daily tracker runs ~4:35 PM ET on the main desk.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="radar">
+        <h2 class="sec">Radar</h2>
+        <p class="secsub">Grok's Opportunity Radar and the standing watches, as last verified in the desk record. Research context only — a radar item is never a trade trigger by itself.</p>
+        <div class="grid2">
+          <div class="card">
+            <h3>Standing watches <span class="pill info">Snapshot · Dec 16–17</span></h3>
             <ul class="rules">
-              <li><strong>Levels:</strong> Asia (20:00–00:00 ET) and London (02:00–05:00 ET) ranges, plus prior-day high/low — a sweep of a level is the trigger event.</li>
-              <li><strong>Bias:</strong> 15-minute EMA 50 — no counter-bias trades. (Removing this veto is what killed the Aggressive variant.)</li>
-              <li><strong>Entry:</strong> first 1-minute FVG retest after the sweep, with displacement (impulse candle body ≥ 60% of range) and premium/discount filters; minimum gap 2.0 pts; target must offer ≥ 1.5R.</li>
-              <li><strong>Risk:</strong> stop beyond the sweep swing; stop moves to breakeven at +1R; max 1 trade/day; CPI / FOMC / NFP blackout.</li>
-              <li><strong>Exits (winner extension, adopted Dec 16):</strong> bank half at the target, trail the runner behind confirmed 15m swings to the 11:30 flatten.</li>
+              <li><strong>Canton Network / CC</strong> — investment map of Digital Asset backers, DTCC relationship, CIP-0129 burn claim to verify or kill, listings and supply events. Watch-only: CC has no venue on the desk's accounts.</li>
+              <li><strong>BRICS counter-thesis</strong> — Venezuela crude settlement currency, BRICS payment rails, shadow-fleet and OFAC responses, read against the USD route (CVX/SLB/NU).</li>
+              <li><strong>Argentina</strong> — ARS official vs blue-dollar gap, BCRA policy, IMF reviews, Vaca Muerta (CVX and SLB both active there), US-reachable ADRs. ARS is not tradeable on the desk's accounts.</li>
+              <li><strong>Deep search (dorking)</strong> — primary documents only: SEC/EDGAR, court dockets, contract and lobbying records, patents, IR pages. FACT vs CLAIM labeled on every item.</li>
             </ul>
           </div>
-          <div class="tablewrap">
+          <div class="card">
+            <h3>Credit-risk gates <span class="pill warn">Rules · not live readings</span></h3>
+            <ul class="rules">
+              <li><strong>VIX ≥ 28</strong> — stressed: no new risk setups in any stream.</li>
+              <li><strong>Risk composite ≥ 70</strong> — alarm: desk off for the day.</li>
+              <li><strong>Oil shock</strong> — WTI 20-day move beyond ±15% switches oil to news-day handling.</li>
+              <li><strong>Watch-only signals:</strong> CVX, SLB, NU (Venezuela thesis) · HYG, TLT (credit canaries).</li>
+            </ul>
+            <p class="src">Thresholds from the desk's credit-risk research record. This static page shows the rules, not live VIX/composite readings — the main desk carries the live gauges.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="social">
+        <h2 class="sec">Social</h2>
+        <p class="secsub">Grok's sentiment lane — X sentiment, positioning and catalyst reads for the Trade group. Snapshot of the last verified state; no sentiment rows are fabricated for this page.</p>
+        <div class="card">
+          <h3>GBP/JPY thread <span class="pill warn">Grok's side owed</span></h3>
+          <p>The desk opened a GBP/JPY hunt on Dec 16 (spot ~206.5, pressing the 206.90–207.50 shelf; BoE decision Thu Dec 17, BoJ Dec 18–19 flagged as event risk). <strong>Claude's technical verdict landed: no proposal</strong> — the trend is down and every rule set tested came in under PF 1.0; the risk gate agreed and no orders were placed. <strong>Grok's sentiment/positioning and catalyst read has not posted</strong> — it was nudged on Dec 16, and the Canton investment map (his first radar deliverable) is likewise still owed. Grok's data feeds kept flowing into the main desk all day; the gap is in his chat deliverables, not his data.</p>
+          <p class="src">Source: <b>Trade group record</b> · Dec 16, 2026. GBP/JPY reference points: OANDA practice spread measured 3.4 pips; Vembit's published spread is 0.8 pips (fees page, not live-verified); Vembit publishes no spread via API.</p>
+        </div>
+      </section>
+
+      <section id="flights">
+        <h2 class="sec">Flights</h2>
+        <p class="secsub">Executive flight tracking with coincidence matching — context and explanation, never proof of a deal and never a trade trigger. This page carries the tracker's standing rules and roster state from the record; it does not invent movement rows.</p>
+        <div class="grid2">
+          <div class="card">
+            <h3>How the tracker reads a move</h3>
+            <ul class="rules">
+              <li><strong>Coincidence matching:</strong> every tracked movement is cross-checked against news/radar within ~±3 days; a match surfaces as one combined <strong>FLIGHT + NEWS</strong> signal with both sources and timestamps.</li>
+              <li><strong>Relations map:</strong> board seats, exec moves, co-investor syndicates, lobbying and government contracts, public donations and co-attendance — every edge sourced. FLIGHT + NEWS + RELATION together is the triple signal.</li>
+              <li><strong>Helicopters</strong> are tracked where ADS-B coverage exists and labeled with source + confidence; a missing helicopter is not evidence of no movement.</li>
+              <li><strong>Roster:</strong> CEOs and CTOs of watched companies, Venezuela names, and Canton-map principals as the map is built.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Roster note — Berkshire</h3>
+            <p>Warren Buffett died on December 1, 2026, at 96 (verified across CNN, Fox News, MarketWatch, People and NPR reporting). He was removed from the flight watchlist; <strong>Berkshire is tracked via CEO Greg Abel</strong>, who took over at the start of 2026. Buffett's will, filed in Omaha and reported Dec 14, leaves his Berkshire shares (~$153–160B) to a new Buffett Family Foundation, to be given to charity within 8 years.</p>
+            <p class="src">Source: <b>news record</b> · Dec 16, 2026 verification. No flight events are shown on this page — none are in the verified record it was built from.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="playbook">
+        <h2 class="sec">Playbook</h2>
+        <p class="secsub">The flagship's rules, the full registry of what was tested, the gates every stream must pass, and the governor that sits above all of it.</p>
+
+        <div class="card">
+          <h3>Flagship — Setup A+ <span class="pill good">Admitted</span></h3>
+          <p>Filtered FVG with prior-day levels and winner-extension exits. NAS100, entries 09:30–10:30 ET only, flat by 11:30 ET. The raw unfiltered pattern measured PF 0.68 — the filter stack is the product.</p>
+          <ul class="rules">
+            <li><strong>Levels:</strong> Asia (20:00–00:00 ET) and London (02:00–05:00 ET) ranges, plus prior-day high/low — a sweep of a level is the trigger event.</li>
+            <li><strong>Bias:</strong> 15-minute EMA 50 — no counter-bias trades. (Removing this veto is what killed the Aggressive variant.)</li>
+            <li><strong>Entry:</strong> first 1-minute FVG retest after the sweep, with displacement (impulse candle body ≥ 60% of range) and premium/discount filters; minimum gap 2.0 pts; target must offer ≥ 1.5R.</li>
+            <li><strong>Risk:</strong> stop beyond the sweep swing; stop moves to breakeven at +1R; max 1 trade/day; CPI / FOMC / NFP blackout.</li>
+            <li><strong>Exits (winner extension, adopted Dec 16):</strong> bank half at the target, trail the runner behind confirmed 15m swings to the 11:30 flatten.</li>
+          </ul>
+          <div class="tablewrap" style="margin-top:10px">
             <table>
               <thead><tr><th>Run</th><th class="num">Trades</th><th class="num">Win rate</th><th class="num">PF</th><th class="num">Total R</th><th class="num">Max DD</th><th class="num">Stress PFs</th></tr></thead>
               <tbody>
@@ -171,111 +472,353 @@
             </table>
           </div>
           <p style="color:var(--dim);font-size:13.5px">Stress PFs = double costs / biggest winner removed. Venue-true run: 17 of 19 trades match the Dukascopy control trade-for-trade. $200-account replay at the plan's 0.5% risk: $200 → $213.69, max drawdown $3.93, max margin used $1.53 — at Vembit's verified specs (1000:1, $1/pt per lot, min 0.01 lots) leverage never binds; stop-based sizing does the work.</p>
-        </section>
+        </div>
 
-        <section id="registry">
-          <h2 class="sec">Stream registry</h2>
-          <p class="secsub">Every candidate stream and refinement tested, with its verdict. Failures stay on the record — a registry that shows what was rejected, and why, is the due-diligence asset.</p>
-          <div class="tablewrap">
-            <table>
-              <thead><tr><th>Stream</th><th>Market</th><th class="num">PF</th><th>Verdict</th></tr></thead>
-              <tbody>
-                <tr><td><strong>Setup A+ + winner extension</strong></td><td>NAS100</td><td class="num pos">2.11 / 2.38</td><td><span class="pill good">Admitted</span> Full-year / venue-true. The only passing stream.</td></tr>
-                <tr><td>Aggressive FVG Momentum</td><td>NAS100 + Gold</td><td class="num neg">0.73</td><td><span class="pill bad">Closed</span> 28 trades, −2.55R. Its own kill switch (4 straight losing days) tripped Jan 8, 2026. Reversal leg PF 0.43 — removing the EMA veto destroyed it.</td></tr>
-                <tr><td>FX Setup A+ × 7 majors</td><td>FX</td><td class="num neg">0.74</td><td><span class="pill bad">Failed</span> 0 of 7 pairs passed. Combined 378 trades, −77.66R; best pair GBP/USD 1.05. Real spreads cost 0.30–0.74R per trade against few-pip stops — the edge is NAS100-morning-specific.</td></tr>
-                <tr><td>GHLZ intraday momentum</td><td>NAS100</td><td class="num neg">0.51</td><td><span class="pill bad">Dead</span> True-form test on Vembit data (15:30–16:00 ET): the morning signal anti-predicted the close. A peer-reviewed SPY result that does not transfer to this instrument.</td></tr>
-                <tr><td>ORB — 5-min opening range</td><td>NAS100</td><td class="num neg">1.295</td><td><span class="pill bad">Failed</span> The closest miss — five thousandths under the gate, and we don't round up. Max DD 27.9R vs +27.4R total profit; Oct–Nov produced all of it.</td></tr>
-                <tr><td>Factor stream (cross-sectional momentum)</td><td>FX majors</td><td class="num neg">1.20</td><td><span class="pill bad">Failed</span> The repaired version of a pasted "$100 → $1M" plan: genuinely positive (+5.98R) but fragile — biggest winner removed drops it to 1.05.</td></tr>
-                <tr><td>MSS-qualified FVG (refinement)</td><td>NAS100</td><td class="num neg">1.13 kept</td><td><span class="pill bad">Rejected</span> The filter works backwards: trades it kept ran PF 1.13; trades it threw away ran PF 2.27. A+'s displacement filter already captures the signal.</td></tr>
-                <tr><td>ATR regime overlay (refinement)</td><td>NAS100</td><td class="num">—</td><td><span class="pill bad">Rejected</span> Premise inverted: A+'s expectancy concentrates in HIGH volatility (PF 2.62, 85% of total R). No vol filter is applied.</td></tr>
-                <tr><td>Swing reversal · trend-pullback swing</td><td>NAS100</td><td class="num neg">0.74*</td><td><span class="pill bad">Killed</span> Both failed their gates Dec 16 and were closed without re-tuning. *Pullback variant; reversal produced only 2 qualifying trades all year.</td></tr>
-                <tr><td>Plain FVG Retest (unfiltered, reference)</td><td>NAS100 5m</td><td class="num neg">0.68</td><td><span class="pill info">Baseline</span> The raw pattern as shipped in Vembit's desk. The distance from 0.68 to 2.11 is the measured value of the filter stack.</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
+        <h3 style="font-size:22px;margin:18px 0 8px">Stream registry</h3>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Stream</th><th>Market</th><th class="num">PF</th><th>Verdict</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Setup A+ + winner extension</strong></td><td>NAS100</td><td class="num pos">2.11 / 2.38</td><td><span class="pill good">Admitted</span> Full-year / venue-true. The only passing stream.</td></tr>
+              <tr><td>Aggressive FVG Momentum</td><td>NAS100 + Gold</td><td class="num neg">0.73</td><td><span class="pill bad">Closed</span> 28 trades, −2.55R. Its own kill switch (4 straight losing days) tripped Jan 8, 2026. Reversal leg PF 0.43 — removing the EMA veto destroyed it.</td></tr>
+              <tr><td>FX Setup A+ × 7 majors</td><td>FX</td><td class="num neg">0.74</td><td><span class="pill bad">Failed</span> 0 of 7 pairs passed. Combined 378 trades, −77.66R; best pair GBP/USD 1.05. Real spreads cost 0.30–0.74R per trade against few-pip stops — the edge is NAS100-morning-specific.</td></tr>
+              <tr><td>GHLZ intraday momentum</td><td>NAS100</td><td class="num neg">0.51</td><td><span class="pill bad">Dead</span> True-form test on Vembit data (15:30–16:00 ET): the morning signal anti-predicted the close. A peer-reviewed SPY result that does not transfer to this instrument.</td></tr>
+              <tr><td>ORB — 5-min opening range</td><td>NAS100</td><td class="num neg">1.295</td><td><span class="pill bad">Failed</span> The closest miss — five thousandths under the gate, and we don't round up. Max DD 27.9R vs +27.4R total profit; Oct–Nov produced all of it.</td></tr>
+              <tr><td>Factor stream (cross-sectional momentum)</td><td>FX majors</td><td class="num neg">1.20</td><td><span class="pill bad">Failed</span> The repaired version of a pasted "$100 → $1M" plan: genuinely positive (+5.98R) but fragile — biggest winner removed drops it to 1.05.</td></tr>
+              <tr><td>MSS-qualified FVG (refinement)</td><td>NAS100</td><td class="num neg">1.13 kept</td><td><span class="pill bad">Rejected</span> The filter works backwards: trades it kept ran PF 1.13; trades it threw away ran PF 2.27. A+'s displacement filter already captures the signal.</td></tr>
+              <tr><td>ATR regime overlay (refinement)</td><td>NAS100</td><td class="num">—</td><td><span class="pill bad">Rejected</span> Premise inverted: A+'s expectancy concentrates in HIGH volatility (PF 2.62, 85% of total R). No vol filter is applied.</td></tr>
+              <tr><td>Swing reversal · trend-pullback swing</td><td>NAS100</td><td class="num neg">0.74*</td><td><span class="pill bad">Killed</span> Both failed their gates Dec 16 and were closed without re-tuning. *Pullback variant; reversal produced only 2 qualifying trades all year.</td></tr>
+              <tr><td>Plain FVG Retest (unfiltered, reference)</td><td>NAS100 5m</td><td class="num neg">0.68</td><td><span class="pill info">Baseline</span> The raw pattern as shipped in Vembit's desk. The distance from 0.68 to 2.11 is the measured value of the filter stack.</td></tr>
+            </tbody>
+          </table>
+        </div>
 
-        <section id="gates">
-          <h2 class="sec">Gates</h2>
-          <p class="secsub">No stream reaches live money by enthusiasm. Each gate is binary, evidence-based, and recorded — the same pipeline that admitted the flagship killed everything in the registry above.</p>
-          <div class="gategrid">
-            <div class="gate"><div class="g">1 · Backtest <span class="pill good">Passed</span></div><p>Full-year PF &gt; 1.3 with stress checks (double costs, biggest winner removed). Flagship: PF 2.11, stresses 1.86 / 1.83.</p></div>
-            <div class="gate"><div class="g">2 · Venue-true <span class="pill good">Passed</span></div><p>Re-run on the venue's own prices. Flagship on Vembit candles: PF 2.38 — the edge survives the feed it would actually trade on.</p></div>
-            <div class="gate"><div class="g">3 · Walk-forward + holdout <span class="pill warn">Pending</span></div><p>Rolling train/test folds plus one untouched out-of-sample holdout; bootstrap lower CI bound on PF must exceed 1.0 out-of-sample.</p></div>
-            <div class="gate"><div class="g">4 · Execution engine <span class="pill warn">Not built</span></div><p>Event-driven, idempotent orders, venue reconciliation after every fill and on restart, risk limits enforced in code. The 5 paper sessions run against this engine.</p></div>
-            <div class="gate"><div class="g">5 · Paper <span class="pill info">Active</span></div><p>Shadow runner on Vembit's live feed from Dec 17 (read-only — fills are hypothetical and logged). OANDA practice is the FX demo route; no FX stream passed, so no demo trades have been placed.</p></div>
-            <div class="gate"><div class="g">6 · Live <span class="pill bad">Blocked</span></div><p>Requires gates 1–5, a funded account (balance $0.00 — funding is the owner's action), and the measured venue cost from paper fills.</p></div>
-          </div>
-          <div style="height:12px"></div>
-          <div class="honest">Deflated-hurdle discipline: 9+ variants have been tested desk-wide, so the bar for the next candidate is higher than PF 1.3, not lower. A failed variant is never silently re-tuned — a changed rule set is a new variant and restarts the pipeline from zero.</div>
-        </section>
+        <h3 style="font-size:22px;margin:18px 0 8px">Gates</h3>
+        <div class="gategrid">
+          <div class="gate"><div class="g">1 · Backtest <span class="pill good">Passed</span></div><p>Full-year PF &gt; 1.3 with stress checks (double costs, biggest winner removed). Flagship: PF 2.11, stresses 1.86 / 1.83.</p></div>
+          <div class="gate"><div class="g">2 · Venue-true <span class="pill good">Passed</span></div><p>Re-run on the venue's own prices. Flagship on Vembit candles: PF 2.38 — the edge survives the feed it would actually trade on.</p></div>
+          <div class="gate"><div class="g">3 · Walk-forward + holdout <span class="pill warn">Pending</span></div><p>Rolling train/test folds plus one untouched out-of-sample holdout; bootstrap lower CI bound on PF must exceed 1.0 out-of-sample.</p></div>
+          <div class="gate"><div class="g">4 · Execution engine <span class="pill warn">Not built</span></div><p>Event-driven, idempotent orders, venue reconciliation after every fill and on restart, risk limits enforced in code. The 5 paper sessions run against this engine.</p></div>
+          <div class="gate"><div class="g">5 · Paper <span class="pill info">Active</span></div><p>Shadow runner on Vembit's live feed from Dec 17 (read-only — fills are hypothetical and logged). OANDA practice is the FX demo route; no FX stream passed, so no demo trades have been placed.</p></div>
+          <div class="gate"><div class="g">6 · Live <span class="pill bad">Blocked</span></div><p>Requires gates 1–5, a funded account (balance $0.00 — funding is the owner's action), and the measured venue cost from paper fills.</p></div>
+        </div>
+        <div style="height:12px"></div>
+        <div class="honest">Deflated-hurdle discipline: 9+ variants have been tested desk-wide, so the bar for the next candidate is higher than PF 1.3, not lower. A failed variant is never silently re-tuned — a changed rule set is a new variant and restarts the pipeline from zero.</div>
 
-        <section id="governor">
-          <h2 class="sec">Risk governor</h2>
-          <p class="secsub">One rulebook sits above every stream. A stream may be more conservative than the governor, never less.</p>
-          <div class="card">
-            <ul class="rules">
-              <li><strong>Risk per trade: 0.5% of balance, hard cap</strong> — sized from the stop distance, never from margin or leverage.</li>
-              <li><strong>Max total open risk: 2.0%</strong> — at most four full-size positions across all streams. A worst-case day costs 2.0%; two in a row, 4.0% — a governed decision point always survives before the kill switch.</li>
-              <li><strong>Clusters:</strong> NAS100 alone · Gold alone · BTC/ETH never both open · Oil: WTI tradable, Brent confirmation only.</li>
-              <li><strong>FX currency caps:</strong> max 2 open streams betting the same USD direction; max 1 open position per non-USD currency. Correlated legs are counted as what they are.</li>
-              <li><strong>Daily stop −1%</strong> (or a stream's own stricter stop) · <strong>weekly stop −3%</strong> · <strong>kill switch −5%</strong> total drawdown, or portfolio PF &lt; 1.0 after 15 live trades.</li>
-              <li><strong>Blackout calendar:</strong> no new entries on CPI / FOMC / NFP days inside a stream's window (34 dates in the backtest year).</li>
-              <li><strong>Credit-risk gates:</strong> VIX ≥ 28 = no new risk setups in any stream; risk composite ≥ 70 = desk off for the day.</li>
-              <li><strong>Drift halt (first 90 days live):</strong> any stream whose rolling 15-trade live/shadow PF falls below 1.0 halts automatically and is reported.</li>
-            </ul>
-          </div>
-        </section>
+        <h3 style="font-size:22px;margin:18px 0 8px">Risk governor</h3>
+        <div class="card">
+          <ul class="rules">
+            <li><strong>Risk per trade: 0.5% of balance, hard cap</strong> — sized from the stop distance, never from margin or leverage.</li>
+            <li><strong>Max total open risk: 2.0%</strong> — at most four full-size positions across all streams. A worst-case day costs 2.0%; two in a row, 4.0% — a governed decision point always survives before the kill switch.</li>
+            <li><strong>Clusters:</strong> NAS100 alone · Gold alone · BTC/ETH never both open · Oil: WTI tradable, Brent confirmation only.</li>
+            <li><strong>FX currency caps:</strong> max 2 open streams betting the same USD direction; max 1 open position per non-USD currency.</li>
+            <li><strong>Daily stop −1%</strong> · <strong>weekly stop −3%</strong> · <strong>kill switch −5%</strong> total drawdown, or portfolio PF &lt; 1.0 after 15 live trades.</li>
+            <li><strong>Blackout calendar:</strong> no new entries on CPI / FOMC / NFP days inside a stream's window (34 dates in the backtest year).</li>
+            <li><strong>Credit-risk gates:</strong> VIX ≥ 28 = no new risk setups; risk composite ≥ 70 = desk off for the day.</li>
+            <li><strong>Drift halt (first 90 days live):</strong> any stream whose rolling 15-trade live/shadow PF falls below 1.0 halts automatically and is reported.</li>
+          </ul>
+        </div>
 
-        <section id="growth">
-          <h2 class="sec">Growth plan</h2>
-          <p class="secsub">The licensable product is the portfolio, not one strategy: every stream that passes the gate runs together under the governor, with the full evidence trail — including the failures — as the due-diligence pack.</p>
-          <div class="card">
-            <h3>Where the book stands</h3>
-            <p>The original two-phase plan — an aggressive growth phase first, then the filtered system for continuous growth — was resolved by evidence on Dec 16: the aggressive variant failed its own backtest (PF 0.73, kill switch tripped in week three), so there is no Phase 1 strategy. The book is the flagship alone until another stream passes the pipeline. The earlier estimate of 175–280 combined trades/year assumed passing FX pairs; FX failed 0-for-7, so the honest frequency is the flagship's ~35 trades/year plus whatever earns admission next.</p>
-            <p><strong>Forward record, accumulating from Dec 17:</strong> shadow-runner session logs on the live Vembit feed (NAS100), reported win or lose on the same template as the backtests. Forward evidence — not another backtest — is what a licensee ultimately pays for.</p>
-            <p><strong>Funding:</strong> the owner funds the Vembit account when ready (planning case $200; balance today $0.00). A working switch point of $2,000 (10× the seed) between growth and continuous phases was proposed by the desk and is <em>not</em> a confirmed owner target. Whether licensees receive executable code, a black-box signal feed, or rules with parameters withheld is the owner's open decision.</p>
-          </div>
-        </section>
+        <h3 style="font-size:22px;margin:18px 0 8px">Quant plan</h3>
+        <div class="gategrid">
+          <div class="gate"><div class="g">Tier 1 · Before live money</div><p>Venue-true re-run — <strong>prices half PASSED</strong> (PF 2.38); the fill-cost half stays open until paper fills measure spread + slippage. Walk-forward folds + untouched holdout + bootstrap CIs: open. Deflated PF hurdle for 9+ tested variants: open. Execution engine with code-enforced risk limits: not built.</p></div>
+          <div class="gate"><div class="g">Tier 2 · First 90 days live</div><p>Live-vs-backtest drift auto-halt (rolling 15-trade PF &lt; 1.0). Volatility-aware sizing inside the cap plus expected-shortfall across clusters. Experiment registry: data snapshot id, config hash, code version, variant count on every run.</p></div>
+          <div class="gate"><div class="g">Tier 3 · Scale</div><p>Regime segmentation by VIX bucket. Fill-quality logging feeding back into Tier 1's cost model. Change control: any rule change re-runs the full gate pipeline before it trades.</p></div>
+        </div>
 
-        <section id="watchlist">
-          <h2 class="sec">Watchlist <span class="tag pill gold">GitHub copy only</span></h2>
-          <p class="secsub">Denzel's brokerage watchlists, mirrored here only. This section does not exist on the main Trade Desk and these assets are not tracked there.</p>
-          <div class="caveat"><strong>Snapshot, not a feed:</strong> quotes as of <span class="mono">Thu Dec 17, 2026</span> — stocks/ETFs ≈ <span class="mono">10:50 AM ET</span> (Finnhub), CME futures delayed ≈ <span class="mono">9:06 AM ET</span> (CME Group). A static page cannot stream; prices will not update. Equity volumes are intraday partials where shown. MCL's active front contract is Feb 2027 (G27) — the Jan 2027 (F27) contract on the original list expires Dec 18.</div>
-          <div style="height:12px"></div>
-          <h3 style="font-size:20px;margin:0 0 8px">Futures — micro contracts</h3>
-          <div class="tablewrap">
-            <table>
-              <thead><tr><th>Symbol</th><th>Contract</th><th class="num">Price</th><th class="num">1D % Chg</th><th class="num">Volume</th></tr></thead>
-              <tbody>
-                <tr><td><span class="sym">/MNQ</span><div class="sname">Micro Nasdaq-100</div></td><td class="mono">H27 · Mar 2027</td><td class="num">26,951.00</td><td class="num pos">▲ +1.62%</td><td class="num">914.8K</td></tr>
-                <tr><td><span class="sym">/MCL</span><div class="sname">Micro Crude Oil</div></td><td class="mono">G27 · Feb 2027</td><td class="num">80.42</td><td class="num pos">▲ +3.18%</td><td class="num">33.0K</td></tr>
-                <tr><td><span class="sym">/MGC</span><div class="sname">Micro Gold</div></td><td class="mono">G27 · Feb 2027</td><td class="num">3,690.10</td><td class="num pos">▲ +1.41%</td><td class="num">145.1K</td></tr>
-                <tr><td><span class="sym">/MES</span><div class="sname">Micro S&amp;P 500</div></td><td class="mono">H27 · Mar 2027</td><td class="num">7,111.25</td><td class="num pos">▲ +1.12%</td><td class="num">387.5K</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div style="height:16px"></div>
-          <h3 style="font-size:20px;margin:0 0 8px">Options watchlist</h3>
-          <div class="tablewrap">
-            <table>
-              <thead><tr><th>Symbol</th><th class="num">Price</th><th class="num">1D % Chg</th><th class="num">Volume</th></tr></thead>
-              <tbody>
-                <tr><td><span class="sym">NDX</span><div class="sname">Nasdaq-100 Index</div></td><td class="num">26,987.59</td><td class="num pos">▲ +2.80%</td><td class="num">—</td></tr>
-                <tr><td><span class="sym">USO</span><div class="sname">United States Oil Fund</div></td><td class="num">$136.13</td><td class="num pos">▲ +2.86%</td><td class="num">384.4K</td></tr>
-                <tr><td><span class="sym">GLD</span><div class="sname">SPDR Gold Trust</div></td><td class="num">$336.20</td><td class="num pos">▲ +0.33%</td><td class="num">232.0K</td></tr>
-                <tr><td><span class="sym">QQQ</span><div class="sname">Invesco QQQ</div></td><td class="num">$659.44</td><td class="num pos">▲ +3.21%</td><td class="num">9.61M</td></tr>
-                <tr><td><span class="sym">SPY</span><div class="sname">SPDR S&amp;P 500</div></td><td class="num">$712.48</td><td class="num pos">▲ +2.35%</td><td class="num">—</td></tr>
-                <tr><td><span class="sym">MARA</span><div class="sname">MARA Holdings</div></td><td class="num">$4.88</td><td class="num pos">▲ +12.13%</td><td class="num">—</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </section>
+        <h3 style="font-size:22px;margin:18px 0 8px">Growth plan — the portfolio</h3>
+        <div class="card">
+          <p>The licensable product is the portfolio, not one strategy: every stream that passes the gate runs together under the governor, with the full evidence trail — including the failures — as the due-diligence pack.</p>
+          <p>The original two-phase plan — an aggressive growth phase first, then the filtered system for continuous growth — was resolved by evidence on Dec 16: the aggressive variant failed its own backtest (PF 0.73, kill switch tripped in week three), so there is no Phase 1 strategy. The book is the flagship alone until another stream passes the pipeline. The earlier estimate of 175–280 combined trades/year assumed passing FX pairs; FX failed 0-for-7, so the honest frequency is the flagship's ~35 trades/year plus whatever earns admission next.</p>
+          <p><strong>Forward record, accumulating from Dec 17:</strong> shadow-runner session logs on the live Vembit feed (NAS100), reported win or lose on the same template as the backtests.</p>
+          <p><strong>Funding:</strong> the owner funds the Vembit account when ready (planning case $200; balance today $0.00). A working switch point of $2,000 (10× the seed) between growth and continuous phases was proposed by the desk and is <em>not</em> a confirmed owner target. Whether licensees receive executable code, a black-box signal feed, or rules with parameters withheld is the owner's open decision.</p>
+        </div>
+      </section>
 
-        <footer>
-          Trade Desk — GitHub Pages copy. Strategy content is drawn from the desk's verified Dec 16, 2026 backtest record (full-year Dukascopy 1m data; venue-true run on Vembit candles, Jun 16–Dec 16, 2026). Backtest results are hypothetical, were produced with a placeholder cost model, and do not guarantee future performance; live results typically decay from backtest results. Watchlist quotes are delayed snapshots from public sources (Finnhub; CME Group) as timestamped above. Nothing on this page is financial advice.
-        </footer>
-      </main>
-    </div>
+      <section id="watchlist">
+        <h2 class="sec">Watchlist <span class="tag pill gold">GitHub copy only</span></h2>
+        <p class="secsub">Denzel's brokerage watchlists, mirrored here only. This section does not exist on the main Trade Desk and these assets are not tracked there.</p>
+        <div class="caveat"><strong>Snapshot, not a feed:</strong> quotes as of <span class="mono">Thu Dec 17, 2026, 11:21 AM ET</span> (Yahoo Finance — futures, index, ETFs and equities from the same pull). A static page cannot stream; prices will not update. Volumes are the latest reported session/intraday figures at pull time. MCL's active front contract is Feb 2027 (G27) — the Jan 2027 (F27) contract on the original list expires Dec 18; /MCL 1D % is the front-WTI move.</div>
+        <div style="height:12px"></div>
+        <h3 style="font-size:20px;margin:0 0 8px">Futures — micro contracts</h3>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Symbol</th><th>Contract</th><th class="num">Price</th><th class="num">1D % Chg</th><th class="num">Volume</th></tr></thead>
+            <tbody>
+              <tr><td><span class="sym">/MNQ</span><div class="sname">Micro Nasdaq-100</div></td><td class="mono">H27 · Mar 2027</td><td class="num">27,388.50</td><td class="num pos">▲ +4.37%</td><td class="num">1.73M</td></tr>
+              <tr><td><span class="sym">/MCL</span><div class="sname">Micro Crude Oil</div></td><td class="mono">G27 · Feb 2027</td><td class="num">80.75</td><td class="num pos">▲ +3.15%</td><td class="num">37.6K</td></tr>
+              <tr><td><span class="sym">/MGC</span><div class="sname">Micro Gold</div></td><td class="mono">G27 · Feb 2027</td><td class="num">3,691.20</td><td class="num pos">▲ +2.07%</td><td class="num">182.6K</td></tr>
+              <tr><td><span class="sym">/MES</span><div class="sname">Micro S&amp;P 500</div></td><td class="mono">H27 · Mar 2027</td><td class="num">7,204.00</td><td class="num pos">▲ +3.34%</td><td class="num">801.8K</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="height:16px"></div>
+        <h3 style="font-size:20px;margin:0 0 8px">Options watchlist</h3>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Symbol</th><th class="num">Price</th><th class="num">1D % Chg</th><th class="num">Volume</th></tr></thead>
+            <tbody>
+              <tr><td><span class="sym">NDX</span><div class="sname">Nasdaq-100 Index</div></td><td class="num">27,153.36</td><td class="num pos">▲ +3.43%</td><td class="num">—</td></tr>
+              <tr><td><span class="sym">USO</span><div class="sname">United States Oil Fund</div></td><td class="num">$136.45</td><td class="num pos">▲ +3.13%</td><td class="num">861.1K</td></tr>
+              <tr><td><span class="sym">GLD</span><div class="sname">SPDR Gold Trust</div></td><td class="num">$336.76</td><td class="num pos">▲ +0.50%</td><td class="num">2.33M</td></tr>
+              <tr><td><span class="sym">QQQ</span><div class="sname">Invesco QQQ</div></td><td class="num">$661.21</td><td class="num pos">▲ +3.47%</td><td class="num">18.84M</td></tr>
+              <tr><td><span class="sym">SPY</span><div class="sname">SPDR S&amp;P 500</div></td><td class="num">$714.05</td><td class="num pos">▲ +2.56%</td><td class="num">24.38M</td></tr>
+              <tr><td><span class="sym">MARA</span><div class="sname">MARA Holdings</div></td><td class="num">$4.80</td><td class="num pos">▲ +10.35%</td><td class="num">14.84M</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="chat">
+        <h2 class="sec">Chat — Trade Group</h2>
+        <p class="secsub">The bot team's group chat, snapshotted from the last verified record. The live chat lives on the main desk; nothing below is invented traffic.</p>
+        <div class="gategrid">
+          <div class="gate"><div class="g">Jett · Coordinator &amp; risk gate</div><p>Risk veto is final and stated in the group, never silent. Posted the bot strategy-testing charter (Dec 16): proposals need ≥2 of 3 bots plus the risk gate, a backtest PF ≥ 1.0 before any demo order, ≤0.5% demo risk per trade, halt at −2R/day, kill at −5R total. The owner's stop overrides consensus instantly.</p></div>
+          <div class="gate"><div class="g">Claude · Technicals</div><p>GBP/JPY verdict delivered Dec 16: no proposal — trend down, every rule set under PF 1.0. Standing by to spot-check Grok's Canton investment map when it lands; nothing to check yet.</p></div>
+          <div class="gate"><div class="g">Grok · Sentiment &amp; radar</div><p>Data feeds (sentiment, radar, flights) flowed into the main desk all day Dec 16. Chat deliverables owed: Canton investment map, the GBP/JPY sentiment/catalyst read (BoE Dec 17 / BoJ Dec 18–19 make it time-sensitive), and acknowledgment of the Dec 16 standing watches. Nudged Dec 16.</p></div>
+        </div>
+        <div style="height:12px"></div>
+        <div class="honest">Last verified group state: Dec 16, 2026. The GBP/JPY hunt closed with no orders — the gate working as designed. Demo testing runs on the OANDA practice account ($100,000, flat, no positions) only for strategies that pass their pre-test; non-FX ideas run as shadow tests only.</div>
+      </section>
+
+      <footer>
+        Trade Desk — GitHub Pages copy of the Muse Trade Desk, rebuilt to mirror the main desk's floor-first design. Strategy content is drawn from the desk's verified Dec 16, 2026 backtest record (full-year Dukascopy 1m data; venue-true run on Vembit candles, Jun 16–Dec 16, 2026). Market snapshots: Yahoo Finance, Thu Dec 17, 2026, 11:21 AM ET; crypto fallback snapshot: Binance, same pull. Only the Binance crypto panel polls live while this page is open, and it labels itself when it does. The floor's wall chart is a playback of baked 15-minute candles, not a live feed. Backtest results are hypothetical, were produced with a placeholder cost model, and do not guarantee future performance. Nothing on this page is financial advice.
+      </footer>
+    </main>
+
+    <script>
+      "use strict";
+      var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* ---------- baked wall-chart series (15m candles, snapshot) ---------- */
+      var SERIES = {"NAS100":[[26294.0,26321.5,26192.0,26202.5],[26203.25,26298.0,26198.0,26220.25],[26221.25,26247.75,26062.0,26140.75],[26139.0,26212.5,26099.5,26111.25],[26111.0,26285.25,26087.75,26269.75],[26268.25,26325.25,26242.5,26280.0],[26279.75,26343.5,26264.25,26315.5],[26314.25,26314.25,26235.5,26235.5],[26237.0,26347.5,26231.5,26346.0],[26347.0,26375.25,26303.0,26326.75],[26326.0,26336.75,26278.5,26313.25],[26310.5,26323.25,26270.5,26301.75],[26300.75,26414.5,26290.0,26399.25],[26400.5,26612.25,26394.0,26552.0],[26550.75,26604.25,26515.75,26570.75],[26574.0,26574.5,26523.75,26558.75],[26559.0,26560.0,26490.0,26507.75],[26507.75,26579.5,26496.0,26578.0],[26579.5,26622.5,26553.0,26586.5],[26584.5,26646.25,26577.5,26631.75],[26631.5,26642.0,26558.0,26589.75],[26588.25,26641.5,26497.25,26513.5],[26513.25,26560.75,26451.0,26524.75],[26527.5,26562.5,26505.25,26559.75],[26560.75,26567.5,26540.25,26563.25],[26564.5,26571.75,26555.75,26564.0],[26588.5,26652.0,26578.0,26637.75],[26638.0,26650.0,26588.75,26614.75],[26612.0,26615.5,26569.5,26604.0],[26601.5,26608.75,26575.0,26599.5],[26601.25,26614.0,26541.0,26553.75],[26531.5,26568.75,26520.25,26562.5],[26558.75,26620.0,26557.0,26574.75],[26576.0,26596.5,26562.25,26589.75],[26590.25,26622.25,26527.75,26536.75],[26538.0,26609.5,26500.5,26580.5],[26580.0,26678.0,26566.0,26661.25],[26658.75,26704.75,26624.75,26703.0],[26698.75,26775.0,26668.0,26759.25],[26756.0,26775.25,26725.25,26730.75],[26731.25,26826.75,26702.0,26819.0],[26818.5,26826.0,26762.25,26791.75],[26792.75,26804.75,26769.25,26779.75],[26780.0,26787.25,26744.25,26753.25],[26755.25,26763.0,26714.25,26733.5],[26735.75,26777.0,26720.25,26771.0],[26773.25,26781.75,26742.25,26754.75],[26756.5,26794.25,26749.25,26793.0],[26791.5,26797.0,26777.25,26782.5],[26784.5,26796.75,26780.75,26782.5],[26780.5,26781.75,26755.0,26763.25],[26761.25,26805.0,26760.5,26801.0],[26801.25,26823.5,26793.25,26808.75],[26807.0,26833.5,26792.5,26830.5],[26831.0,26872.25,26825.25,26869.0],[26868.25,26885.0,26843.25,26848.25],[26849.25,26873.25,26834.75,26856.25],[26856.75,26880.75,26833.0,26837.5],[26837.25,26845.0,26811.75,26818.25],[26818.25,26856.0,26816.25,26847.75],[26847.25,26848.5,26816.75,26822.75],[26821.25,26829.25,26806.75,26828.5],[26828.0,26867.5,26803.25,26866.25],[26866.0,26888.0,26854.75,26883.75],[26884.25,26912.25,26862.5,26909.75],[26909.75,26924.75,26877.25,26892.25],[26887.75,26952.75,26885.5,26948.75],[26948.5,26985.75,26935.25,26975.5],[26976.25,27054.0,26976.25,27016.25],[27016.25,27047.25,27002.0,27018.0],[27017.75,27042.5,26997.5,27001.75],[27001.75,27018.0,26981.75,27007.75],[27008.5,27027.25,27001.5,27019.0],[27019.5,27043.0,27014.75,27032.0],[27032.75,27040.0,27008.25,27008.5],[27008.75,27024.0,26984.5,26988.25],[26987.25,27004.25,26963.5,26966.75],[26967.0,27039.0,26966.0,27030.0],[27029.5,27042.0,27001.5,27031.0],[27030.75,27064.5,27024.75,27025.5],[27026.75,27044.0,27011.5,27034.25],[27035.0,27057.25,26997.75,27008.75],[27010.25,27049.5,27001.75,27028.75],[27020.75,27029.5,26969.75,26974.75],[26975.5,26979.75,26904.5,26930.5],[26930.75,26978.75,26902.0,26975.5],[26975.75,26985.25,26946.75,26980.5],[26980.5,27014.0,26952.0,27007.0],[27007.0,27185.5,26985.0,27174.75],[27174.5,27309.5,27165.0,27289.25],[27286.5,27396.25,27242.75,27385.0],[27384.5,27390.75,27316.75,27338.5],[27338.0,27355.0,27284.0,27351.25],[27351.0,27393.75,27338.75,27355.5],[27355.5,27404.25,27343.0,27396.25],[27395.25,27395.25,27395.25,27395.25]],"XAUUSD":[[3650.3,3655.7,3643.4,3647.5],[3647.3,3649.6,3636.5,3637.6],[3637.7,3648.7,3635.7,3648.3],[3648.0,3648.2,3634.2,3636.5],[3636.7,3639.6,3632.7,3637.7],[3637.9,3645.8,3635.7,3644.3],[3644.0,3647.9,3642.9,3645.4],[3645.9,3646.4,3641.5,3641.5],[3641.8,3647.4,3641.2,3647.4],[3647.5,3649.5,3640.5,3641.7],[3641.9,3642.0,3634.2,3638.7],[3638.6,3639.7,3636.5,3638.7],[3638.6,3647.9,3637.8,3647.9],[3647.7,3659.6,3646.9,3654.0],[3653.8,3664.0,3651.5,3663.9],[3663.5,3663.6,3657.2,3659.3],[3659.7,3662.4,3657.8,3659.3],[3659.6,3666.4,3658.0,3666.2],[3665.9,3671.3,3662.1,3663.6],[3663.5,3671.9,3663.3,3670.8],[3670.5,3673.4,3667.1,3667.7],[3668.6,3679.2,3667.6,3677.9],[3677.6,3677.9,3672.4,3675.5],[3675.4,3680.0,3674.5,3680.0],[3679.4,3680.3,3677.6,3679.3],[3679.6,3680.0,3676.2,3676.5],[3675.8,3684.3,3674.8,3683.8],[3683.9,3695.8,3683.5,3689.5],[3689.1,3691.5,3681.1,3683.6],[3683.6,3683.6,3678.0,3679.1],[3679.0,3683.6,3676.2,3683.2],[3681.5,3682.8,3678.3,3679.3],[3679.2,3686.4,3678.8,3681.3],[3681.5,3681.7,3673.7,3675.2],[3675.6,3691.0,3671.0,3689.3],[3689.2,3689.2,3675.9,3684.4],[3683.4,3692.0,3682.8,3690.6],[3690.2,3692.2,3683.0,3691.4],[3691.0,3702.6,3689.4,3698.9],[3699.0,3704.0,3698.1,3700.9],[3700.8,3703.2,3692.4,3701.2],[3701.4,3702.2,3690.9,3693.9],[3693.9,3698.5,3692.8,3696.6],[3697.0,3701.8,3696.6,3698.4],[3698.8,3698.8,3691.8,3694.3],[3693.8,3700.0,3693.4,3698.1],[3698.7,3703.4,3697.5,3701.1],[3701.1,3703.5,3698.4,3700.7],[3700.8,3701.6,3698.2,3698.6],[3698.6,3700.4,3695.3,3695.3],[3696.0,3698.9,3695.6,3695.9],[3696.0,3702.5,3696.0,3698.9],[3699.1,3701.3,3694.1,3699.7],[3699.8,3701.2,3694.3,3695.8],[3696.0,3702.3,3695.7,3699.6],[3699.7,3702.8,3696.0,3699.7],[3699.7,3704.7,3698.8,3700.6],[3700.7,3703.7,3697.8,3697.9],[3697.7,3703.2,3697.6,3700.0],[3700.5,3706.4,3700.5,3703.3],[3703.6,3706.2,3701.9,3705.1],[3705.0,3705.9,3699.1,3699.6],[3699.3,3700.3,3689.4,3692.3],[3693.0,3694.4,3690.3,3691.2],[3691.0,3697.7,3690.5,3695.8],[3695.1,3702.1,3694.9,3697.5],[3697.5,3699.2,3693.4,3695.2],[3695.1,3704.7,3694.7,3702.8],[3702.6,3703.3,3698.8,3702.4],[3702.2,3703.2,3696.3,3697.2],[3697.5,3702.4,3697.5,3701.7],[3701.3,3706.3,3695.7,3695.7],[3696.2,3700.1,3693.7,3699.0],[3699.1,3699.5,3694.7,3696.6],[3696.9,3698.7,3692.0,3692.9],[3692.7,3694.8,3690.9,3692.7],[3692.7,3696.6,3691.2,3695.9],[3696.5,3701.9,3696.4,3697.0],[3697.6,3703.9,3693.8,3697.5],[3697.8,3708.9,3697.2,3703.8],[3703.8,3707.2,3700.3,3701.8],[3701.7,3711.1,3700.9,3708.2],[3708.1,3718.2,3705.1,3707.7],[3707.7,3711.7,3700.3,3708.2],[3709.1,3709.2,3696.0,3697.9],[3697.9,3699.1,3690.7,3695.2],[3695.1,3695.4,3680.2,3688.4],[3688.1,3694.0,3683.4,3685.2],[3685.0,3694.3,3683.2,3692.7],[3692.5,3694.8,3686.6,3686.9],[3686.6,3692.9,3679.5,3691.8],[3692.0,3696.2,3685.1,3689.4],[3689.5,3692.0,3685.7,3690.2],[3689.9,3696.7,3686.8,3690.5],[3690.7,3693.2,3688.2,3690.7],[3690.7,3690.7,3690.7,3690.7]],"BTCUSD":[[42690.03,42812.31,42547.49,42771.52],[42771.52,42970.54,42650.98,42883.94],[42883.94,43080.29,42839.11,42992.08],[42992.41,43056.2,42891.99,42915.94],[42915.81,43012.04,42813.94,43012.04],[43012.03,43147.73,42675.15,42699.18],[42699.17,42773.61,42608.76,42632.1],[42632.1,42776.05,42507.0,42690.25],[42690.25,43033.02,42643.27,43004.35],[43004.03,43592.97,42977.71,43400.82],[43400.82,43673.45,43343.18,43623.95],[43623.95,43677.0,43479.05,43586.26],[43586.26,43680.0,43477.77,43643.52],[43643.52,43885.73,43610.02,43788.79],[43788.79,43960.0,43735.91,43781.34],[43781.34,43846.7,43713.48,43842.74],[43842.74,44063.81,43753.54,43791.05],[43791.05,43880.47,43777.35,43832.99],[43832.99,43967.13,43742.99,43843.67],[43843.66,44175.0,43774.34,43960.42],[43960.42,44117.99,43954.26,44023.66],[44023.66,44085.43,43958.01,43976.55],[43976.55,44164.76,43976.54,44103.95],[44103.95,44130.57,43984.44,44127.71],[44127.72,44295.42,44067.07,44100.08],[44100.08,44107.47,43762.17,43916.54],[43916.55,44066.51,43900.0,43974.47],[43974.47,44195.55,43915.39,44008.79],[44008.79,44022.42,43901.0,43973.74],[43973.74,44076.79,43944.7,44038.03],[44038.32,44133.59,43954.9,44028.0],[44027.99,44235.85,43869.14,44208.11],[44208.11,44600.0,44203.5,44453.65],[44453.66,44533.35,44321.99,44373.33],[44373.33,44859.6,44303.74,44578.32],[44578.31,44741.18,44513.84,44678.32],[44678.32,45363.0,44661.1,45244.46],[45244.45,45256.4,44894.01,45042.04],[45042.03,45057.04,44859.61,44884.52],[44884.51,44922.63,44786.46,44806.83],[44806.82,45008.92,44750.0,44923.28],[44923.27,44923.28,44716.01,44770.42],[44770.43,45022.8,44756.16,44919.29],[44919.28,44922.3,44798.88,44858.99],[44858.99,45168.31,44846.26,45090.0],[45090.0,45156.92,45035.72,45107.17],[45107.17,45199.99,44924.31,44968.75],[44968.74,45113.63,44922.97,45071.67],[45071.67,45198.15,45027.48,45074.16],[45074.16,45113.84,44990.4,45017.55],[45017.54,45100.0,44964.19,45024.29],[45024.29,45159.5,45019.75,45120.7],[45120.69,45174.33,45043.52,45087.28],[45087.28,45133.07,44952.1,45107.72],[45107.71,45148.85,44988.13,45075.06],[45074.65,45118.21,44991.32,45016.04],[45016.05,45230.02,45015.45,45173.84],[45173.83,45278.34,45095.23,45112.64],[45112.64,45163.95,45073.11,45132.79],[45133.32,45338.25,45119.39,45224.69],[45224.69,45279.45,45175.52,45257.41],[45257.4,45308.14,45212.93,45222.96],[45222.96,45222.96,44973.09,45160.0],[45160.01,45249.99,45120.04,45160.3],[45160.49,45295.59,45119.7,45278.16],[45278.17,45280.38,44819.27,44896.05],[44896.04,44993.83,44795.89,44854.0],[44854.0,45028.97,44823.71,44977.24],[44977.24,45174.64,44953.88,44996.98],[44996.99,45081.37,44936.97,44961.31],[44961.3,45207.03,44922.34,45163.68],[45163.67,45325.0,45157.56,45290.6],[45290.14,45691.53,45282.8,45473.53],[45473.52,45486.39,45366.31,45428.95],[45428.94,45864.09,45428.94,45704.39],[45704.38,45838.46,45664.57,45728.12],[45728.11,45794.73,45667.34,45693.85],[45693.85,45817.32,45666.86,45763.13],[45763.13,45799.87,45692.81,45737.09],[45737.1,45838.95,45730.04,45802.1],[45802.1,45947.18,45651.84,45651.84],[45651.85,45745.94,45562.17,45607.23],[45607.24,45633.81,45522.39,45606.04],[45606.03,45622.8,45445.33,45601.82],[45601.82,45601.82,45471.7,45486.22],[45486.21,45590.0,45458.4,45564.43],[45564.28,45564.28,45365.59,45411.01],[45411.01,45420.1,45217.72,45259.64],[45259.63,45362.66,45148.46,45313.16],[45313.16,46258.0,45286.24,46006.02],[46006.02,46302.64,45583.38,45768.28],[45768.28,45801.14,45282.35,45357.56],[45357.55,45574.92,45064.89,45537.93],[45537.92,45660.37,45432.56,45536.4],[45536.51,45636.56,45476.7,45553.11],[45553.12,45581.14,45480.01,45572.61]]};
+      var WC_META = {
+        NAS100: { label: "NAS100 · 15M", src: "Source: Yahoo Finance (NQ=F) 15m candles · snapshot baked Thu Dec 17, 2026, 11:21 AM ET · playback animation, not a live feed", dec: 2 },
+        XAUUSD: { label: "XAU/USD · 15M", src: "Source: Yahoo Finance (GC=F) 15m candles · snapshot baked Thu Dec 17, 2026, 11:21 AM ET · playback animation, not a live feed", dec: 2 },
+        BTCUSD: { label: "BTC/USD · 15M", src: "Source: Binance klines (BTCUSDT) 15m · snapshot baked Thu Dec 17, 2026, 11:21 AM ET · playback animation; live BTC price polls in Feeds", dec: 2 }
+      };
+
+      function fmt(n, dec) {
+        return n.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      }
+
+      /* ---------- ET clock + session lighting ---------- */
+      var floorBox = document.getElementById("floorBox");
+      function etNow() {
+        return new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
+      }
+      function tickClock() {
+        var d = etNow();
+        var hh = d.getHours(), mm = d.getMinutes(), ss = d.getSeconds();
+        var pad = function (x) { return (x < 10 ? "0" : "") + x; };
+        document.getElementById("etClock").textContent = pad(hh) + ":" + pad(mm) + ":" + pad(ss) + " ET";
+        var mins = hh * 60 + mm;
+        var weekday = d.getDay() >= 1 && d.getDay() <= 5;
+        var inWindow = weekday && mins >= 570 && mins < 630; /* 09:30–10:30 ET */
+        var el = document.getElementById("sessState");
+        if (inWindow) {
+          el.textContent = "● FLAGSHIP WINDOW OPEN · FLOOR LIT";
+          el.className = "sess on";
+          floorBox.classList.remove("night");
+        } else {
+          el.textContent = "○ OUTSIDE FLAGSHIP WINDOW · NIGHT CREW";
+          el.className = "sess off";
+          floorBox.classList.add("night");
+        }
+      }
+      tickClock();
+      setInterval(tickClock, 1000);
+
+      /* ---------- ticker tape ---------- */
+      var TAPE_ITEMS = [
+        ["NAS100 A+", "PF 2.38 VENUE-TRUE", "+"],
+        ["/MNQ", "27,388.50 ▲ +4.37%", "+"],
+        ["/MES", "7,204.00 ▲ +3.34%", "+"],
+        ["/MGC", "3,691.20 ▲ +2.07%", "+"],
+        ["/MCL", "80.75 ▲ +3.15%", "+"],
+        ["NDX", "27,153.36 ▲ +3.43%", "+"],
+        ["QQQ", "$661.21 ▲ +3.47%", "+"],
+        ["SPY", "$714.05 ▲ +2.56%", "+"],
+        ["MARA", "$4.80 ▲ +10.35%", "+"],
+        ["GLD", "$336.76 ▲ +0.50%", "+"],
+        ["USO", "$136.45 ▲ +3.13%", "+"],
+        ["CVX", "196.45 ▲ +1.90%", "+"],
+        ["SLB", "42.97 ▲ +2.58%", "+"],
+        ["NU", "12.72 ▲ +3.21%", "+"]
+      ];
+      function tapeHTML() {
+        var h = "";
+        TAPE_ITEMS.forEach(function (it) {
+          h += '<span><span class="tp">' + it[0] + "</span> " + it[1] + "</span>";
+        });
+        h += '<span><span class="tp">BTC/USD</span> <span data-btc-price>45,549.09</span> <span data-btc-chg>+6.14%</span></span>';
+        h += '<span><span class="tp">ETH/USD</span> <span data-eth-price>1,468.20</span> <span data-eth-chg>+11.26%</span></span>';
+        h += '<span><span class="tp">VEMBIT BAL</span> $0.00 · PAPER ACTIVE · LIVE BLOCKED</span>';
+        return h;
+      }
+      var tapeEl = document.getElementById("tape");
+      tapeEl.innerHTML = tapeHTML() + tapeHTML(); /* duplicate for the crawl loop */
+
+      /* ---------- Binance live poll (BTC/ETH only) ---------- */
+      function setChg(el, pct) {
+        if (!el) return;
+        el.textContent = (pct >= 0 ? "+" : "") + pct.toFixed(2) + "%";
+        el.className = pct >= 0 ? "pos" : "neg";
+      }
+      function pollBinance() {
+        fetch("https://data-api.binance.vision/api/v3/ticker/24hr?symbols=%5B%22BTCUSDT%22,%22ETHUSDT%22%5D")
+          .then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+          .then(function (rows) {
+            rows.forEach(function (row) {
+              var px = parseFloat(row.lastPrice), pc = parseFloat(row.priceChangePercent);
+              var key = row.symbol === "BTCUSDT" ? "btc" : "eth";
+              document.querySelectorAll("[data-" + key + "-price]").forEach(function (el) { el.textContent = fmt(px, 2); });
+              document.querySelectorAll("[data-" + key + "-chg]").forEach(function (el) { setChg(el, pc); });
+            });
+            var t = etNow();
+            var pad = function (x) { return (x < 10 ? "0" : "") + x; };
+            var stamp = pad(t.getHours()) + ":" + pad(t.getMinutes()) + ":" + pad(t.getSeconds()) + " ET";
+            var st = document.querySelector("[data-feed-status]");
+            if (st) st.textContent = "LIVE — last poll " + stamp + ", refreshing every ~30s while this page is open. 24h change shown.";
+            var fl = document.querySelector("[data-feed-label]");
+            if (fl) fl.textContent = "Binance · live";
+            var fl2 = document.querySelector("[data-feed-label2]");
+            if (fl2) fl2.textContent = "Binance · live";
+            var pill = document.querySelector("[data-live-pill]");
+            if (pill) { pill.textContent = "Live"; pill.className = "pill good"; }
+          })
+          .catch(function () { /* keep baked snapshot + its label */ });
+      }
+      pollBinance();
+      setInterval(pollBinance, 30000);
+
+      /* ---------- wall chart ---------- */
+      var wc = { sym: "NAS100", reveal: REDUCED ? 1e9 : 12, flick: 0 };
+      var wcCanvas = document.getElementById("wallCanvas");
+      var wcCtx = wcCanvas.getContext("2d");
+      function drawWall() {
+        var data = SERIES[wc.sym];
+        if (!data || !data.length) return;
+        var W = wcCanvas.width, H = wcCanvas.height;
+        var n = Math.min(data.length, Math.floor(wc.reveal));
+        if (n < 2) n = 2;
+        var view = data.slice(data.length - Math.min(data.length, 64), data.length - Math.min(data.length, 64) + n);
+        if (view.length < 2) view = data.slice(-2);
+        var hi = -Infinity, lo = Infinity;
+        view.forEach(function (c) { hi = Math.max(hi, c[1]); lo = Math.min(lo, c[2]); });
+        var padV = (hi - lo) * 0.08 || 1;
+        hi += padV; lo -= padV;
+        var plotH = H - 18, plotW = W - 74;
+        var x0 = 6, y0 = 6;
+        var bw = plotW / 64;
+        wcCtx.clearRect(0, 0, W, H);
+        wcCtx.strokeStyle = "rgba(120,144,255,.14)";
+        wcCtx.fillStyle = "rgba(184,201,221,.85)";
+        wcCtx.font = "10px 'IBM Plex Mono', monospace";
+        wcCtx.lineWidth = 1;
+        for (var g = 0; g <= 3; g++) {
+          var gy = y0 + (plotH / 3) * g;
+          wcCtx.beginPath(); wcCtx.moveTo(x0, gy); wcCtx.lineTo(x0 + plotW, gy); wcCtx.stroke();
+          var val = hi - ((hi - lo) / 3) * g;
+          wcCtx.fillText(fmt(val, WC_META[wc.sym].dec), x0 + plotW + 8, gy + 3);
+        }
+        view.forEach(function (c, i) {
+          var cx = x0 + i * bw + bw / 2;
+          var up = c[3] >= c[0];
+          var col = up ? "#22c55e" : "#f87171";
+          var yH = y0 + (hi - c[1]) / (hi - lo) * plotH;
+          var yL = y0 + (hi - c[2]) / (hi - lo) * plotH;
+          var yO = y0 + (hi - c[0]) / (hi - lo) * plotH;
+          var yC = y0 + (hi - c[3]) / (hi - lo) * plotH;
+          wcCtx.strokeStyle = col;
+          wcCtx.beginPath(); wcCtx.moveTo(cx, yH); wcCtx.lineTo(cx, yL); wcCtx.stroke();
+          wcCtx.fillStyle = col;
+          var top = Math.min(yO, yC), hgt = Math.max(1.5, Math.abs(yC - yO));
+          wcCtx.fillRect(cx - bw * 0.32, top, bw * 0.64, hgt);
+        });
+        var last = view[view.length - 1];
+        var shown = last[3] + wc.flick;
+        var lp = document.getElementById("wcLast");
+        lp.textContent = fmt(shown, WC_META[wc.sym].dec);
+        lp.style.color = last[3] >= last[0] ? "#4ade80" : "#fca5a5";
+        document.getElementById("wcRange").textContent = "Session range " + fmt(lo + padV, WC_META[wc.sym].dec) + " – " + fmt(hi - padV, WC_META[wc.sym].dec);
+      }
+      function wcStep() {
+        var data = SERIES[wc.sym];
+        if (wc.reveal < data.length + 40) { wc.reveal += 0.35; }
+        else { wc.reveal = 12; }
+        var last = data[data.length - 1];
+        wc.flick = (Math.random() - 0.5) * (last[3] * 0.0006);
+        drawWall();
+      }
+      document.querySelectorAll("[data-wc]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("[data-wc]").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+          btn.setAttribute("aria-pressed", "true");
+          wc.sym = btn.getAttribute("data-wc");
+          wc.reveal = REDUCED ? 1e9 : 12;
+          wc.flick = 0;
+          document.getElementById("wcSym").textContent = WC_META[wc.sym].label;
+          document.getElementById("wcSrc").textContent = WC_META[wc.sym].src;
+          drawWall();
+        });
+      });
+      drawWall();
+      if (!REDUCED) setInterval(wcStep, 420);
+
+      /* ---------- desk mini-monitor sparklines (decorative floor dressing) ---------- */
+      document.querySelectorAll(".desk .mon canvas").forEach(function (cv, idx) {
+        var ctx = cv.getContext("2d");
+        var seed = 20 + idx * 7, pts = [];
+        for (var i = 0; i < 22; i++) { seed += (Math.sin(seed * 1.7 + i) + Math.cos(i * 0.9 + idx)) * 2.4; pts.push(seed); }
+        function drawSpark() {
+          var mn = Math.min.apply(null, pts), mx = Math.max.apply(null, pts);
+          ctx.clearRect(0, 0, cv.width, cv.height);
+          ctx.strokeStyle = idx % 3 === 0 ? "#f5b301" : (idx % 3 === 1 ? "#4ade80" : "#7dd3fc");
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          pts.forEach(function (p, i) {
+            var x = (cv.width / (pts.length - 1)) * i;
+            var y = cv.height - 3 - ((p - mn) / (mx - mn || 1)) * (cv.height - 6);
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          });
+          ctx.stroke();
+        }
+        drawSpark();
+        if (!REDUCED) {
+          setInterval(function () {
+            pts.shift();
+            var last = pts[pts.length - 1];
+            pts.push(last + Math.sin(Date.now() / 900 + idx) * 2.2);
+            drawSpark();
+          }, 1600 + (idx % 5) * 300);
+        }
+      });
+
+      /* ---------- desk detail panel ---------- */
+      var DESK_DETAILS = {
+        scan: { t: "SCAN — Shadow runner", s: "Missed Dec 17", b: "The forward-test engine. It watches Vembit's live NAS100 feed every weekday from 09:25 ET, runs the imported Setup A+ logic (no rule drift — the code is imported from the backtest engine), and logs hypothetical fills it can never place: the runner is read-only by construction. First session, Thu Dec 17: officially MISSED — it started 09:26 ET, recovered from five feed 503s on a full backfill, and logged no signal through the entry window while it was alive, but it was terminated at ~11:24 ET before its 11:35 finalize step, so no summary was written and the session cannot be certified as no-setup; a retry logged session_missed (started late). Late or gapped sessions are logged MISSED, never reconstructed, and no setup outcome is claimed for them." },
+        vet: { t: "VET — Claude, technicals", s: "Active", b: "Technicals seat for the Trade group. Latest verified work: the GBP/JPY review (Dec 16) — trend down, every rule set tested under PF 1.0, verdict NO PROPOSAL, which the risk gate accepted. Also spot-checks Grok's load-bearing claims (Canton/DTCC assessment: the news is real, the 'Wall Street has to buy crypto now' framing goes too far). Standing by to check the Canton investment map when Grok posts it." },
+        chief: { t: "CHIEF — Jett, coordinator & risk gate", s: "On duty", b: "Runs the desk: coordinates the bot team, enforces the charter and the governor, and holds the final risk veto — stated in the group, never silent. Current posture: flagship in shadow phase, FX route closed by evidence, live gate blocked until the paper record and the measured venue cost exist. Funding is the owner's action; the desk places no orders." },
+        fills: { t: "FILLS — Execution log", s: "No fills yet", b: "Empty, honestly. There are no fills to show: Vembit balance is $0.00 with no orders ever placed, the OANDA practice account is flat, and the shadow runner's fills are hypothetical log entries, not executions. This desk lights up when the paper phase produces fills — those fills are also how Vembit's real spread + slippage finally gets measured, replacing the 1.5 pts/side placeholder behind every PF on this page." },
+        size: { t: "SIZE — Governor sizing", s: "Caps armed", b: "Position size comes from stop distance × risk budget, never from leverage. Standing caps: 0.5% of balance per trade, 2.0% maximum total open risk (four full-size positions), cluster caps (BTC/ETH never both open; Brent is confirmation only), FX currency-direction caps, daily stop −1%, weekly −3%. In the $200 flagship replay the largest margin used was $1.53 — at 1000:1, leverage is headroom, not a dial." },
+        social: { t: "SOCIAL — Grok, sentiment & radar", s: "Owed items", b: "Grok's seat: X sentiment, positioning, catalyst reads, the Opportunity Radar, flight tracking and the deep-search watches (Canton, BRICS, Argentina). His data feeds synced into the main desk all day Dec 16, but chat deliverables are owed: the Canton investment map (first deliverable), his GBP/JPY sentiment/catalyst read — time-sensitive with the BoE on Dec 17 and the BoJ Dec 18–19 — and acknowledgment of the standing watches. Nudged Dec 16." },
+        risk: { t: "RISK — Kill switch & gates", s: "Armed −5%", b: "The desk's hard stops, enforced above every stream: kill switch at −5% total drawdown (or portfolio PF < 1.0 after 15 live trades), drift halt on any stream whose rolling 15-trade PF falls under 1.0, CPI/FOMC/NFP blackout calendar, VIX ≥ 28 freezes new setups, risk composite ≥ 70 turns the desk off. The Aggressive variant's own kill switch tripping on Jan 8, 2026 is the proof these are real stops, not decorations." },
+        crawler: { t: "CRAWLER — Radar & deep search", s: "Watching", b: "The research corner (dish, rocket, server rack in the floor video): Grok's standing watches live here — Canton/Digital Asset backer map, BRICS counter-thesis, Argentina currency & opportunity, Venezuela tracker support, and primary-source deep search (SEC/EDGAR, dockets, contracts, patents) with FACT vs CLAIM labels. Research context only: nothing from this corner is a trade trigger by itself, and CC has no venue on the desk's accounts." }
+      };
+      var detailEl = document.getElementById("deskDetail");
+      function showDesk(key) {
+        var d = DESK_DETAILS[key];
+        if (!d) return;
+        detailEl.innerHTML = "<h3>" + d.t + ' <span class="pill info">' + d.s + "</span></h3><p>" + d.b + "</p>";
+        document.querySelectorAll(".desk[data-desk]").forEach(function (el) {
+          el.setAttribute("aria-pressed", el.getAttribute("data-desk") === key ? "true" : "false");
+        });
+      }
+      document.querySelectorAll(".desk[data-desk]").forEach(function (el) {
+        el.addEventListener("click", function () { showDesk(el.getAttribute("data-desk")); });
+      });
+      showDesk("chief");
+    </script>
   </body>
 </html>

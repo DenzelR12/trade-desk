@@ -396,15 +396,11 @@
       .desk[data-desk="chief"] .bot::before { width: 47px; height: 39px; top: -9px; background: linear-gradient(180deg, #8a5a34, #6d4525); border-color: #4e342e; border-radius: 12px 12px 5px 5px; }
       .chairlabel { position: absolute; top: -5px; left: 50%; transform: translateX(-50%); font-family: "IBM Plex Mono", monospace; font-size: 7.5px; font-weight: 700; letter-spacing: .14em; color: #ffd9a0; z-index: 3; }
       .stamp { right: 14px; top: 2px; }
-      /* risk forge counter */
+      /* risk counter */
       .counter { display: block; width: 100%; height: 30px; margin-top: 30px; background: linear-gradient(180deg, #3a4266, #262d4f); border: 1px solid #1b2142; border-radius: 4px; position: relative; flex: 0 0 auto; }
       .counter .cab { position: absolute; bottom: 4px; width: 25%; height: 19px; background: #2b3358; border: 1px solid #1b2142; border-radius: 2px; }
       .counter .cab::after { content: ""; position: absolute; left: 50%; top: 3px; width: 11px; height: 3px; margin-left: -5px; border-radius: 2px; background: #79819e; }
       .counter .cab.l { left: 7%; } .counter .cab.r { right: 7%; }
-      .forge { position: absolute; left: 11px; top: -25px; width: 35px; height: 27px; background: linear-gradient(180deg, #f59e0b, #b45309); border: 1px solid #7c2d12; border-radius: 15px 15px 4px 4px; box-shadow: 0 0 18px rgba(249,115,22,.55); }
-      .forge::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: 17px; height: 9px; margin-left: -8px; border-radius: 3px; background: #431407; box-shadow: inset 0 0 6px #f97316; }
-      .forge .ffire { position: absolute; left: 50%; top: -9px; width: 12px; height: 16px; margin-left: -6px; background: radial-gradient(circle at 50% 82%, #fff7cc, #fbbf24 45%, #f97316 78%, rgba(249,115,22,0)); border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; animation: flick .45s ease-in-out infinite alternate; transform-origin: 50% 100%; }
-      @keyframes flick { from { transform: scaleY(.86) rotate(-3deg); } to { transform: scaleY(1.12) rotate(3deg); } }
       /* crawler props corner */
       .props { display: flex; align-items: flex-end; justify-content: center; gap: 9px; min-height: 52px; }
       .rack { display: block; width: 36px; height: 50px; background: #10182e; border: 1px solid #2c3a6e; border-radius: 3px; padding: 4px 5px; }
@@ -432,7 +428,7 @@
         .desks { grid-template-columns: 1fr; grid-template-areas: "scan" "vet" "chief" "fills" "size" "social" "risk" "lounge" "corner"; }
       }
       @media (prefers-reduced-motion: reduce) {
-        .forge .ffire, .rack .leds { animation: none !important; }
+        .rack .leds { animation: none !important; }
       }
     
       /* ---------- bot visibility pass: dark outlines, saturated fills, grounding ---------- */
@@ -476,6 +472,66 @@
       .courier .cbody { width: 15px; height: 12px; border-radius: 4px; border: 2px solid #04060d; }
       .courier .packet { top: 15px; }
       .courier::after { content: ""; position: absolute; left: 50%; bottom: 1px; transform: translateX(-50%); width: 30px; height: 8px; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(2,4,10,.62), rgba(2,4,10,0) 70%); z-index: -1; }
+      /* ---------- fidelity pass: character bots, gold pile, room light ---------- */
+      /* faces: eyes via ::before, mouth via ::after (replaces the plain visor band) */
+      .bot .head::before { content: ""; position: absolute; left: 10px; top: 11px; width: 5px; height: 6px; border-radius: 50%; background: #0a0d18; box-shadow: 11px 0 0 #0a0d18; z-index: 2; }
+      .bot .head::after { left: 50%; right: auto; top: 19px; width: 10px; height: 6px; margin-left: -5px; border-radius: 50%; background: transparent; border-bottom: 2.5px solid #0a0d18; }
+      .bot .body { position: relative; }
+      .bot .acc { position: absolute; left: 50%; z-index: 3; pointer-events: none; }
+      /* SCAN — red robot: blinking antenna, dark visor, glowing lens line, chest light */
+      .desk[data-desk="scan"] .bot .acc { top: -9px; width: 3px; height: 9px; margin-left: -1.5px; background: #7a1622; border-radius: 2px; }
+      .desk[data-desk="scan"] .bot .acc::after { content: ""; position: absolute; left: 50%; top: -6px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: #ff5252; border: 1.5px solid #04060d; box-shadow: 0 0 7px rgba(255,82,82,.9); animation: antBlink 2.8s ease-in-out infinite; }
+      @keyframes antBlink { 0%, 88%, 100% { opacity: 1; } 92%, 96% { opacity: .25; } }
+      .desk[data-desk="scan"] .bot .head::after { left: 4px; right: 4px; top: 9px; width: auto; height: 12px; margin-left: 0; border-bottom: none; border-radius: 6px; background: linear-gradient(180deg, #31132b, #0a0f1e); box-shadow: inset 0 0 0 1.5px rgba(255,120,120,.35); }
+      .desk[data-desk="scan"] .bot .head::before { left: 8px; right: 8px; top: 14px; width: auto; height: 3px; border-radius: 2px; background: #ff8a7a; box-shadow: 0 0 6px 1px rgba(255,110,90,.85); z-index: 3; }
+      .desk[data-desk="scan"] .bot .body::after { content: ""; position: absolute; left: 50%; top: 3px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #ffd7d7; box-shadow: 0 0 5px rgba(255,150,150,.9); }
+      /* VET — pink ghost: pale-to-pink head, oval mouth, scalloped shroud hem */
+      .desk[data-desk="vet"] .bot .head { border-radius: 16px 16px 10px 10px; }
+      .desk[data-desk="vet"] .bot .head::after { top: 18px; width: 5px; height: 6px; margin-left: -2.5px; border-bottom: none; border-radius: 50%; background: #0a0d18; }
+      .desk[data-desk="vet"] .bot .body { height: 17px; border-radius: 7px 7px 3px 3px; }
+      .desk[data-desk="vet"] .bot .body::after { content: ""; position: absolute; left: 1px; right: 1px; bottom: -4px; height: 7px; background: radial-gradient(circle at 50% 0, #e0218a 3.4px, rgba(224,33,138,0) 4.4px) 0 0 / 8.5px 7px repeat-x; }
+      /* FILLS — yellow bot, green cap with brim */
+      .desk[data-desk="fills"] .bot .acc { top: -4px; width: 32px; height: 13px; margin-left: -16px; background: linear-gradient(180deg, #4ade80, #16a34a); border: 2px solid #04060d; border-bottom: none; border-radius: 16px 16px 0 0; }
+      .desk[data-desk="fills"] .bot .acc::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 40px; height: 5px; margin-left: -20px; background: #15803d; border: 2px solid #04060d; border-radius: 3px; }
+      /* SIZE — blue round bot with headphones */
+      .desk[data-desk="size"] .bot .head { border-radius: 46% 46% 44% 44% / 52% 52% 42% 42%; }
+      .desk[data-desk="size"] .bot .acc { top: -6px; width: 42px; height: 22px; margin-left: -21px; border: 3.5px solid #1f2a44; border-bottom: none; border-radius: 22px 22px 0 0; }
+      .desk[data-desk="size"] .bot .acc::before { content: ""; position: absolute; left: -7px; top: 11px; width: 8px; height: 14px; background: #33415e; border: 2px solid #04060d; border-radius: 4px; }
+      .desk[data-desk="size"] .bot .acc::after { content: ""; position: absolute; right: -7px; top: 11px; width: 8px; height: 14px; background: #33415e; border: 2px solid #04060d; border-radius: 4px; }
+      /* SOCIAL — green bot with a two-leaf sprout */
+      .desk[data-desk="social"] .bot .acc { top: -8px; width: 3px; height: 9px; margin-left: -1.5px; background: #0d7a3f; border-radius: 2px; }
+      .desk[data-desk="social"] .bot .acc::before { content: ""; position: absolute; left: 1px; top: -6px; width: 11px; height: 7px; background: linear-gradient(135deg, #4ade80, #22c55e); border: 1.5px solid #065f2e; border-radius: 1px 80% 1px 80%; transform: rotate(-24deg); transform-origin: 0 100%; }
+      .desk[data-desk="social"] .bot .acc::after { content: ""; position: absolute; right: 1px; top: -4px; width: 8px; height: 6px; background: linear-gradient(225deg, #4ade80, #16a34a); border: 1.5px solid #065f2e; border-radius: 80% 1px 80% 1px; transform: rotate(20deg); transform-origin: 100% 100%; }
+      /* CRAWLER — purple octopus: domed head, tentacle hem */
+      .desk[data-desk="crawler"] .bot .head { border-radius: 16px 16px 9px 9px; }
+      .desk[data-desk="crawler"] .bot .acc { top: auto; bottom: -14px; width: 34px; height: 9px; margin-left: -17px; z-index: 2; background: radial-gradient(circle at 50% 0, #8b5cf6 4px, rgba(139,92,246,0) 5.2px) 1px 0 / 9px 9px repeat-x; }
+      /* RISK — gold pile on the counter (no bot, no forge) */
+      .desk[data-desk="risk"] { background: radial-gradient(ellipse 75% 26% at 50% 94%, rgba(0,0,0,.42), rgba(0,0,0,0) 70%), radial-gradient(ellipse 80% 36% at 50% 88%, rgba(255,205,90,.20), rgba(255,205,90,0) 72%), radial-gradient(ellipse 92% 62% at 50% 32%, rgba(245,179,1,.15), rgba(245,179,1,0) 72%); }
+      .goldcounter { margin-top: 48px; }
+      .pile { position: absolute; left: 50%; bottom: 25px; transform: translateX(-50%); width: 92px; height: 42px; }
+      .pile::before { content: ""; position: absolute; left: 50%; bottom: 0; width: 88px; height: 29px; transform: translateX(-50%); border-radius: 50% 50% 44% 44% / 96% 96% 26% 26%; background: radial-gradient(ellipse 70% 100% at 50% 0%, #ffe9a8 0%, #f5b301 42%, #d99a06 72%, #9a6a02 100%); box-shadow: inset 0 -7px 9px rgba(96,58,0,.5), inset 0 4px 6px rgba(255,244,200,.65), 0 2px 5px rgba(0,0,0,.45); }
+      .pile .coin { position: absolute; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffedb0, #f5b301 58%, #c07f02); border: 1px solid #8a6104; box-shadow: 0 1px 2px rgba(0,0,0,.4); }
+      .pile .coin.c1 { left: 6px; bottom: 10px; width: 13px; height: 8px; }
+      .pile .coin.c2 { left: 24px; bottom: 19px; width: 12px; height: 7px; }
+      .pile .coin.c3 { left: 41px; bottom: 25px; width: 12px; height: 7px; }
+      .pile .coin.c4 { left: 58px; bottom: 18px; width: 13px; height: 8px; }
+      .pile .coin.c5 { left: 73px; bottom: 9px; width: 12px; height: 7px; }
+      .pile .coin.c6 { left: 16px; bottom: 1px; width: 14px; height: 8px; }
+      .pile .coin.c7 { left: 62px; bottom: 0; width: 14px; height: 8px; }
+      .pile .ingot { position: absolute; width: 18px; height: 9px; background: linear-gradient(180deg, #ffedb0, #f5b301 55%, #cf8f04); clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%); filter: drop-shadow(0 1px 1px rgba(0,0,0,.45)); }
+      .pile .ingot.g1 { left: 12px; bottom: 4px; transform: rotate(-7deg); }
+      .pile .ingot.g2 { left: 36px; bottom: 10px; transform: rotate(3deg); }
+      .pile .ingot.g3 { left: 58px; bottom: 5px; transform: rotate(-3deg); }
+      .pile .spark { position: absolute; font-style: normal; color: #fff3c4; text-shadow: 0 0 7px rgba(255,214,100,.95); animation: sparkTw 2.3s ease-in-out infinite; }
+      .pile .spark.s1 { left: 18px; top: -4px; font-size: 11px; }
+      .pile .spark.s2 { right: 12px; top: 5px; font-size: 8px; animation-delay: 1.15s; }
+      @keyframes sparkTw { 0%, 100% { opacity: .1; transform: scale(.65) rotate(0deg); } 50% { opacity: 1; transform: scale(1.2) rotate(25deg); } }
+      /* room light: vignette, ceiling wash, monitor glow, CHIEF lamp pool */
+      .floor::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 4; background: radial-gradient(ellipse 70% 55% at 50% 46%, rgba(120,150,255,.07), rgba(120,150,255,0) 70%), radial-gradient(ellipse 65% 30% at 50% 0%, rgba(140,170,255,.10), rgba(140,170,255,0) 70%), radial-gradient(ellipse 34% 20% at 86% 30%, rgba(255,190,80,.13), rgba(255,190,80,0) 70%), radial-gradient(ellipse 122% 92% at 50% 42%, rgba(0,0,0,0) 55%, rgba(2,3,10,.38) 100%); }
+      .desk .mons { filter: drop-shadow(0 0 9px rgba(110,150,255,.28)); }
+      @media (prefers-reduced-motion: reduce) {
+        .desk[data-desk="scan"] .bot .acc::after, .pile .spark { animation: none !important; }
+      }
     </style>
   </head>
   <body>
@@ -553,13 +609,13 @@
               <span class="paper" style="animation-delay:0.6s"></span>
               <span class="mons"><span class="mon"><canvas width="54" height="30"></canvas></span><span class="mon center"><canvas width="84" height="34"></canvas><span class="monlabel" style="color:#ff4d4d">SCAN</span></span><span class="mon"><canvas width="54" height="30"></canvas></span></span>
               <span class="surface"><i class="draw dl"></i><i class="draw dr"></i></span>
-              <span class="bot" style="animation-delay:.1s"><span class="bring"></span><span class="head" style="background:#ff4d4d"></span><span class="body" style="background:#d92323"></span><span class="arm a1" style="background:#d92323"></span><span class="arm a2" style="background:#d92323"></span></span>
+              <span class="bot" style="animation-delay:.1s"><span class="bring"></span><span class="acc"></span><span class="head" style="background:#ff4d4d"></span><span class="body" style="background:#d92323"></span><span class="arm a1" style="background:#d92323"></span><span class="arm a2" style="background:#d92323"></span></span>
               <span class="plate"><span class="nm">SCAN</span><span class="who">Shadow runner</span><span class="st owed">Missed Dec 17</span></span>
             </button>
             <button type="button" class="desk" data-desk="vet" aria-pressed="false">
               <span class="mons"><span class="mon"><canvas width="54" height="30"></canvas></span><span class="mon center"><canvas width="84" height="34"></canvas><span class="monlabel" style="color:#ff9ed2">VET</span></span><span class="mon"><canvas width="54" height="30"></canvas></span></span>
               <span class="surface"><i class="draw dl"></i><i class="draw dr"></i></span>
-              <span class="bot" style="animation-delay:.7s"><span class="bring"></span><span class="head" style="background:#ff9ed2"></span><span class="body" style="background:#e0218a"></span><span class="arm a1" style="background:#e0218a"></span><span class="arm a2" style="background:#e0218a"></span></span>
+              <span class="bot" style="animation-delay:.7s"><span class="bring"></span><span class="head" style="background:linear-gradient(180deg,#fff6fb 0%,#ffd7ef 42%,#ff9ed2 100%)"></span><span class="body" style="background:#e0218a"></span><span class="arm a1" style="background:#e0218a"></span><span class="arm a2" style="background:#e0218a"></span></span>
               <span class="plate"><span class="nm">VET</span><span class="who">Claude · technicals</span><span class="st run">Active</span></span>
             </button>
             <button type="button" class="desk" data-desk="chief" aria-pressed="true">
@@ -571,32 +627,31 @@
             <button type="button" class="desk" data-desk="fills" aria-pressed="false">
               <span class="mons"><span class="mon"><canvas width="54" height="30"></canvas></span><span class="mon center"><canvas width="84" height="34"></canvas><span class="monlabel" style="color:#ffd21f">FILLS</span></span><span class="mon"><canvas width="54" height="30"></canvas></span></span>
               <span class="surface"><i class="draw dl"></i><i class="draw dr"></i></span>
-              <span class="bot" style="animation-delay:.4s"><span class="bring"></span><span class="head" style="background:#ffd21f"></span><span class="body" style="background:#f08c00"></span><span class="arm a1" style="background:#f08c00"></span><span class="arm a2" style="background:#f08c00"></span></span>
+              <span class="bot" style="animation-delay:.4s"><span class="bring"></span><span class="acc"></span><span class="head" style="background:#ffd21f"></span><span class="body" style="background:#f08c00"></span><span class="arm a1" style="background:#f08c00"></span><span class="arm a2" style="background:#f08c00"></span></span>
               <span class="plate"><span class="nm">FILLS</span><span class="who">Execution log</span><span class="st idle">No fills yet</span></span>
             </button>
             <button type="button" class="desk" data-desk="size" aria-pressed="false">
               <span class="paper" style="animation-delay:5.1s"></span>
               <span class="mons"><span class="mon"><canvas width="54" height="30"></canvas></span><span class="mon center"><canvas width="84" height="34"></canvas><span class="monlabel" style="color:#6db9ff">SIZE</span></span><span class="mon"><canvas width="54" height="30"></canvas></span></span>
               <span class="surface"><i class="draw dl"></i><i class="draw dr"></i></span>
-              <span class="bot" style="animation-delay:1s"><span class="bring"></span><span class="head" style="background:#6db9ff"></span><span class="body" style="background:#2f7bff"></span><span class="arm a1" style="background:#2f7bff"></span><span class="arm a2" style="background:#2f7bff"></span></span>
+              <span class="bot" style="animation-delay:1s"><span class="bring"></span><span class="acc"></span><span class="head" style="background:#6db9ff"></span><span class="body" style="background:#2f7bff"></span><span class="arm a1" style="background:#2f7bff"></span><span class="arm a2" style="background:#2f7bff"></span></span>
               <span class="plate"><span class="nm">SIZE</span><span class="who">Governor sizing</span><span class="st run">Caps armed</span></span>
             </button>
             <button type="button" class="desk socialdesk" data-desk="social" aria-pressed="false">
               <span class="mons"><span class="mon"><canvas width="54" height="30"></canvas></span><span class="mon center"><canvas width="84" height="34"></canvas><span class="monlabel" style="color:#3ddc74">SOCIAL</span></span><span class="mon feedmon"><span class="feedtrack"><span><b>WATCH</b> CANTON · MAP OWED</span><span><b>WATCH</b> BRICS · USD ROUTE?</span><span><b>WATCH</b> ARGENTINA · FX + OPPORTUNITY</span><span><b>SEARCH</b> DEEP DORKING · FACT VS CLAIM</span><span><b>FEED</b> X SENTIMENT · GROK SEAT</span><span><b>CTX</b> VENEZUELA · CVX / SLB / NU</span><span><b>WATCH</b> CANTON · MAP OWED</span><span><b>WATCH</b> BRICS · USD ROUTE?</span><span><b>WATCH</b> ARGENTINA · FX + OPPORTUNITY</span><span><b>SEARCH</b> DEEP DORKING · FACT VS CLAIM</span><span><b>FEED</b> X SENTIMENT · GROK SEAT</span><span><b>CTX</b> VENEZUELA · CVX / SLB / NU</span></span></span></span>
               <span class="surface"><i class="draw dl"></i><i class="draw dr"></i></span>
-              <span class="bot" style="animation-delay:1.7s"><span class="bring"></span><span class="head" style="background:#3ddc74"></span><span class="body" style="background:#13c25e"></span><span class="arm a1" style="background:#13c25e"></span><span class="arm a2" style="background:#13c25e"></span></span>
+              <span class="bot" style="animation-delay:1.7s"><span class="bring"></span><span class="acc"></span><span class="head" style="background:#3ddc74"></span><span class="body" style="background:#13c25e"></span><span class="arm a1" style="background:#13c25e"></span><span class="arm a2" style="background:#13c25e"></span></span>
               <span class="plate"><span class="nm">SOCIAL</span><span class="who">Grok · sentiment</span><span class="st owed">Owed items</span></span>
             <span class="socrow"><span class="gauge"><span class="needle" id="socNeedle"></span><span class="hub"></span></span><span class="gtext"><b>SENTIMENT PULSE</b><br/>watch items in process · no score on record — context only, never a trigger</span></span>
             </button>
             <button type="button" class="desk" data-desk="risk" aria-pressed="false">
-              <span class="counter"><i class="forge"><i class="ffire"></i></i><i class="cab l"></i><i class="cab r"></i></span>
-              <span class="bot" style="animation-delay:.9s"><span class="bring"></span><span class="head" style="background:#ffd21f"></span><span class="body" style="background:#b06a00"></span><span class="arm a1" style="background:#b06a00"></span><span class="arm a2" style="background:#b06a00"></span></span>
+              <span class="counter goldcounter"><span class="pile" aria-hidden="true"><i class="ingot g1"></i><i class="ingot g2"></i><i class="ingot g3"></i><i class="coin c1"></i><i class="coin c2"></i><i class="coin c3"></i><i class="coin c4"></i><i class="coin c5"></i><i class="coin c6"></i><i class="coin c7"></i><i class="spark s1">✦</i><i class="spark s2">✦</i></span><i class="cab l"></i><i class="cab r"></i></span>
               <span class="plate"><span class="nm">RISK</span><span class="glight" id="riskLight"></span><span class="who">Kill switch</span><span class="st run">Armed −5%</span></span>
             </button>
             <div class="cornerstack">
               <button type="button" class="desk" data-desk="crawler" aria-pressed="false">
                 <span class="props"><svg width="50" height="44" viewBox="0 0 50 44" aria-hidden="true"><path d="M4 6 Q6 28 28 34 L24 24 Q12 19 10 8 Z" fill="#c3cde8" stroke="#7c8fc9" stroke-width="1.5"/><line x1="24" y1="24" x2="36" y2="10" stroke="#7c8fc9" stroke-width="2"/><circle cx="37" cy="9" r="3.5" fill="#a78bfa"/><path d="M20 34 L18 44 L30 44 L27 34 Z" fill="#5563ad"/></svg><span class="rack"><i class="leds"></i></span><svg width="26" height="46" viewBox="0 0 26 46" aria-hidden="true"><path d="M13 2 Q20 10 20 22 L6 22 Q6 10 13 2Z" fill="#e8eefc" stroke="#93a5d8"/><circle cx="13" cy="13" r="3.5" fill="#7dd3fc" stroke="#93a5d8"/><path d="M6 22 L2 30 L6 29 Z" fill="#f87171"/><path d="M20 22 L24 30 L20 29 Z" fill="#f87171"/><path d="M10 30 Q13 40 16 30 Q13 33 10 30Z" fill="#f5b301"/></svg></span>
-                <span class="bot" style="animation-delay:1.5s"><span class="bring"></span><span class="head" style="background:#c0a6ff"></span><span class="body" style="background:#8b5cf6"></span><span class="arm a1" style="background:#8b5cf6"></span><span class="arm a2" style="background:#8b5cf6"></span></span>
+                <span class="bot" style="animation-delay:1.5s"><span class="bring"></span><span class="acc"></span><span class="head" style="background:#c0a6ff"></span><span class="body" style="background:#8b5cf6"></span><span class="arm a1" style="background:#8b5cf6"></span><span class="arm a2" style="background:#8b5cf6"></span></span>
                 <span class="plate"><span class="nm">CRAWLER</span><span class="who">Grok · radar &amp; deep search</span><span class="st idle">Watching</span></span>
               </button>
               <div class="desk" style="cursor:default" aria-label="Canton corner">
@@ -1135,6 +1190,22 @@
       var wc = { sym: "NAS100", reveal: REDUCED ? 1e9 : 12, flick: 0 };
       var wcCanvas = document.getElementById("wallCanvas");
       var wcCtx = wcCanvas.getContext("2d");
+      function resampleWall(view) {
+        var factor = view.length >= 30 ? 3 : 2;
+        var out = [];
+        view.forEach(function (c) {
+          var o = c[0], h = c[1], l = c[2], cl = c[3];
+          var e1 = cl >= o ? l : h, e2 = cl >= o ? h : l;
+          var anchors = factor >= 3 ? [o, e1, e2, cl] : [o, e1, cl];
+          for (var i = 0; i < anchors.length - 1; i++) {
+            var a = anchors[i], b = anchors[i + 1];
+            var sh = Math.max(a, b), sl = Math.min(a, b);
+            if (factor < 3 && i === anchors.length - 2) { sh = Math.max(sh, e2); sl = Math.min(sl, e2); }
+            out.push([a, sh, sl, b]);
+          }
+        });
+        return out;
+      }
       function drawWall() {
         var data = SERIES[wc.sym];
         if (!data || !data.length) return;
@@ -1149,7 +1220,8 @@
         hi += padV; lo -= padV;
         var plotH = H - 18, plotW = W - 74;
         var x0 = 6, y0 = 6;
-        var bw = plotW / Math.max(view.length, 1);
+        var disp = resampleWall(view);
+        var bw = plotW / Math.max(disp.length, 1);
         wcCtx.clearRect(0, 0, W, H);
         wcCtx.strokeStyle = "rgba(120,144,255,.14)";
         wcCtx.fillStyle = "rgba(184,201,221,.85)";
@@ -1161,7 +1233,7 @@
           var val = hi - ((hi - lo) / 3) * g;
           wcCtx.fillText(fmt(val, WC_META[wc.sym].dec), x0 + plotW + 8, gy + 3);
         }
-        view.forEach(function (c, i) {
+        disp.forEach(function (c, i) {
           var cx = x0 + i * bw + bw / 2;
           var up = c[3] >= c[0];
           var col = up ? "#22c55e" : "#f87171";
@@ -1175,6 +1247,29 @@
           var top = Math.min(yO, yC), hgt = Math.max(1.5, Math.abs(yC - yO));
           wcCtx.fillRect(cx - bw * 0.32, top, bw * 0.64, hgt);
         });
+        var emaK = 2 / 21, emaV = null;
+        wcCtx.beginPath();
+        disp.forEach(function (c, i) {
+          emaV = emaV == null ? c[3] : c[3] * emaK + emaV * (1 - emaK);
+          var ex = x0 + i * bw + bw / 2;
+          var ey = y0 + (hi - emaV) / (hi - lo) * plotH;
+          if (i === 0) wcCtx.moveTo(ex, ey); else wcCtx.lineTo(ex, ey);
+        });
+        wcCtx.strokeStyle = "rgba(207,228,255,.92)";
+        wcCtx.lineWidth = 1.6;
+        wcCtx.stroke();
+        wcCtx.lineWidth = 1;
+        var lastDisp = disp[disp.length - 1];
+        var yLastP = y0 + (hi - lastDisp[3]) / (hi - lo) * plotH;
+        wcCtx.save();
+        wcCtx.setLineDash([4, 4]);
+        wcCtx.strokeStyle = "rgba(255,255,255,.30)";
+        wcCtx.beginPath(); wcCtx.moveTo(x0, yLastP); wcCtx.lineTo(x0 + plotW, yLastP); wcCtx.stroke();
+        wcCtx.restore();
+        wcCtx.fillStyle = lastDisp[3] >= lastDisp[0] ? "#15803d" : "#b91c1c";
+        wcCtx.fillRect(x0 + plotW + 2, yLastP - 8, 68, 16);
+        wcCtx.fillStyle = "#ffffff";
+        wcCtx.fillText(fmt(lastDisp[3], WC_META[wc.sym].dec), x0 + plotW + 7, yLastP + 3);
         var last = view[view.length - 1];
         var shown = (LIVE_PX[wc.sym] != null ? LIVE_PX[wc.sym] : last[3] + wc.flick);
         var lp = document.getElementById("wcLast");

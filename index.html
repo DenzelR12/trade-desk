@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Trade Desk — Portfolio System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #060b16;
+        --surface: #0d1626;
+        --surface2: #142238;
+        --text: #f2f6fc;
+        --dim: #b8c9dd;
+        --border: #263a5e;
+        --accent: #f5b301;
+        --on-accent: #131a08;
+        --blue: #3b82f6;
+        --sky: #7dd3fc;
+        --good: #22c55e;
+        --bad: #f87171;
+        --bad-bg: #7e2a2d;
+        --warn: #f59e0b;
+        --sidebar: #04070f;
+        --radius: 10px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Barlow", system-ui, sans-serif;
+        font-variant-numeric: tabular-nums;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), 0px);
+      }
+      h1, h2, h3, .display { font-family: "Barlow Condensed", "Barlow", system-ui, sans-serif; letter-spacing: .02em; }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+      a { color: var(--sky); }
+      p { line-height: 1.45; }
+      .shell { display: flex; min-height: 100vh; }
+      nav.side {
+        width: 218px; flex: 0 0 218px; background: var(--sidebar);
+        border-right: 3px solid #02040a; padding: 16px 12px;
+        position: sticky; top: 0; height: 100vh; overflow-y: auto;
+      }
+      nav.side .brand { font-family: "Barlow Condensed", sans-serif; font-size: 27px; font-weight: 700; line-height: 1.05; text-transform: uppercase; }
+      nav.side .brand span { color: var(--accent); }
+      nav.side .sub { color: var(--dim); font-size: 12.5px; margin-top: 4px; line-height: 1.35; }
+      .navlist { display: flex; flex-direction: column; gap: 4px; margin-top: 18px; }
+      a.navlink {
+        display: flex; align-items: center; gap: 8px; padding: 8px 10px; min-height: 2.25rem;
+        border-radius: 8px; color: #e8effa; text-decoration: none; font-weight: 600; font-size: 15px;
+      }
+      a.navlink:hover, a.navlink:focus-visible { background: var(--surface2); color: var(--accent); }
+      a.navlink .cnt { margin-left: auto; font-family: "IBM Plex Mono", monospace; font-size: 11.5px; color: var(--dim); }
+      .sidefoot { margin-top: 22px; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); font-size: 12.5px; color: var(--dim); line-height: 1.45; }
+      main { flex: 1 1 auto; min-width: 0; padding: 22px 26px 60px; max-width: 1060px; }
+      section { margin-bottom: 38px; scroll-margin-top: 14px; }
+      h2.sec {
+        font-size: 27px; font-weight: 700; text-transform: uppercase; margin: 0 0 4px;
+        display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+      }
+      h2.sec .tag { font-family: "Barlow", sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+      .secsub { color: var(--dim); font-size: 14.5px; margin: 0 0 14px; max-width: 72ch; }
+      .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 10px; }
+      .tile { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 13px; }
+      .tile .k { font-size: 11.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--dim); }
+      .tile .v { font-family: "Barlow Condensed", sans-serif; font-size: 31px; font-weight: 700; line-height: 1.1; margin-top: 2px; }
+      .tile .n { font-size: 12.5px; color: var(--dim); margin-top: 2px; line-height: 1.35; }
+      .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 12px; }
+      .card h3 { margin: 0 0 6px; font-size: 21px; font-weight: 700; }
+      .card p { margin: 6px 0; font-size: 15px; }
+      .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; vertical-align: middle; }
+      .pill.good { background: rgba(34,197,94,.16); color: #4ade80; border: 1px solid rgba(34,197,94,.45); }
+      .pill.bad { background: rgba(248,113,113,.13); color: #fca5a5; border: 1px solid rgba(248,113,113,.45); }
+      .pill.warn { background: rgba(245,158,11,.14); color: #fbbf24; border: 1px solid rgba(245,158,11,.45); }
+      .pill.info { background: rgba(59,130,246,.15); color: #93c5fd; border: 1px solid rgba(59,130,246,.45); }
+      .pill.gold { background: rgba(245,179,1,.15); color: var(--accent); border: 1px solid rgba(245,179,1,.5); }
+      table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+      th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--dim); font-weight: 700; }
+      td.num, th.num { text-align: right; font-family: "IBM Plex Mono", monospace; font-size: 13.5px; white-space: nowrap; }
+      tr:last-child td { border-bottom: none; }
+      .pos { color: #4ade80; font-weight: 600; }
+      .neg { color: #fca5a5; font-weight: 600; }
+      .tablewrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+      .tablewrap table th, .tablewrap table td { padding-left: 14px; padding-right: 14px; }
+      ul.rules { margin: 6px 0 6px 18px; padding: 0; font-size: 15px; line-height: 1.5; }
+      ul.rules li { margin: 3px 0; }
+      .gategrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+      .gate { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 13px 15px; }
+      .gate .g { font-family: "Barlow Condensed", sans-serif; font-size: 19px; font-weight: 700; margin-bottom: 3px; }
+      .gate p { font-size: 13.5px; color: var(--dim); margin: 5px 0 0; line-height: 1.4; }
+      .caveat { border: 1px solid rgba(245,158,11,.55); background: rgba(245,158,11,.08); border-radius: var(--radius); padding: 12px 15px; font-size: 14.5px; line-height: 1.45; }
+      .caveat strong { color: #fbbf24; }
+      .honest { border-left: 4px solid var(--accent); background: var(--surface); padding: 12px 16px; border-radius: 0 var(--radius) var(--radius) 0; font-size: 15px; line-height: 1.5; }
+      footer { color: var(--dim); font-size: 13px; line-height: 1.55; border-top: 1px solid var(--border); padding-top: 16px; max-width: 78ch; }
+      .sym { font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 14.5px; white-space: nowrap; }
+      .sname { color: var(--dim); font-size: 12.5px; }
+      @media (max-width: 860px) {
+        .shell { flex-direction: column; }
+        nav.side { width: 100%; flex: none; height: auto; position: static; border-right: none; border-bottom: 3px solid #02040a; }
+        .navlist { flex-direction: row; flex-wrap: wrap; }
+        a.navlink { font-size: 14px; padding: 7px 9px; }
+        .sidefoot { display: none; }
+        main { padding: 18px 14px 50px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <nav class="side">
+        <div class="brand">Trade <span>Desk</span></div>
+        <div class="sub">Portfolio trading system — the best of every stream that passes the gate, run under one risk governor.</div>
+        <div class="navlist">
+          <a class="navlink" href="#overview">Overview</a>
+          <a class="navlink" href="#flagship">Flagship <span class="cnt">PF 2.38</span></a>
+          <a class="navlink" href="#registry">Stream registry</a>
+          <a class="navlink" href="#gates">Gates</a>
+          <a class="navlink" href="#governor">Risk governor</a>
+          <a class="navlink" href="#growth">Growth plan</a>
+          <a class="navlink" href="#watchlist">Watchlist <span class="cnt">GH only</span></a>
+        </div>
+        <div class="sidefoot">
+          GitHub Pages copy of the Muse Trade Desk, built from the verified Dec&nbsp;16, 2026 record. The watchlist section exists only in this copy — it is not tracked on the main desk.
+        </div>
+      </nav>
+      <main>
+        <section id="overview">
+          <h2 class="sec">Overview <span class="tag pill gold">Final verdicts · Dec 16, 2026</span></h2>
+          <p class="secsub">One stream has earned its place in the book. Everything else tested on Dec 16 was excluded — with its evidence kept on the record. The desk grows by admission, never by hope.</p>
+          <div class="tiles">
+            <div class="tile"><div class="k">Flagship PF — venue-true</div><div class="v">2.38</div><div class="n">Setup A+ on Vembit prices, Tier 1 gate passed</div></div>
+            <div class="tile"><div class="k">Flagship PF — full-year</div><div class="v">2.11</div><div class="n">35 trades · +17.45R · max DD 4.58R</div></div>
+            <div class="tile"><div class="k">Streams admitted</div><div class="v">1</div><div class="n">of 9 lines of work tested</div></div>
+            <div class="tile"><div class="k">Gates</div><div class="v" style="font-size:21px;line-height:1.35">Backtest ✓<br/>Paper ●<br/>Live ✕</div><div class="n">Paper = shadow runner, active</div></div>
+            <div class="tile"><div class="k">Vembit balance</div><div class="v">$0.00</div><div class="n">No deposit yet · no demo trades placed · no live trades</div></div>
+            <div class="tile"><div class="k">Shadow runner</div><div class="v" style="font-size:23px">LIVE</div><div class="n">Weekdays 09:25 ET from Dec 17 — read-only, cannot place orders</div></div>
+          </div>
+          <div style="height:12px"></div>
+          <div class="caveat"><strong>Unmeasured cost:</strong> Vembit publishes no spread or bid/ask anywhere in its API, so the venue's real round-trip cost (spread + slippage) is still unknown. Every PF on this page was charged a placeholder 1.5 pts/side. The true cost gets measured from fills during the paper phase — it is the one number that can still move the flagship's verdict.</div>
+        </section>
+
+        <section id="flagship">
+          <h2 class="sec">Flagship — Setup A+ <span class="tag pill good">Admitted</span></h2>
+          <p class="secsub">Filtered FVG with prior-day levels and winner-extension exits. NAS100, entries 09:30–10:30 ET only, flat by 11:30 ET. The raw unfiltered pattern measured PF 0.68 — the filter stack is the product.</p>
+          <div class="card">
+            <h3>How it trades</h3>
+            <ul class="rules">
+              <li><strong>Levels:</strong> Asia (20:00–00:00 ET) and London (02:00–05:00 ET) ranges, plus prior-day high/low — a sweep of a level is the trigger event.</li>
+              <li><strong>Bias:</strong> 15-minute EMA 50 — no counter-bias trades. (Removing this veto is what killed the Aggressive variant.)</li>
+              <li><strong>Entry:</strong> first 1-minute FVG retest after the sweep, with displacement (impulse candle body ≥ 60% of range) and premium/discount filters; minimum gap 2.0 pts; target must offer ≥ 1.5R.</li>
+              <li><strong>Risk:</strong> stop beyond the sweep swing; stop moves to breakeven at +1R; max 1 trade/day; CPI / FOMC / NFP blackout.</li>
+              <li><strong>Exits (winner extension, adopted Dec 16):</strong> bank half at the target, trail the runner behind confirmed 15m swings to the 11:30 flatten.</li>
+            </ul>
+          </div>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>Run</th><th class="num">Trades</th><th class="num">Win rate</th><th class="num">PF</th><th class="num">Total R</th><th class="num">Max DD</th><th class="num">Stress PFs</th></tr></thead>
+              <tbody>
+                <tr><td>Full year, Dukascopy — baseline exits</td><td class="num">35</td><td class="num">37.1%</td><td class="num">1.95</td><td class="num">+14.82R</td><td class="num">4.58R</td><td class="num">1.71 / 1.71</td></tr>
+                <tr><td><strong>Full year, Dukascopy — winner extension</strong></td><td class="num">35</td><td class="num">37.1%</td><td class="num"><strong>2.11</strong></td><td class="num"><strong>+17.45R</strong></td><td class="num">4.58R</td><td class="num">1.86 / 1.83</td></tr>
+                <tr><td><strong>Venue-true, Vembit prices (132 sessions)</strong></td><td class="num">19</td><td class="num">36.8%</td><td class="num"><strong>2.38</strong></td><td class="num"><strong>+12.43R</strong></td><td class="num">3.39R</td><td class="num">2.09 / 1.88</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="color:var(--dim);font-size:13.5px">Stress PFs = double costs / biggest winner removed. Venue-true run: 17 of 19 trades match the Dukascopy control trade-for-trade. $200-account replay at the plan's 0.5% risk: $200 → $213.69, max drawdown $3.93, max margin used $1.53 — at Vembit's verified specs (1000:1, $1/pt per lot, min 0.01 lots) leverage never binds; stop-based sizing does the work.</p>
+        </section>
+
+        <section id="registry">
+          <h2 class="sec">Stream registry</h2>
+          <p class="secsub">Every candidate stream and refinement tested, with its verdict. Failures stay on the record — a registry that shows what was rejected, and why, is the due-diligence asset.</p>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>Stream</th><th>Market</th><th class="num">PF</th><th>Verdict</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Setup A+ + winner extension</strong></td><td>NAS100</td><td class="num pos">2.11 / 2.38</td><td><span class="pill good">Admitted</span> Full-year / venue-true. The only passing stream.</td></tr>
+                <tr><td>Aggressive FVG Momentum</td><td>NAS100 + Gold</td><td class="num neg">0.73</td><td><span class="pill bad">Closed</span> 28 trades, −2.55R. Its own kill switch (4 straight losing days) tripped Jan 8, 2026. Reversal leg PF 0.43 — removing the EMA veto destroyed it.</td></tr>
+                <tr><td>FX Setup A+ × 7 majors</td><td>FX</td><td class="num neg">0.74</td><td><span class="pill bad">Failed</span> 0 of 7 pairs passed. Combined 378 trades, −77.66R; best pair GBP/USD 1.05. Real spreads cost 0.30–0.74R per trade against few-pip stops — the edge is NAS100-morning-specific.</td></tr>
+                <tr><td>GHLZ intraday momentum</td><td>NAS100</td><td class="num neg">0.51</td><td><span class="pill bad">Dead</span> True-form test on Vembit data (15:30–16:00 ET): the morning signal anti-predicted the close. A peer-reviewed SPY result that does not transfer to this instrument.</td></tr>
+                <tr><td>ORB — 5-min opening range</td><td>NAS100</td><td class="num neg">1.295</td><td><span class="pill bad">Failed</span> The closest miss — five thousandths under the gate, and we don't round up. Max DD 27.9R vs +27.4R total profit; Oct–Nov produced all of it.</td></tr>
+                <tr><td>Factor stream (cross-sectional momentum)</td><td>FX majors</td><td class="num neg">1.20</td><td><span class="pill bad">Failed</span> The repaired version of a pasted "$100 → $1M" plan: genuinely positive (+5.98R) but fragile — biggest winner removed drops it to 1.05.</td></tr>
+                <tr><td>MSS-qualified FVG (refinement)</td><td>NAS100</td><td class="num neg">1.13 kept</td><td><span class="pill bad">Rejected</span> The filter works backwards: trades it kept ran PF 1.13; trades it threw away ran PF 2.27. A+'s displacement filter already captures the signal.</td></tr>
+                <tr><td>ATR regime overlay (refinement)</td><td>NAS100</td><td class="num">—</td><td><span class="pill bad">Rejected</span> Premise inverted: A+'s expectancy concentrates in HIGH volatility (PF 2.62, 85% of total R). No vol filter is applied.</td></tr>
+                <tr><td>Swing reversal · trend-pullback swing</td><td>NAS100</td><td class="num neg">0.74*</td><td><span class="pill bad">Killed</span> Both failed their gates Dec 16 and were closed without re-tuning. *Pullback variant; reversal produced only 2 qualifying trades all year.</td></tr>
+                <tr><td>Plain FVG Retest (unfiltered, reference)</td><td>NAS100 5m</td><td class="num neg">0.68</td><td><span class="pill info">Baseline</span> The raw pattern as shipped in Vembit's desk. The distance from 0.68 to 2.11 is the measured value of the filter stack.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="gates">
+          <h2 class="sec">Gates</h2>
+          <p class="secsub">No stream reaches live money by enthusiasm. Each gate is binary, evidence-based, and recorded — the same pipeline that admitted the flagship killed everything in the registry above.</p>
+          <div class="gategrid">
+            <div class="gate"><div class="g">1 · Backtest <span class="pill good">Passed</span></div><p>Full-year PF &gt; 1.3 with stress checks (double costs, biggest winner removed). Flagship: PF 2.11, stresses 1.86 / 1.83.</p></div>
+            <div class="gate"><div class="g">2 · Venue-true <span class="pill good">Passed</span></div><p>Re-run on the venue's own prices. Flagship on Vembit candles: PF 2.38 — the edge survives the feed it would actually trade on.</p></div>
+            <div class="gate"><div class="g">3 · Walk-forward + holdout <span class="pill warn">Pending</span></div><p>Rolling train/test folds plus one untouched out-of-sample holdout; bootstrap lower CI bound on PF must exceed 1.0 out-of-sample.</p></div>
+            <div class="gate"><div class="g">4 · Execution engine <span class="pill warn">Not built</span></div><p>Event-driven, idempotent orders, venue reconciliation after every fill and on restart, risk limits enforced in code. The 5 paper sessions run against this engine.</p></div>
+            <div class="gate"><div class="g">5 · Paper <span class="pill info">Active</span></div><p>Shadow runner on Vembit's live feed from Dec 17 (read-only — fills are hypothetical and logged). OANDA practice is the FX demo route; no FX stream passed, so no demo trades have been placed.</p></div>
+            <div class="gate"><div class="g">6 · Live <span class="pill bad">Blocked</span></div><p>Requires gates 1–5, a funded account (balance $0.00 — funding is the owner's action), and the measured venue cost from paper fills.</p></div>
+          </div>
+          <div style="height:12px"></div>
+          <div class="honest">Deflated-hurdle discipline: 9+ variants have been tested desk-wide, so the bar for the next candidate is higher than PF 1.3, not lower. A failed variant is never silently re-tuned — a changed rule set is a new variant and restarts the pipeline from zero.</div>
+        </section>
+
+        <section id="governor">
+          <h2 class="sec">Risk governor</h2>
+          <p class="secsub">One rulebook sits above every stream. A stream may be more conservative than the governor, never less.</p>
+          <div class="card">
+            <ul class="rules">
+              <li><strong>Risk per trade: 0.5% of balance, hard cap</strong> — sized from the stop distance, never from margin or leverage.</li>
+              <li><strong>Max total open risk: 2.0%</strong> — at most four full-size positions across all streams. A worst-case day costs 2.0%; two in a row, 4.0% — a governed decision point always survives before the kill switch.</li>
+              <li><strong>Clusters:</strong> NAS100 alone · Gold alone · BTC/ETH never both open · Oil: WTI tradable, Brent confirmation only.</li>
+              <li><strong>FX currency caps:</strong> max 2 open streams betting the same USD direction; max 1 open position per non-USD currency. Correlated legs are counted as what they are.</li>
+              <li><strong>Daily stop −1%</strong> (or a stream's own stricter stop) · <strong>weekly stop −3%</strong> · <strong>kill switch −5%</strong> total drawdown, or portfolio PF &lt; 1.0 after 15 live trades.</li>
+              <li><strong>Blackout calendar:</strong> no new entries on CPI / FOMC / NFP days inside a stream's window (34 dates in the backtest year).</li>
+              <li><strong>Credit-risk gates:</strong> VIX ≥ 28 = no new risk setups in any stream; risk composite ≥ 70 = desk off for the day.</li>
+              <li><strong>Drift halt (first 90 days live):</strong> any stream whose rolling 15-trade live/shadow PF falls below 1.0 halts automatically and is reported.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="growth">
+          <h2 class="sec">Growth plan</h2>
+          <p class="secsub">The licensable product is the portfolio, not one strategy: every stream that passes the gate runs together under the governor, with the full evidence trail — including the failures — as the due-diligence pack.</p>
+          <div class="card">
+            <h3>Where the book stands</h3>
+            <p>The original two-phase plan — an aggressive growth phase first, then the filtered system for continuous growth — was resolved by evidence on Dec 16: the aggressive variant failed its own backtest (PF 0.73, kill switch tripped in week three), so there is no Phase 1 strategy. The book is the flagship alone until another stream passes the pipeline. The earlier estimate of 175–280 combined trades/year assumed passing FX pairs; FX failed 0-for-7, so the honest frequency is the flagship's ~35 trades/year plus whatever earns admission next.</p>
+            <p><strong>Forward record, accumulating from Dec 17:</strong> shadow-runner session logs on the live Vembit feed (NAS100), reported win or lose on the same template as the backtests. Forward evidence — not another backtest — is what a licensee ultimately pays for.</p>
+            <p><strong>Funding:</strong> the owner funds the Vembit account when ready (planning case $200; balance today $0.00). A working switch point of $2,000 (10× the seed) between growth and continuous phases was proposed by the desk and is <em>not</em> a confirmed owner target. Whether licensees receive executable code, a black-box signal feed, or rules with parameters withheld is the owner's open decision.</p>
+          </div>
+        </section>
+
+        <section id="watchlist">
+          <h2 class="sec">Watchlist <span class="tag pill gold">GitHub copy only</span></h2>
+          <p class="secsub">Denzel's brokerage watchlists, mirrored here only. This section does not exist on the main Trade Desk and these assets are not tracked there.</p>
+          <div class="caveat"><strong>Snapshot, not a feed:</strong> quotes as of <span class="mono">Thu Dec 17, 2026</span> — stocks/ETFs ≈ <span class="mono">10:50 AM ET</span> (Finnhub), CME futures delayed ≈ <span class="mono">9:06 AM ET</span> (CME Group). A static page cannot stream; prices will not update. Equity volumes are intraday partials where shown. MCL's active front contract is Feb 2027 (G27) — the Jan 2027 (F27) contract on the original list expires Dec 18.</div>
+          <div style="height:12px"></div>
+          <h3 style="font-size:20px;margin:0 0 8px">Futures — micro contracts</h3>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>Symbol</th><th>Contract</th><th class="num">Price</th><th class="num">1D % Chg</th><th class="num">Volume</th></tr></thead>
+              <tbody>
+                <tr><td><span class="sym">/MNQ</span><div class="sname">Micro Nasdaq-100</div></td><td class="mono">H27 · Mar 2027</td><td class="num">26,951.00</td><td class="num pos">▲ +1.62%</td><td class="num">914.8K</td></tr>
+                <tr><td><span class="sym">/MCL</span><div class="sname">Micro Crude Oil</div></td><td class="mono">G27 · Feb 2027</td><td class="num">80.42</td><td class="num pos">▲ +3.18%</td><td class="num">33.0K</td></tr>
+                <tr><td><span class="sym">/MGC</span><div class="sname">Micro Gold</div></td><td class="mono">G27 · Feb 2027</td><td class="num">3,690.10</td><td class="num pos">▲ +1.41%</td><td class="num">145.1K</td></tr>
+                <tr><td><span class="sym">/MES</span><div class="sname">Micro S&amp;P 500</div></td><td class="mono">H27 · Mar 2027</td><td class="num">7,111.25</td><td class="num pos">▲ +1.12%</td><td class="num">387.5K</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="height:16px"></div>
+          <h3 style="font-size:20px;margin:0 0 8px">Options watchlist</h3>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>Symbol</th><th class="num">Price</th><th class="num">1D % Chg</th><th class="num">Volume</th></tr></thead>
+              <tbody>
+                <tr><td><span class="sym">NDX</span><div class="sname">Nasdaq-100 Index</div></td><td class="num">26,987.59</td><td class="num pos">▲ +2.80%</td><td class="num">—</td></tr>
+                <tr><td><span class="sym">USO</span><div class="sname">United States Oil Fund</div></td><td class="num">$136.13</td><td class="num pos">▲ +2.86%</td><td class="num">384.4K</td></tr>
+                <tr><td><span class="sym">GLD</span><div class="sname">SPDR Gold Trust</div></td><td class="num">$336.20</td><td class="num pos">▲ +0.33%</td><td class="num">232.0K</td></tr>
+                <tr><td><span class="sym">QQQ</span><div class="sname">Invesco QQQ</div></td><td class="num">$659.44</td><td class="num pos">▲ +3.21%</td><td class="num">9.61M</td></tr>
+                <tr><td><span class="sym">SPY</span><div class="sname">SPDR S&amp;P 500</div></td><td class="num">$712.48</td><td class="num pos">▲ +2.35%</td><td class="num">—</td></tr>
+                <tr><td><span class="sym">MARA</span><div class="sname">MARA Holdings</div></td><td class="num">$4.88</td><td class="num pos">▲ +12.13%</td><td class="num">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <footer>
+          Trade Desk — GitHub Pages copy. Strategy content is drawn from the desk's verified Dec 16, 2026 backtest record (full-year Dukascopy 1m data; venue-true run on Vembit candles, Jun 16–Dec 16, 2026). Backtest results are hypothetical, were produced with a placeholder cost model, and do not guarantee future performance; live results typically decay from backtest results. Watchlist quotes are delayed snapshots from public sources (Finnhub; CME Group) as timestamped above. Nothing on this page is financial advice.
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

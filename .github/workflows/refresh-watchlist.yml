@@ -1,0 +1,58 @@
+name: Refresh watchlist
+
+# Keeps watchlist.html (the standalone GitHub-only watchlist page) fresh with
+# no manual pushes. The generator re-fetches all 10 assets from the Yahoo
+# Finance chart API and recomputes every read/insight from the new numbers.
+# Fail-safe: if the feed does not answer, the script exits non-zero, this job
+# fails, and the last good snapshot stays live -- stale data is never
+# re-stamped as fresh.
+#
+# Window: every 30 minutes, Mon-Fri, 13:00-21:30 UTC, i.e. roughly
+# 8:00 AM-4:30 PM ET during EST and 9:00 AM-5:30 PM ET during EDT --
+# covering US market hours (9:30 AM-4:00 PM ET) in both offsets.
+on:
+  schedule:
+    - cron: "*/30 13-21 * * 1-5"
+  workflow_dispatch:
+  # Bootstrap/verify: installing or changing the automation itself runs it
+  # once. The bot's own commits touch only watchlist.html, which is not in
+  # these paths, so this cannot loop.
+  push:
+    paths:
+      - "scripts/refresh_watchlist.py"
+      - ".github/workflows/refresh-watchlist.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-watchlist
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Regenerate watchlist.html
+        run: python3 scripts/refresh_watchlist.py
+
+      - name: Commit and push if the snapshot changed
+        run: |
+          if git diff --quiet -- watchlist.html; then
+            echo "Snapshot unchanged -- nothing to commit."
+            exit 0
+          fi
+          STAMP=$(grep -o 'Quotes as of [^<]*' watchlist.html | head -1)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add watchlist.html
+          git commit -m "Watchlist snapshot: ${STAMP}"
+          git push

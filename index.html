@@ -210,6 +210,64 @@
         #wallCanvas { height: 132px; }
         .clockbox { margin-left: 0; }
       }
+
+      /* ---------- floor life: working bots, couriers, comms ---------- */
+      .wc-nav { margin-left: auto; display: flex; align-items: center; gap: 4px; min-width: 0; flex: 1 1 44%; justify-content: flex-end; }
+      .wc-nav > button { background: var(--surface2); color: var(--text); border: 1px solid var(--border); border-radius: 6px; font-size: 16px; font-weight: 700; line-height: 1; padding: 3px 9px; cursor: pointer; min-height: 1.9rem; flex: 0 0 auto; }
+      .wc-strip { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 2px 0; }
+      .wc-strip::-webkit-scrollbar { display: none; }
+      .wc-strip button { background: var(--surface2); color: var(--dim); border: 1px solid var(--border); border-radius: 6px; font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 700; padding: 4px 8px; cursor: pointer; white-space: nowrap; min-height: 1.9rem; flex: 0 0 auto; }
+      .wc-strip button[aria-pressed="true"] { background: var(--accent); color: #131a08; border-color: var(--accent); }
+      .wc-head .chg { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-weight: 700; }
+      .bot { transition: top .45s ease; }
+      .bot.standing { top: 2px; }
+      .bot .head { animation: headTurn 8s ease-in-out infinite; }
+      @keyframes headTurn { 0%, 86%, 100% { transform: translateX(0); } 89% { transform: translateX(-1.5px); } 93% { transform: translateX(1.5px); } 96% { transform: translateX(0); } }
+      .desks > :nth-child(2) .bot .head { animation-delay: 1.4s; } .desks > :nth-child(3) .bot .head { animation-delay: 2.9s; }
+      .desks > :nth-child(4) .bot .head { animation-delay: .8s; } .desks > :nth-child(5) .bot .head { animation-delay: 3.7s; }
+      .desks > :nth-child(6) .bot .head { animation-delay: 2.1s; } .desks > :nth-child(7) .bot .head { animation-delay: 4.4s; }
+      .desks > :nth-child(8) .bot .head { animation-delay: 5.2s; }
+      .bot .arm { position: absolute; top: 15px; width: 4px; height: 9px; border-radius: 2px; border: 1px solid rgba(0,0,0,.4); transform-origin: 50% 0; animation: typeArm .48s ease-in-out infinite alternate; z-index: 2; }
+      .bot .arm.a1 { left: -1px; } .bot .arm.a2 { right: -1px; animation-duration: .57s; animation-delay: .17s; }
+      @keyframes typeArm { from { transform: rotate(-18deg); } to { transform: rotate(22deg); } }
+      .bot.reviewing .head { animation: nod .45s ease-in-out 3; }
+      @keyframes nod { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(2px); } }
+      .paper { position: absolute; left: 12px; bottom: 36px; width: 13px; height: 16px; background: #e8eefc; border: 1px solid #93a5d8; border-radius: 1px; opacity: .85; animation: paperSlide 9s ease-in-out infinite; }
+      .paper::after { content: ""; position: absolute; left: 2px; right: 2px; top: 3px; height: 2px; background: #7c8fc9; box-shadow: 0 4px 0 #7c8fc9, 0 8px 0 #b6c3e8; }
+      @keyframes paperSlide { 0%, 70%, 100% { transform: translateX(0) rotate(0deg); } 77% { transform: translateX(9px) rotate(4deg); } 85% { transform: translateX(9px) rotate(4deg); } 93% { transform: translateX(0) rotate(0deg); } }
+      .stamp { position: absolute; right: 36px; top: 4px; font-family: "IBM Plex Mono", monospace; font-size: 9px; font-weight: 700; color: #4ade80; border: 1.5px solid #4ade80; border-radius: 4px; padding: 1px 4px; background: rgba(4,20,10,.85); z-index: 3; opacity: 0; transform: rotate(-10deg) scale(0); }
+      .stamp.pop { animation: stampPop 1.7s ease forwards; }
+      @keyframes stampPop { 0% { transform: rotate(-10deg) scale(0); opacity: 0; } 16% { transform: rotate(-10deg) scale(1.3); opacity: 1; } 28% { transform: rotate(-10deg) scale(1); opacity: 1; } 78% { opacity: 1; } 100% { transform: rotate(-10deg) scale(1); opacity: 0; } }
+      .glight { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 7px #22c55e; flex: 0 0 auto; transition: background .3s, box-shadow .3s; }
+      .glight.amber { background: #f59e0b; box-shadow: 0 0 9px #f59e0b; }
+      .desk .mon.feedmon { overflow: hidden; width: 94px; height: 34px; position: relative; }
+      .feedtrack { display: block; animation: feedScroll 20s linear infinite; }
+      .feedtrack > span { display: block; font-family: "IBM Plex Mono", monospace; font-size: 7.5px; line-height: 1.55; color: #7dd3fc; white-space: nowrap; overflow: hidden; padding-left: 2px; }
+      .feedtrack > span b { color: #f5b301; font-weight: 700; }
+      @keyframes feedScroll { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+      .socrow { margin-top: 7px; display: flex; align-items: center; gap: 9px; }
+      .gauge { position: relative; width: 46px; height: 23px; flex: 0 0 auto; border-radius: 46px 46px 0 0; overflow: hidden; background: conic-gradient(from 270deg at 50% 100%, #38bdf8 0deg, #4ade80 60deg, #f5b301 125deg, #f87171 180deg, transparent 180deg); }
+      .gauge::after { content: ""; position: absolute; left: 7px; right: 7px; top: 7px; bottom: 0; border-radius: 40px 40px 0 0; background: #232b5e; }
+      .gauge .needle { position: absolute; left: 50%; bottom: 0; width: 2.5px; height: 20px; margin-left: -1.25px; background: #fff; border-radius: 2px; transform-origin: 50% 100%; transform: rotate(-38deg); box-shadow: 0 0 4px rgba(0,0,0,.65); z-index: 2; }
+      .gauge .hub { position: absolute; left: 50%; bottom: -2px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: #e2e8f0; z-index: 3; }
+      .socrow .gtext { font-size: 9.5px; font-family: "IBM Plex Mono", monospace; color: #aab8ff; line-height: 1.4; }
+      .socrow .gtext b { color: var(--accent); letter-spacing: .06em; }
+      .courier { position: absolute; left: 0; top: 0; width: 22px; height: 34px; z-index: 6; pointer-events: none; opacity: 0; will-change: transform; }
+      .courier .chead { display: block; width: 17px; height: 14px; border-radius: 4px; margin: 0 auto; border: 1px solid rgba(0,0,0,.45); position: relative; background: #e2e8f0; }
+      .courier .chead::after { content: ""; position: absolute; left: 3px; right: 3px; top: 6px; height: 3px; border-radius: 2px; background: rgba(5,8,15,.75); }
+      .courier .cbody { display: block; width: 13px; height: 10px; border-radius: 3px; margin: 1px auto 0; border: 1px solid rgba(0,0,0,.45); background: #475569; }
+      .courier .packet { position: absolute; right: -8px; top: 13px; width: 11px; height: 14px; background: #fde68a; border: 1px solid #b45309; border-radius: 1px; box-shadow: 0 1px 3px rgba(0,0,0,.5); }
+      .courier .packet::after { content: ""; position: absolute; left: 2px; right: 2px; top: 3px; height: 2px; background: #b45309; box-shadow: 0 4px 0 #d97706, 0 8px 0 #d97706; }
+      .courier.walk .chead, .courier.walk .cbody { animation: walkBob .26s ease-in-out infinite; }
+      @keyframes walkBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+      .bubble { position: absolute; z-index: 7; width: 248px; max-width: calc(100% - 16px); background: #f2f6fc; color: #0b1026; border-radius: 9px; padding: 7px 10px; font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600; line-height: 1.45; box-shadow: 0 6px 18px rgba(0,0,0,.5); opacity: 0; transform: translateY(4px) scale(.96); transition: opacity .25s ease, transform .25s ease; pointer-events: none; }
+      .bubble::after { content: ""; position: absolute; left: 26px; bottom: -6px; border: 6px solid transparent; border-top-color: #f2f6fc; border-bottom: 0; }
+      .bubble.show { opacity: 1; transform: translateY(0) scale(1); }
+      .bubble .bfrom { color: #92600a; font-size: 9.5px; font-weight: 700; letter-spacing: .08em; display: block; margin-bottom: 2px; }
+      @media (prefers-reduced-motion: reduce) {
+        .courier, .bubble, .stamp, .paper, .feedtrack, .bot .arm, .bot .head, .gauge .needle { animation: none !important; }
+        .courier, .bubble { display: none !important; }
+      }
       @media (prefers-reduced-motion: reduce) {
         .tape, .jet, .bot { animation: none !important; }
         html { scroll-behavior: auto; }
@@ -257,7 +315,7 @@
 
       <section id="floor">
         <h2 class="sec">The Floor</h2>
-        <p class="secsub">The desk floor, rebuilt from the main desk's animated view. The wall chart plays back real 15-minute candles baked at build time (labeled per source); the room dims to night crew outside the 09:30–10:30 ET flagship window, driven by your clock. Tap any desk for its detail.</p>
+        <p class="secsub">The desk floor, rebuilt from the main desk's animated view. The wall chart covers every asset the desk tracks — walk the board with the arrows or the symbol strip; it plays back real 15-minute candles baked at build time (labeled per source), and BTC/ETH prices poll Binance live. Watch the floor work: gatherer bots carry briefs across the floor to CHIEF, CHIEF dispatches to RISK, and SOCIAL works its sentiment feed at its desk. The room dims to night crew outside the 09:30–10:30 ET flagship window, driven by your clock. Tap any desk for its detail.</p>
         <div class="floor" id="floorBox">
           <div class="wallstrip"></div>
           <div class="nightbadge">NIGHT CREW · DESK DIMMED</div>
@@ -268,15 +326,16 @@
               <div class="wc-head">
                 <span class="symname" id="wcSym">NAS100 · 15M</span>
                 <span class="lastpx" id="wcLast">—</span>
+                <span class="chg" id="wcChg"></span>
                 <span class="pill info" id="wcMode">Snapshot playback</span>
-                <div class="wc-tabs" role="group" aria-label="Wall chart symbol">
-                  <button type="button" data-wc="NAS100" aria-pressed="true">NAS100</button>
-                  <button type="button" data-wc="XAUUSD" aria-pressed="false">XAU/USD</button>
-                  <button type="button" data-wc="BTCUSD" aria-pressed="false">BTC/USD</button>
+                <div class="wc-nav">
+                  <button type="button" id="wcPrev" aria-label="Previous asset">‹</button>
+                  <div class="wc-strip" id="wcStrip" role="group" aria-label="Wall chart assets"></div>
+                  <button type="button" id="wcNext" aria-label="Next asset">›</button>
                 </div>
               </div>
               <canvas id="wallCanvas" width="900" height="168" aria-label="Wall chart candlesticks"></canvas>
-              <div class="wc-foot"><span id="wcSrc">Source: Yahoo Finance (NQ=F) 15m candles · snapshot baked Thu Dec 17, 2026, 11:21 AM ET · playback animation, not a live feed</span><span id="wcRange"></span></div>
+              <div class="wc-foot"><span id="wcSrc">Source: Yahoo Finance (NQ=F) 15m candles · snapshot baked Thu Dec 17, 2026, 11:40 AM ET · playback animation, not a live feed</span><span id="wcRange"></span></div>
             </div>
             <div class="banner" aria-hidden="true">D<small>EST. 2026</small></div>
             <div class="plant" aria-hidden="true"><svg width="28" height="46" viewBox="0 0 28 46"><path d="M14 26 C6 18 4 8 5 2 C11 6 14 14 14 22 C14 14 17 6 23 2 C24 8 22 18 14 26Z" fill="#2e9e5b"/><rect x="7" y="26" width="14" height="12" rx="2" fill="#8d6e63"/></svg></div>
@@ -287,42 +346,47 @@
           </div>
           <div class="desks" id="deskGrid">
             <button type="button" class="desk" data-desk="scan" aria-pressed="false">
-              <span class="bot" style="animation-delay:.1s"><span class="head" style="background:#f87171"></span><span class="body" style="background:#b91c1c"></span></span>
+              <span class="paper" style="animation-delay:0.6s"></span>
+              <span class="bot" style="animation-delay:.1s"><span class="head" style="background:#f87171"></span><span class="body" style="background:#b91c1c"></span><span class="arm a1" style="background:#b91c1c"></span><span class="arm a2" style="background:#b91c1c"></span></span>
               <span class="mons"><span class="mon wide"><canvas width="92" height="30"></canvas></span><span class="mon"><canvas width="64" height="30"></canvas></span></span>
               <span class="plate"><span class="nm">SCAN</span><span class="who">Shadow runner</span><span class="st owed">Missed Dec 17</span></span>
             </button>
             <button type="button" class="desk" data-desk="vet" aria-pressed="false">
-              <span class="bot" style="animation-delay:.7s"><span class="head" style="background:#fbcfe8"></span><span class="body" style="background:#db2777"></span></span>
+              <span class="bot" style="animation-delay:.7s"><span class="head" style="background:#fbcfe8"></span><span class="body" style="background:#db2777"></span><span class="arm a1" style="background:#db2777"></span><span class="arm a2" style="background:#db2777"></span></span>
               <span class="mons"><span class="mon"><canvas width="64" height="30"></canvas></span><span class="mon wide"><canvas width="92" height="30"></canvas></span></span>
               <span class="plate"><span class="nm">VET</span><span class="who">Claude · technicals</span><span class="st run">Active</span></span>
             </button>
             <button type="button" class="desk" data-desk="chief" aria-pressed="true">
-              <span class="bot" style="animation-delay:1.3s"><span class="head" style="background:#e2e8f0"></span><span class="body" style="background:#475569"></span></span>
-              <span class="mons"><span class="mon wide"><canvas width="92" height="30"></canvas></span><span class="mon wide"><canvas width="92" height="30"></canvas></span></span>
+              <span class="paper" style="animation-delay:2.8s"></span>
+              <span class="bot" style="animation-delay:1.3s"><span class="head" style="background:#e2e8f0"></span><span class="body" style="background:#475569"></span><span class="arm a1" style="background:#475569"></span><span class="arm a2" style="background:#475569"></span></span>
+              <span class="stamp" id="chiefStamp">✓ OK</span><span class="mons"><span class="mon wide"><canvas width="92" height="30"></canvas></span><span class="mon wide"><canvas width="92" height="30"></canvas></span></span>
               <span class="plate"><span class="nm">CHIEF</span><span class="who">Jett · risk gate</span><span class="st run">On duty</span></span>
             </button>
             <button type="button" class="desk" data-desk="fills" aria-pressed="false">
-              <span class="bot" style="animation-delay:.4s"><span class="head" style="background:#fde68a"></span><span class="body" style="background:#d97706"></span></span>
+              <span class="bot" style="animation-delay:.4s"><span class="head" style="background:#fde68a"></span><span class="body" style="background:#d97706"></span><span class="arm a1" style="background:#d97706"></span><span class="arm a2" style="background:#d97706"></span></span>
               <span class="mons"><span class="mon"><canvas width="64" height="30"></canvas></span><span class="mon"><canvas width="64" height="30"></canvas></span></span>
               <span class="plate"><span class="nm">FILLS</span><span class="who">Execution log</span><span class="st idle">No fills yet</span></span>
             </button>
             <button type="button" class="desk" data-desk="size" aria-pressed="false">
-              <span class="bot" style="animation-delay:1s"><span class="head" style="background:#bfdbfe"></span><span class="body" style="background:#2563eb"></span></span>
+              <span class="paper" style="animation-delay:5.1s"></span>
+              <span class="bot" style="animation-delay:1s"><span class="head" style="background:#bfdbfe"></span><span class="body" style="background:#2563eb"></span><span class="arm a1" style="background:#2563eb"></span><span class="arm a2" style="background:#2563eb"></span></span>
               <span class="mons"><span class="mon wide"><canvas width="92" height="30"></canvas></span><span class="mon"><canvas width="64" height="30"></canvas></span></span>
               <span class="plate"><span class="nm">SIZE</span><span class="who">Governor sizing</span><span class="st run">Caps armed</span></span>
             </button>
-            <button type="button" class="desk" data-desk="social" aria-pressed="false">
-              <span class="bot" style="animation-delay:1.7s"><span class="head" style="background:#bbf7d0"></span><span class="body" style="background:#16a34a"></span></span>
-              <span class="mons"><span class="mon"><canvas width="64" height="30"></canvas></span><span class="mon wide"><canvas width="92" height="30"></canvas></span></span>
+            <button type="button" class="desk socialdesk" data-desk="social" aria-pressed="false">
+              <span class="bot" style="animation-delay:1.7s"><span class="head" style="background:#bbf7d0"></span><span class="body" style="background:#16a34a"></span><span class="arm a1" style="background:#16a34a"></span><span class="arm a2" style="background:#16a34a"></span></span>
+              <span class="mons"><span class="mon"><canvas width="64" height="30"></canvas></span><span class="mon feedmon"><span class="feedtrack"><span><b>WATCH</b> CANTON · MAP OWED</span><span><b>WATCH</b> BRICS · USD ROUTE?</span><span><b>WATCH</b> ARGENTINA · FX + OPPORTUNITY</span><span><b>SEARCH</b> DEEP DORKING · FACT VS CLAIM</span><span><b>FEED</b> X SENTIMENT · GROK SEAT</span><span><b>CTX</b> VENEZUELA · CVX / SLB / NU</span><span><b>WATCH</b> CANTON · MAP OWED</span><span><b>WATCH</b> BRICS · USD ROUTE?</span><span><b>WATCH</b> ARGENTINA · FX + OPPORTUNITY</span><span><b>SEARCH</b> DEEP DORKING · FACT VS CLAIM</span><span><b>FEED</b> X SENTIMENT · GROK SEAT</span><span><b>CTX</b> VENEZUELA · CVX / SLB / NU</span></span></span></span>
               <span class="plate"><span class="nm">SOCIAL</span><span class="who">Grok · sentiment</span><span class="st owed">Owed items</span></span>
+            <span class="socrow"><span class="gauge"><span class="needle" id="socNeedle"></span><span class="hub"></span></span><span class="gtext"><b>SENTIMENT PULSE</b><br/>watch items in process · no score on record — context only, never a trigger</span></span>
             </button>
             <button type="button" class="desk" data-desk="risk" aria-pressed="false">
-              <span class="bot" style="animation-delay:.9s"><span class="head" style="background:#fcd34d"></span><span class="body" style="background:#92400e"></span></span>
+              <span class="paper" style="animation-delay:7.3s"></span>
+              <span class="bot" style="animation-delay:.9s"><span class="head" style="background:#fcd34d"></span><span class="body" style="background:#92400e"></span><span class="arm a1" style="background:#92400e"></span><span class="arm a2" style="background:#92400e"></span></span>
               <span class="mons"><span class="mon"><canvas width="64" height="30"></canvas></span><span class="mon"><canvas width="64" height="30"></canvas></span></span>
-              <span class="plate"><span class="nm">RISK</span><span class="who">Kill switch</span><span class="st run">Armed −5%</span></span>
+              <span class="plate"><span class="nm">RISK</span><span class="glight" id="riskLight"></span><span class="who">Kill switch</span><span class="st run">Armed −5%</span></span>
             </button>
             <button type="button" class="desk" data-desk="crawler" aria-pressed="false">
-              <span class="bot" style="animation-delay:1.5s"><span class="head" style="background:#ddd6fe"></span><span class="body" style="background:#7c3aed"></span></span>
+              <span class="bot" style="animation-delay:1.5s"><span class="head" style="background:#ddd6fe"></span><span class="body" style="background:#7c3aed"></span><span class="arm a1" style="background:#7c3aed"></span><span class="arm a2" style="background:#7c3aed"></span></span>
               <span class="mons"><span class="mon wide"><canvas width="92" height="30"></canvas></span><span class="mon"><canvas width="64" height="30"></canvas></span></span>
               <span class="plate"><span class="nm">CRAWLER</span><span class="who">Grok · radar &amp; deep search</span><span class="st idle">Watching</span></span>
             </button>
@@ -331,6 +395,8 @@
               <span class="plate"><span class="nm" style="color:var(--accent)">CANTON CORNER</span><span class="who">CC · watch-only</span><span class="st idle">No venue</span></span>
             </div>
           </div>
+          <div class="courier" id="courier" aria-hidden="true"><span class="chead"></span><span class="cbody"></span><span class="packet"></span></div>
+          <div class="bubble" id="commsBubble" aria-hidden="true"></div>
           <div class="lounge" aria-hidden="true">
             <span class="cornerbox">🛰 <b>CRAWLER</b> · dish + rocket corner · deep-search watches running</span>
             <span class="couch"><span class="seat"></span><span class="seat"></span><span class="seat"></span></span>
@@ -591,12 +657,161 @@
       var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       /* ---------- baked wall-chart series (15m candles, snapshot) ---------- */
-      var SERIES = {"NAS100":[[26294.0,26321.5,26192.0,26202.5],[26203.25,26298.0,26198.0,26220.25],[26221.25,26247.75,26062.0,26140.75],[26139.0,26212.5,26099.5,26111.25],[26111.0,26285.25,26087.75,26269.75],[26268.25,26325.25,26242.5,26280.0],[26279.75,26343.5,26264.25,26315.5],[26314.25,26314.25,26235.5,26235.5],[26237.0,26347.5,26231.5,26346.0],[26347.0,26375.25,26303.0,26326.75],[26326.0,26336.75,26278.5,26313.25],[26310.5,26323.25,26270.5,26301.75],[26300.75,26414.5,26290.0,26399.25],[26400.5,26612.25,26394.0,26552.0],[26550.75,26604.25,26515.75,26570.75],[26574.0,26574.5,26523.75,26558.75],[26559.0,26560.0,26490.0,26507.75],[26507.75,26579.5,26496.0,26578.0],[26579.5,26622.5,26553.0,26586.5],[26584.5,26646.25,26577.5,26631.75],[26631.5,26642.0,26558.0,26589.75],[26588.25,26641.5,26497.25,26513.5],[26513.25,26560.75,26451.0,26524.75],[26527.5,26562.5,26505.25,26559.75],[26560.75,26567.5,26540.25,26563.25],[26564.5,26571.75,26555.75,26564.0],[26588.5,26652.0,26578.0,26637.75],[26638.0,26650.0,26588.75,26614.75],[26612.0,26615.5,26569.5,26604.0],[26601.5,26608.75,26575.0,26599.5],[26601.25,26614.0,26541.0,26553.75],[26531.5,26568.75,26520.25,26562.5],[26558.75,26620.0,26557.0,26574.75],[26576.0,26596.5,26562.25,26589.75],[26590.25,26622.25,26527.75,26536.75],[26538.0,26609.5,26500.5,26580.5],[26580.0,26678.0,26566.0,26661.25],[26658.75,26704.75,26624.75,26703.0],[26698.75,26775.0,26668.0,26759.25],[26756.0,26775.25,26725.25,26730.75],[26731.25,26826.75,26702.0,26819.0],[26818.5,26826.0,26762.25,26791.75],[26792.75,26804.75,26769.25,26779.75],[26780.0,26787.25,26744.25,26753.25],[26755.25,26763.0,26714.25,26733.5],[26735.75,26777.0,26720.25,26771.0],[26773.25,26781.75,26742.25,26754.75],[26756.5,26794.25,26749.25,26793.0],[26791.5,26797.0,26777.25,26782.5],[26784.5,26796.75,26780.75,26782.5],[26780.5,26781.75,26755.0,26763.25],[26761.25,26805.0,26760.5,26801.0],[26801.25,26823.5,26793.25,26808.75],[26807.0,26833.5,26792.5,26830.5],[26831.0,26872.25,26825.25,26869.0],[26868.25,26885.0,26843.25,26848.25],[26849.25,26873.25,26834.75,26856.25],[26856.75,26880.75,26833.0,26837.5],[26837.25,26845.0,26811.75,26818.25],[26818.25,26856.0,26816.25,26847.75],[26847.25,26848.5,26816.75,26822.75],[26821.25,26829.25,26806.75,26828.5],[26828.0,26867.5,26803.25,26866.25],[26866.0,26888.0,26854.75,26883.75],[26884.25,26912.25,26862.5,26909.75],[26909.75,26924.75,26877.25,26892.25],[26887.75,26952.75,26885.5,26948.75],[26948.5,26985.75,26935.25,26975.5],[26976.25,27054.0,26976.25,27016.25],[27016.25,27047.25,27002.0,27018.0],[27017.75,27042.5,26997.5,27001.75],[27001.75,27018.0,26981.75,27007.75],[27008.5,27027.25,27001.5,27019.0],[27019.5,27043.0,27014.75,27032.0],[27032.75,27040.0,27008.25,27008.5],[27008.75,27024.0,26984.5,26988.25],[26987.25,27004.25,26963.5,26966.75],[26967.0,27039.0,26966.0,27030.0],[27029.5,27042.0,27001.5,27031.0],[27030.75,27064.5,27024.75,27025.5],[27026.75,27044.0,27011.5,27034.25],[27035.0,27057.25,26997.75,27008.75],[27010.25,27049.5,27001.75,27028.75],[27020.75,27029.5,26969.75,26974.75],[26975.5,26979.75,26904.5,26930.5],[26930.75,26978.75,26902.0,26975.5],[26975.75,26985.25,26946.75,26980.5],[26980.5,27014.0,26952.0,27007.0],[27007.0,27185.5,26985.0,27174.75],[27174.5,27309.5,27165.0,27289.25],[27286.5,27396.25,27242.75,27385.0],[27384.5,27390.75,27316.75,27338.5],[27338.0,27355.0,27284.0,27351.25],[27351.0,27393.75,27338.75,27355.5],[27355.5,27404.25,27343.0,27396.25],[27395.25,27395.25,27395.25,27395.25]],"XAUUSD":[[3650.3,3655.7,3643.4,3647.5],[3647.3,3649.6,3636.5,3637.6],[3637.7,3648.7,3635.7,3648.3],[3648.0,3648.2,3634.2,3636.5],[3636.7,3639.6,3632.7,3637.7],[3637.9,3645.8,3635.7,3644.3],[3644.0,3647.9,3642.9,3645.4],[3645.9,3646.4,3641.5,3641.5],[3641.8,3647.4,3641.2,3647.4],[3647.5,3649.5,3640.5,3641.7],[3641.9,3642.0,3634.2,3638.7],[3638.6,3639.7,3636.5,3638.7],[3638.6,3647.9,3637.8,3647.9],[3647.7,3659.6,3646.9,3654.0],[3653.8,3664.0,3651.5,3663.9],[3663.5,3663.6,3657.2,3659.3],[3659.7,3662.4,3657.8,3659.3],[3659.6,3666.4,3658.0,3666.2],[3665.9,3671.3,3662.1,3663.6],[3663.5,3671.9,3663.3,3670.8],[3670.5,3673.4,3667.1,3667.7],[3668.6,3679.2,3667.6,3677.9],[3677.6,3677.9,3672.4,3675.5],[3675.4,3680.0,3674.5,3680.0],[3679.4,3680.3,3677.6,3679.3],[3679.6,3680.0,3676.2,3676.5],[3675.8,3684.3,3674.8,3683.8],[3683.9,3695.8,3683.5,3689.5],[3689.1,3691.5,3681.1,3683.6],[3683.6,3683.6,3678.0,3679.1],[3679.0,3683.6,3676.2,3683.2],[3681.5,3682.8,3678.3,3679.3],[3679.2,3686.4,3678.8,3681.3],[3681.5,3681.7,3673.7,3675.2],[3675.6,3691.0,3671.0,3689.3],[3689.2,3689.2,3675.9,3684.4],[3683.4,3692.0,3682.8,3690.6],[3690.2,3692.2,3683.0,3691.4],[3691.0,3702.6,3689.4,3698.9],[3699.0,3704.0,3698.1,3700.9],[3700.8,3703.2,3692.4,3701.2],[3701.4,3702.2,3690.9,3693.9],[3693.9,3698.5,3692.8,3696.6],[3697.0,3701.8,3696.6,3698.4],[3698.8,3698.8,3691.8,3694.3],[3693.8,3700.0,3693.4,3698.1],[3698.7,3703.4,3697.5,3701.1],[3701.1,3703.5,3698.4,3700.7],[3700.8,3701.6,3698.2,3698.6],[3698.6,3700.4,3695.3,3695.3],[3696.0,3698.9,3695.6,3695.9],[3696.0,3702.5,3696.0,3698.9],[3699.1,3701.3,3694.1,3699.7],[3699.8,3701.2,3694.3,3695.8],[3696.0,3702.3,3695.7,3699.6],[3699.7,3702.8,3696.0,3699.7],[3699.7,3704.7,3698.8,3700.6],[3700.7,3703.7,3697.8,3697.9],[3697.7,3703.2,3697.6,3700.0],[3700.5,3706.4,3700.5,3703.3],[3703.6,3706.2,3701.9,3705.1],[3705.0,3705.9,3699.1,3699.6],[3699.3,3700.3,3689.4,3692.3],[3693.0,3694.4,3690.3,3691.2],[3691.0,3697.7,3690.5,3695.8],[3695.1,3702.1,3694.9,3697.5],[3697.5,3699.2,3693.4,3695.2],[3695.1,3704.7,3694.7,3702.8],[3702.6,3703.3,3698.8,3702.4],[3702.2,3703.2,3696.3,3697.2],[3697.5,3702.4,3697.5,3701.7],[3701.3,3706.3,3695.7,3695.7],[3696.2,3700.1,3693.7,3699.0],[3699.1,3699.5,3694.7,3696.6],[3696.9,3698.7,3692.0,3692.9],[3692.7,3694.8,3690.9,3692.7],[3692.7,3696.6,3691.2,3695.9],[3696.5,3701.9,3696.4,3697.0],[3697.6,3703.9,3693.8,3697.5],[3697.8,3708.9,3697.2,3703.8],[3703.8,3707.2,3700.3,3701.8],[3701.7,3711.1,3700.9,3708.2],[3708.1,3718.2,3705.1,3707.7],[3707.7,3711.7,3700.3,3708.2],[3709.1,3709.2,3696.0,3697.9],[3697.9,3699.1,3690.7,3695.2],[3695.1,3695.4,3680.2,3688.4],[3688.1,3694.0,3683.4,3685.2],[3685.0,3694.3,3683.2,3692.7],[3692.5,3694.8,3686.6,3686.9],[3686.6,3692.9,3679.5,3691.8],[3692.0,3696.2,3685.1,3689.4],[3689.5,3692.0,3685.7,3690.2],[3689.9,3696.7,3686.8,3690.5],[3690.7,3693.2,3688.2,3690.7],[3690.7,3690.7,3690.7,3690.7]],"BTCUSD":[[42690.03,42812.31,42547.49,42771.52],[42771.52,42970.54,42650.98,42883.94],[42883.94,43080.29,42839.11,42992.08],[42992.41,43056.2,42891.99,42915.94],[42915.81,43012.04,42813.94,43012.04],[43012.03,43147.73,42675.15,42699.18],[42699.17,42773.61,42608.76,42632.1],[42632.1,42776.05,42507.0,42690.25],[42690.25,43033.02,42643.27,43004.35],[43004.03,43592.97,42977.71,43400.82],[43400.82,43673.45,43343.18,43623.95],[43623.95,43677.0,43479.05,43586.26],[43586.26,43680.0,43477.77,43643.52],[43643.52,43885.73,43610.02,43788.79],[43788.79,43960.0,43735.91,43781.34],[43781.34,43846.7,43713.48,43842.74],[43842.74,44063.81,43753.54,43791.05],[43791.05,43880.47,43777.35,43832.99],[43832.99,43967.13,43742.99,43843.67],[43843.66,44175.0,43774.34,43960.42],[43960.42,44117.99,43954.26,44023.66],[44023.66,44085.43,43958.01,43976.55],[43976.55,44164.76,43976.54,44103.95],[44103.95,44130.57,43984.44,44127.71],[44127.72,44295.42,44067.07,44100.08],[44100.08,44107.47,43762.17,43916.54],[43916.55,44066.51,43900.0,43974.47],[43974.47,44195.55,43915.39,44008.79],[44008.79,44022.42,43901.0,43973.74],[43973.74,44076.79,43944.7,44038.03],[44038.32,44133.59,43954.9,44028.0],[44027.99,44235.85,43869.14,44208.11],[44208.11,44600.0,44203.5,44453.65],[44453.66,44533.35,44321.99,44373.33],[44373.33,44859.6,44303.74,44578.32],[44578.31,44741.18,44513.84,44678.32],[44678.32,45363.0,44661.1,45244.46],[45244.45,45256.4,44894.01,45042.04],[45042.03,45057.04,44859.61,44884.52],[44884.51,44922.63,44786.46,44806.83],[44806.82,45008.92,44750.0,44923.28],[44923.27,44923.28,44716.01,44770.42],[44770.43,45022.8,44756.16,44919.29],[44919.28,44922.3,44798.88,44858.99],[44858.99,45168.31,44846.26,45090.0],[45090.0,45156.92,45035.72,45107.17],[45107.17,45199.99,44924.31,44968.75],[44968.74,45113.63,44922.97,45071.67],[45071.67,45198.15,45027.48,45074.16],[45074.16,45113.84,44990.4,45017.55],[45017.54,45100.0,44964.19,45024.29],[45024.29,45159.5,45019.75,45120.7],[45120.69,45174.33,45043.52,45087.28],[45087.28,45133.07,44952.1,45107.72],[45107.71,45148.85,44988.13,45075.06],[45074.65,45118.21,44991.32,45016.04],[45016.05,45230.02,45015.45,45173.84],[45173.83,45278.34,45095.23,45112.64],[45112.64,45163.95,45073.11,45132.79],[45133.32,45338.25,45119.39,45224.69],[45224.69,45279.45,45175.52,45257.41],[45257.4,45308.14,45212.93,45222.96],[45222.96,45222.96,44973.09,45160.0],[45160.01,45249.99,45120.04,45160.3],[45160.49,45295.59,45119.7,45278.16],[45278.17,45280.38,44819.27,44896.05],[44896.04,44993.83,44795.89,44854.0],[44854.0,45028.97,44823.71,44977.24],[44977.24,45174.64,44953.88,44996.98],[44996.99,45081.37,44936.97,44961.31],[44961.3,45207.03,44922.34,45163.68],[45163.67,45325.0,45157.56,45290.6],[45290.14,45691.53,45282.8,45473.53],[45473.52,45486.39,45366.31,45428.95],[45428.94,45864.09,45428.94,45704.39],[45704.38,45838.46,45664.57,45728.12],[45728.11,45794.73,45667.34,45693.85],[45693.85,45817.32,45666.86,45763.13],[45763.13,45799.87,45692.81,45737.09],[45737.1,45838.95,45730.04,45802.1],[45802.1,45947.18,45651.84,45651.84],[45651.85,45745.94,45562.17,45607.23],[45607.24,45633.81,45522.39,45606.04],[45606.03,45622.8,45445.33,45601.82],[45601.82,45601.82,45471.7,45486.22],[45486.21,45590.0,45458.4,45564.43],[45564.28,45564.28,45365.59,45411.01],[45411.01,45420.1,45217.72,45259.64],[45259.63,45362.66,45148.46,45313.16],[45313.16,46258.0,45286.24,46006.02],[46006.02,46302.64,45583.38,45768.28],[45768.28,45801.14,45282.35,45357.56],[45357.55,45574.92,45064.89,45537.93],[45537.92,45660.37,45432.56,45536.4],[45536.51,45636.56,45476.7,45553.11],[45553.12,45581.14,45480.01,45572.61]]};
+      var SERIES = {"NAS100":[[26780.5, 26781.75, 26755.0, 26763.25], [26761.25, 26805.0, 26760.5, 26801.0], [26801.25, 26823.5, 26793.25, 26808.75], [26807.0, 26833.5, 26792.5, 26830.5], [26831.0, 26872.25, 26825.25, 26869.0], [26868.25, 26885.0, 26843.25, 26848.25], [26849.25, 26873.25, 26834.75, 26856.25], [26856.75, 26880.75, 26833.0, 26837.5], [26837.25, 26845.0, 26811.75, 26818.25], [26818.25, 26856.0, 26816.25, 26847.75], [26847.25, 26848.5, 26816.75, 26822.75], [26821.25, 26829.25, 26806.75, 26828.5], [26828.0, 26867.5, 26803.25, 26866.25], [26866.0, 26888.0, 26854.75, 26883.75], [26884.25, 26912.25, 26862.5, 26909.75], [26909.75, 26924.75, 26877.25, 26892.25], [26887.75, 26952.75, 26885.5, 26948.75], [26948.5, 26985.75, 26935.25, 26975.5], [26976.25, 27054.0, 26976.25, 27016.25], [27016.25, 27047.25, 27002.0, 27018.0], [27017.75, 27042.5, 26997.5, 27001.75], [27001.75, 27018.0, 26981.75, 27007.75], [27008.5, 27027.25, 27001.5, 27019.0], [27019.5, 27043.0, 27014.75, 27032.0], [27032.75, 27040.0, 27008.25, 27008.5], [27008.75, 27024.0, 26984.5, 26988.25], [26987.25, 27004.25, 26963.5, 26966.75], [26967.0, 27039.0, 26966.0, 27030.0], [27029.5, 27042.0, 27001.5, 27031.0], [27030.75, 27064.5, 27024.75, 27025.5], [27026.75, 27044.0, 27011.5, 27034.25], [27035.0, 27057.25, 26997.75, 27008.75], [27010.25, 27049.5, 27001.75, 27028.75], [27020.75, 27029.5, 26969.75, 26974.75], [26975.5, 26979.75, 26904.5, 26930.5], [26930.75, 26978.75, 26902.0, 26975.5], [26975.75, 26985.25, 26946.75, 26980.5], [26980.5, 27014.0, 26952.0, 27007.0], [27007.0, 27185.5, 26985.0, 27174.75], [27174.5, 27309.5, 27165.0, 27289.25], [27286.5, 27396.25, 27242.75, 27385.0], [27384.5, 27390.75, 27316.75, 27338.5], [27338.0, 27355.0, 27284.0, 27351.25], [27351.0, 27393.75, 27338.75, 27355.5], [27355.5, 27444.5, 27343.0, 27441.25], [27442.25, 27490.0, 27419.25, 27486.25], [27486.0, 27510.75, 27478.75, 27490.0], [27507.0, 27507.0, 27507.0, 27507.0]],"XAUUSD":[[3696.0, 3698.9, 3695.6, 3695.9], [3696.0, 3702.5, 3696.0, 3698.9], [3699.1, 3701.3, 3694.1, 3699.7], [3699.8, 3701.2, 3694.3, 3695.8], [3696.0, 3702.3, 3695.7, 3699.6], [3699.7, 3702.8, 3696.0, 3699.7], [3699.7, 3704.7, 3698.8, 3700.6], [3700.7, 3703.7, 3697.8, 3697.9], [3697.7, 3703.2, 3697.6, 3700.0], [3700.5, 3706.4, 3700.5, 3703.3], [3703.6, 3706.2, 3701.9, 3705.1], [3705.0, 3705.9, 3699.1, 3699.6], [3699.3, 3700.3, 3689.4, 3692.3], [3693.0, 3694.4, 3690.3, 3691.2], [3691.0, 3697.7, 3690.5, 3695.8], [3695.1, 3702.1, 3694.9, 3697.5], [3697.5, 3699.2, 3693.4, 3695.2], [3695.1, 3704.7, 3694.7, 3702.8], [3702.6, 3703.3, 3698.8, 3702.4], [3702.2, 3703.2, 3696.3, 3697.2], [3697.5, 3702.4, 3697.5, 3701.7], [3701.3, 3706.3, 3695.7, 3695.7], [3696.2, 3700.1, 3693.7, 3699.0], [3699.1, 3699.5, 3694.7, 3696.6], [3696.9, 3698.7, 3692.0, 3692.9], [3692.7, 3694.8, 3690.9, 3692.7], [3692.7, 3696.6, 3691.2, 3695.9], [3696.5, 3701.9, 3696.4, 3697.0], [3697.6, 3703.9, 3693.8, 3697.5], [3697.8, 3708.9, 3697.2, 3703.8], [3703.8, 3707.2, 3700.3, 3701.8], [3701.7, 3711.1, 3700.9, 3708.2], [3708.1, 3718.2, 3705.1, 3707.7], [3707.7, 3711.7, 3700.3, 3708.2], [3709.1, 3709.2, 3696.0, 3697.9], [3697.9, 3699.1, 3690.7, 3695.2], [3695.1, 3695.4, 3680.2, 3688.4], [3688.1, 3694.0, 3683.4, 3685.2], [3685.0, 3694.3, 3683.2, 3692.7], [3692.5, 3694.8, 3686.6, 3686.9], [3686.6, 3692.9, 3679.5, 3691.8], [3692.0, 3696.2, 3685.1, 3689.4], [3689.5, 3692.0, 3685.7, 3690.2], [3689.9, 3696.7, 3686.8, 3690.5], [3690.7, 3694.0, 3688.2, 3693.4], [3693.5, 3699.0, 3691.5, 3694.4], [3694.1, 3697.8, 3693.0, 3697.1], [3693.6, 3693.6, 3693.6, 3693.6]],"BTCUSD":[[45074.16, 45113.84, 44990.4, 45017.55], [45017.54, 45100.0, 44964.19, 45024.29], [45024.29, 45159.5, 45019.75, 45120.7], [45120.69, 45174.33, 45043.52, 45087.28], [45087.28, 45133.07, 44952.1, 45107.72], [45107.71, 45148.85, 44988.13, 45075.06], [45074.65, 45118.21, 44991.32, 45016.04], [45016.05, 45230.02, 45015.45, 45173.84], [45173.83, 45278.34, 45095.23, 45112.64], [45112.64, 45163.95, 45073.11, 45132.79], [45133.32, 45338.25, 45119.39, 45224.69], [45224.69, 45279.45, 45175.52, 45257.41], [45257.4, 45308.14, 45212.93, 45222.96], [45222.96, 45222.96, 44973.09, 45160.0], [45160.01, 45249.99, 45120.04, 45160.3], [45160.49, 45295.59, 45119.7, 45278.16], [45278.17, 45280.38, 44819.27, 44896.05], [44896.04, 44993.83, 44795.89, 44854.0], [44854.0, 45028.97, 44823.71, 44977.24], [44977.24, 45174.64, 44953.88, 44996.98], [44996.99, 45081.37, 44936.97, 44961.31], [44961.3, 45207.03, 44922.34, 45163.68], [45163.67, 45325.0, 45157.56, 45290.6], [45290.14, 45691.53, 45282.8, 45473.53], [45473.52, 45486.39, 45366.31, 45428.95], [45428.94, 45864.09, 45428.94, 45704.39], [45704.38, 45838.46, 45664.57, 45728.12], [45728.11, 45794.73, 45667.34, 45693.85], [45693.85, 45817.32, 45666.86, 45763.13], [45763.13, 45799.87, 45692.81, 45737.09], [45737.1, 45838.95, 45730.04, 45802.1], [45802.1, 45947.18, 45651.84, 45651.84], [45651.85, 45745.94, 45562.17, 45607.23], [45607.24, 45633.81, 45522.39, 45606.04], [45606.03, 45622.8, 45445.33, 45601.82], [45601.82, 45601.82, 45471.7, 45486.22], [45486.21, 45590.0, 45458.4, 45564.43], [45564.28, 45564.28, 45365.59, 45411.01], [45411.01, 45420.1, 45217.72, 45259.64], [45259.63, 45362.66, 45148.46, 45313.16], [45313.16, 46258.0, 45286.24, 46006.02], [46006.02, 46302.64, 45583.38, 45768.28], [45768.28, 45801.14, 45282.35, 45357.56], [45357.55, 45574.92, 45064.89, 45537.93], [45537.92, 45660.37, 45432.56, 45536.4], [45536.51, 45636.56, 45476.7, 45553.11], [45553.12, 45707.0, 45480.01, 45619.43], [45619.43, 45725.75, 45568.21, 45674.59]],"ETHUSD":[[1398.01, 1399.01, 1396.0, 1397.04], [1397.03, 1397.95, 1395.43, 1396.41], [1396.41, 1403.82, 1396.39, 1403.03], [1403.02, 1407.66, 1400.81, 1404.24], [1404.24, 1404.24, 1401.0, 1403.28], [1403.27, 1406.21, 1401.01, 1403.34], [1403.34, 1405.87, 1402.1, 1402.71], [1402.72, 1406.63, 1402.17, 1405.89], [1405.89, 1410.0, 1405.48, 1405.83], [1405.83, 1407.21, 1404.73, 1406.36], [1406.38, 1410.47, 1406.37, 1407.89], [1407.88, 1409.83, 1406.0, 1409.13], [1409.12, 1410.0, 1407.09, 1407.22], [1407.22, 1407.3, 1402.51, 1406.86], [1406.85, 1411.39, 1405.53, 1406.93], [1406.94, 1411.55, 1406.86, 1411.04], [1411.04, 1411.22, 1400.92, 1403.12], [1403.12, 1405.15, 1401.71, 1402.85], [1402.85, 1416.66, 1402.85, 1412.55], [1412.55, 1416.0, 1409.11, 1410.16], [1410.16, 1412.24, 1406.46, 1407.16], [1407.16, 1413.76, 1406.11, 1411.56], [1411.57, 1415.99, 1411.23, 1413.06], [1413.06, 1427.8, 1413.0, 1422.0], [1422.0, 1425.48, 1418.92, 1423.44], [1423.45, 1439.56, 1423.45, 1435.87], [1435.86, 1442.62, 1431.74, 1432.45], [1432.46, 1433.72, 1429.21, 1430.77], [1430.77, 1435.91, 1430.43, 1434.62], [1434.62, 1438.0, 1433.03, 1436.33], [1436.34, 1444.28, 1436.34, 1441.58], [1441.59, 1446.69, 1438.97, 1439.52], [1439.5, 1443.34, 1439.45, 1441.16], [1441.16, 1446.82, 1440.07, 1442.5], [1442.49, 1445.52, 1437.07, 1440.62], [1440.63, 1443.75, 1435.47, 1439.18], [1439.17, 1450.0, 1439.0, 1447.41], [1447.41, 1449.57, 1442.71, 1448.68], [1448.68, 1449.73, 1438.69, 1440.7], [1440.7, 1445.77, 1437.81, 1443.92], [1443.91, 1494.83, 1442.18, 1479.79], [1479.79, 1492.95, 1473.38, 1476.35], [1476.36, 1477.48, 1458.2, 1461.55], [1461.55, 1466.86, 1452.02, 1464.93], [1464.92, 1471.91, 1463.0, 1466.84], [1466.83, 1470.91, 1464.75, 1469.56], [1469.56, 1471.28, 1466.57, 1468.53], [1468.54, 1470.52, 1465.15, 1468.11]],"USOIL":[[79.9, 79.95, 79.88, 79.94], [79.93, 79.98, 79.85, 79.85], [79.88, 79.99, 79.85, 79.99], [79.99, 80.03, 79.91, 79.98], [80.0, 80.06, 79.95, 79.99], [79.94, 80.06, 79.94, 79.95], [79.92, 79.92, 79.6, 79.68], [79.67, 79.9, 79.66, 79.88], [79.86, 79.95, 79.75, 79.84], [79.88, 79.98, 79.82, 79.83], [79.82, 79.9, 79.73, 79.78], [79.77, 79.89, 79.73, 79.89], [79.89, 80.04, 79.88, 79.95], [80.01, 80.01, 79.72, 79.72], [79.76, 79.83, 79.16, 79.17], [79.17, 79.42, 79.13, 79.38], [79.39, 79.58, 79.39, 79.48], [79.47, 79.53, 79.34, 79.41], [79.41, 79.43, 79.25, 79.32], [79.31, 79.32, 79.14, 79.18], [79.2, 79.22, 78.98, 79.18], [79.18, 79.43, 79.16, 79.31], [79.3, 79.35, 79.14, 79.3], [79.3, 79.39, 79.24, 79.32], [79.33, 79.88, 79.33, 79.85], [79.86, 79.98, 79.72, 79.83], [79.85, 79.97, 79.79, 79.95], [79.96, 80.08, 79.93, 80.04], [80.03, 80.12, 79.92, 80.01], [80.01, 80.01, 79.82, 79.82], [79.83, 79.95, 79.61, 79.91], [79.91, 80.15, 79.86, 80.13], [80.16, 80.45, 80.12, 80.42], [80.41, 80.57, 80.23, 80.51], [80.53, 80.56, 80.24, 80.25], [80.28, 80.52, 80.24, 80.25], [80.26, 80.76, 80.24, 80.53], [80.54, 80.58, 80.37, 80.5], [80.5, 80.66, 80.38, 80.58], [80.57, 80.64, 80.36, 80.4], [80.39, 80.55, 80.32, 80.54], [80.54, 80.55, 80.18, 80.45], [80.45, 80.62, 80.41, 80.58], [80.58, 80.68, 80.53, 80.63], [80.64, 80.92, 80.63, 80.84], [80.84, 80.92, 80.72, 80.85], [80.86, 81.4, 80.86, 81.35], [80.96, 80.96, 80.96, 80.96]],"UKOIL":[[86.37, 86.41, 86.35, 86.41], [86.42, 86.45, 86.28, 86.28], [86.31, 86.44, 86.29, 86.44], [86.43, 86.5, 86.38, 86.44], [86.49, 86.52, 86.42, 86.43], [86.4, 86.53, 86.4, 86.43], [86.43, 86.43, 86.04, 86.12], [86.13, 86.36, 86.12, 86.35], [86.36, 86.39, 86.13, 86.23], [86.3, 86.36, 86.17, 86.17], [86.14, 86.2, 86.04, 86.04], [86.08, 86.17, 86.01, 86.17], [86.19, 86.28, 86.12, 86.24], [86.23, 86.25, 86.04, 86.07], [86.07, 86.2, 85.86, 85.86], [85.85, 86.08, 85.84, 86.02], [86.06, 86.19, 86.02, 86.03], [86.0, 86.11, 85.91, 86.06], [86.03, 86.03, 85.86, 85.96], [85.89, 85.89, 85.74, 85.75], [85.79, 85.83, 85.58, 85.83], [85.81, 86.02, 85.81, 85.96], [85.89, 85.96, 85.75, 85.91], [85.91, 85.94, 85.83, 85.91], [85.97, 86.5, 85.97, 86.5], [86.46, 86.57, 86.33, 86.45], [86.43, 86.58, 86.43, 86.56], [86.55, 86.69, 86.54, 86.66], [86.68, 86.7, 86.52, 86.65], [86.65, 86.65, 86.53, 86.53], [86.54, 86.65, 86.36, 86.62], [86.63, 86.83, 86.6, 86.82], [86.84, 87.09, 86.8, 87.01], [87.02, 87.11, 86.86, 87.06], [87.05, 87.1, 86.82, 86.82], [86.86, 87.03, 86.82, 86.87], [86.9, 87.24, 86.9, 87.04], [86.99, 87.07, 86.85, 86.96], [86.96, 87.1, 86.84, 87.03], [87.05, 87.06, 86.8, 86.81], [86.81, 86.95, 86.76, 86.95], [86.95, 86.95, 86.64, 86.84], [86.86, 87.01, 86.84, 86.99], [86.98, 87.07, 86.94, 86.97], [87.01, 87.17, 87.0, 87.12], [87.08, 87.23, 87.03, 87.18], [87.21, 87.77, 87.17, 87.72], [87.3, 87.3, 87.3, 87.3]],"MNQ":[[26780.25, 26781.75, 26754.25, 26763.0], [26762.75, 26804.75, 26760.5, 26800.5], [26800.75, 26823.5, 26793.0, 26808.25], [26808.25, 26833.75, 26790.0, 26830.75], [26830.25, 26872.5, 26825.0, 26868.75], [26869.25, 26884.75, 26843.0, 26848.0], [26849.5, 26873.25, 26834.25, 26856.5], [26856.5, 26879.5, 26833.0, 26838.0], [26836.75, 26845.0, 26811.5, 26818.75], [26818.75, 26856.25, 26816.5, 26845.25], [26848.5, 26849.0, 26816.75, 26822.75], [26821.5, 26829.0, 26806.75, 26827.25], [26826.5, 26867.75, 26803.75, 26866.75], [26865.75, 26888.0, 26854.5, 26883.5], [26884.75, 26913.75, 26862.75, 26909.75], [26910.25, 26924.75, 26878.25, 26891.25], [26890.0, 26952.75, 26884.75, 26949.75], [26948.75, 26986.5, 26935.5, 26975.5], [26976.5, 27054.25, 26976.25, 27017.0], [27016.75, 27047.25, 27001.5, 27017.25], [27019.0, 27043.0, 26997.75, 27001.75], [27001.75, 27018.5, 26982.0, 27007.0], [27008.75, 27027.25, 27001.75, 27018.75], [27018.25, 27042.75, 27014.0, 27032.25], [27033.0, 27040.75, 27007.75, 27009.0], [27008.5, 27024.5, 26985.0, 26988.0], [26987.5, 27006.0, 26962.5, 26966.5], [26967.0, 27038.75, 26965.25, 27029.25], [27029.5, 27042.0, 27002.0, 27030.5], [27030.0, 27064.0, 27024.25, 27025.0], [27026.5, 27044.25, 27011.75, 27034.25], [27034.75, 27058.25, 26997.25, 27009.25], [27009.25, 27049.0, 27001.75, 27029.25], [27025.75, 27029.25, 26969.5, 26975.25], [26973.5, 26980.25, 26903.75, 26930.75], [26931.0, 26978.25, 26900.25, 26976.75], [26975.75, 26985.75, 26947.5, 26981.25], [26981.5, 27012.75, 26951.75, 27007.25], [27007.25, 27185.5, 26985.5, 27175.0], [27174.75, 27309.75, 27165.0, 27289.5], [27289.5, 27395.0, 27243.25, 27384.75], [27385.25, 27390.75, 27316.75, 27338.5], [27337.75, 27355.75, 27284.25, 27351.75], [27351.5, 27395.0, 27339.5, 27356.25], [27355.5, 27444.5, 27342.75, 27440.75], [27441.0, 27488.5, 27419.0, 27486.0], [27486.0, 27510.5, 27478.5, 27489.75], [27505.25, 27505.25, 27505.25, 27505.25]],"MCL":[[79.88, 79.93, 79.88, 79.93], [79.91, 79.98, 79.85, 79.85], [79.86, 79.98, 79.85, 79.97], [79.97, 80.02, 79.9, 79.99], [80.0, 80.08, 79.94, 79.95], [79.94, 80.04, 79.91, 79.94], [79.95, 79.97, 79.59, 79.65], [79.66, 79.89, 79.65, 79.88], [79.85, 79.95, 79.74, 79.83], [79.86, 79.99, 79.85, 79.85], [79.81, 79.89, 79.74, 79.77], [79.76, 79.86, 79.7, 79.86], [79.89, 80.03, 79.87, 79.93], [80.0, 80.01, 79.72, 79.74], [79.75, 79.84, 79.15, 79.18], [79.17, 79.43, 79.13, 79.38], [79.42, 79.58, 79.39, 79.51], [79.47, 79.53, 79.33, 79.41], [79.42, 79.42, 79.25, 79.34], [79.28, 79.29, 79.15, 79.19], [79.2, 79.23, 78.98, 79.19], [79.18, 79.43, 79.16, 79.32], [79.3, 79.35, 79.13, 79.31], [79.3, 79.39, 79.24, 79.34], [79.35, 79.89, 79.32, 79.85], [79.85, 79.98, 79.72, 79.84], [79.84, 79.98, 79.8, 79.96], [79.94, 80.08, 79.94, 80.04], [80.06, 80.14, 79.92, 80.02], [80.01, 80.01, 79.82, 79.82], [79.83, 79.94, 79.61, 79.9], [79.93, 80.16, 79.88, 80.14], [80.17, 80.45, 80.12, 80.42], [80.42, 80.57, 80.23, 80.52], [80.51, 80.55, 80.23, 80.26], [80.25, 80.51, 80.23, 80.24], [80.25, 80.78, 80.25, 80.53], [80.54, 80.58, 80.37, 80.5], [80.53, 80.66, 80.39, 80.58], [80.58, 80.63, 80.35, 80.41], [80.39, 80.57, 80.31, 80.55], [80.54, 80.56, 80.18, 80.44], [80.44, 80.62, 80.41, 80.59], [80.57, 80.68, 80.53, 80.63], [80.64, 80.92, 80.64, 80.85], [80.84, 80.92, 80.7, 80.85], [80.86, 81.41, 80.86, 81.34], [80.96, 80.96, 80.96, 80.96]],"MGC":[[3696.1, 3699.2, 3695.4, 3696.4], [3696.0, 3702.5, 3696.0, 3699.1], [3699.1, 3701.5, 3694.0, 3699.7], [3700.3, 3701.1, 3694.5, 3696.0], [3696.3, 3702.4, 3695.4, 3699.7], [3699.6, 3702.8, 3696.0, 3699.6], [3699.6, 3706.7, 3698.6, 3701.2], [3700.7, 3703.8, 3697.7, 3697.8], [3697.7, 3703.3, 3697.5, 3700.3], [3700.3, 3706.4, 3700.3, 3703.5], [3703.6, 3706.5, 3701.7, 3705.0], [3705.1, 3705.8, 3699.0, 3699.6], [3699.5, 3700.3, 3689.4, 3692.4], [3692.3, 3694.4, 3690.1, 3691.4], [3691.1, 3697.6, 3690.5, 3695.7], [3695.4, 3702.1, 3694.9, 3697.7], [3697.6, 3699.4, 3693.3, 3694.8], [3695.1, 3704.7, 3694.6, 3703.0], [3702.7, 3703.2, 3698.7, 3702.3], [3702.1, 3703.3, 3696.4, 3697.0], [3697.6, 3702.4, 3697.5, 3701.5], [3701.5, 3706.6, 3695.6, 3695.9], [3696.0, 3700.2, 3693.4, 3699.0], [3699.0, 3699.7, 3694.6, 3696.5], [3696.9, 3698.7, 3691.8, 3692.7], [3692.7, 3694.9, 3690.9, 3692.6], [3692.5, 3696.8, 3691.1, 3696.1], [3696.5, 3702.0, 3696.1, 3696.8], [3697.4, 3703.9, 3693.9, 3697.5], [3697.7, 3708.7, 3697.3, 3703.6], [3703.8, 3707.2, 3700.3, 3701.8], [3701.9, 3711.3, 3700.9, 3708.1], [3708.1, 3718.3, 3705.1, 3707.4], [3707.4, 3711.8, 3700.2, 3707.9], [3709.0, 3709.4, 3695.9, 3698.0], [3697.8, 3699.2, 3690.8, 3695.2], [3694.9, 3695.4, 3680.6, 3688.3], [3688.2, 3693.8, 3684.0, 3685.2], [3685.1, 3694.6, 3683.1, 3692.6], [3692.5, 3694.9, 3686.5, 3686.9], [3686.9, 3693.0, 3679.3, 3691.9], [3692.4, 3696.3, 3685.1, 3689.5], [3689.2, 3691.9, 3685.4, 3689.9], [3689.8, 3697.1, 3686.8, 3690.6], [3690.4, 3694.1, 3688.2, 3693.8], [3693.4, 3699.1, 3691.5, 3694.2], [3694.1, 3697.9, 3693.0, 3697.5], [3693.8, 3693.8, 3693.8, 3693.8]],"MES":[[7069.5, 7069.75, 7065.25, 7066.0], [7066.0, 7073.5, 7065.5, 7073.0], [7073.25, 7077.75, 7071.75, 7074.75], [7074.5, 7077.5, 7071.5, 7077.5], [7077.5, 7079.25, 7075.0, 7078.0], [7077.75, 7086.75, 7075.5, 7077.75], [7077.75, 7085.0, 7075.75, 7082.25], [7082.5, 7085.25, 7078.0, 7078.75], [7078.5, 7079.75, 7075.0, 7077.75], [7078.0, 7085.0, 7077.75, 7082.5], [7082.75, 7082.75, 7075.75, 7078.25], [7078.25, 7082.25, 7077.25, 7082.0], [7082.0, 7090.5, 7078.25, 7090.0], [7090.0, 7096.25, 7089.5, 7093.5], [7093.25, 7099.0, 7089.75, 7097.75], [7097.75, 7101.0, 7093.0, 7095.75], [7095.5, 7104.0, 7094.75, 7103.5], [7103.25, 7107.75, 7099.0, 7105.75], [7106.25, 7122.0, 7105.75, 7117.75], [7117.5, 7124.0, 7116.5, 7119.25], [7119.5, 7123.75, 7116.25, 7118.25], [7118.25, 7119.25, 7114.0, 7117.5], [7117.5, 7121.0, 7115.75, 7120.25], [7120.5, 7124.5, 7119.0, 7123.0], [7123.5, 7124.25, 7117.25, 7117.5], [7117.25, 7119.5, 7112.5, 7113.5], [7112.75, 7115.5, 7108.75, 7110.0], [7109.5, 7124.75, 7109.5, 7123.0], [7122.5, 7125.75, 7117.75, 7121.25], [7121.25, 7129.5, 7121.25, 7122.75], [7123.0, 7125.75, 7118.5, 7125.25], [7125.25, 7128.25, 7118.0, 7120.75], [7120.75, 7129.25, 7119.5, 7125.75], [7125.0, 7125.75, 7115.25, 7116.25], [7115.75, 7117.0, 7102.75, 7106.5], [7106.75, 7114.75, 7100.75, 7114.25], [7114.25, 7118.0, 7110.0, 7114.25], [7113.75, 7121.25, 7110.5, 7120.0], [7120.0, 7160.0, 7120.0, 7155.75], [7155.25, 7183.75, 7152.25, 7181.5], [7181.5, 7202.75, 7174.25, 7200.0], [7200.25, 7201.25, 7188.25, 7193.0], [7193.0, 7197.75, 7184.75, 7197.0], [7197.25, 7203.25, 7193.5, 7195.75], [7195.75, 7212.25, 7193.0, 7211.5], [7211.75, 7221.25, 7208.0, 7218.5], [7218.5, 7227.0, 7218.5, 7222.5], [7223.5, 7223.5, 7223.5, 7223.5]],"NDX":[[26740.23, 26903.45, 26715.66, 26894.5], [26894.64, 27021.5, 26884.98, 27008.22], [27003.34, 27105.03, 26965.52, 27101.64], [27097.78, 27097.78, 27033.86, 27042.85], [27050.45, 27060.4, 27002.3, 27060.4], [27064.54, 27102.69, 27055.79, 27066.18], [27066.43, 27150.43, 27061.69, 27150.43], [27151.83, 27196.43, 27135.52, 27194.33], [27202.46, 27216.44, 27192.54, 27200.51], [27204.86, 27204.86, 27204.86, 27204.86]],"USO":[[135.84, 136.12, 135.68, 136.0], [135.98, 136.08, 135.63, 135.71], [135.7, 135.92, 135.58, 135.91], [135.94, 135.95, 135.36, 135.77], [135.8, 136.06, 135.74, 136.01], [135.98, 136.14, 135.94, 136.02], [136.14, 136.55, 136.11, 136.54], [136.44, 136.56, 136.23, 136.43], [136.62, 137.35, 136.61, 137.3], [137.37, 137.37, 137.37, 137.37]],"GLD":[[335.74, 336.58, 335.52, 336.43], [336.41, 336.62, 335.83, 335.88], [335.88, 336.42, 335.23, 336.34], [336.36, 336.71, 335.73, 336.14], [336.11, 336.34, 335.81, 336.16], [336.14, 336.78, 335.88, 336.21], [336.2, 336.49, 336.0, 336.47], [336.47, 336.97, 336.3, 336.54], [336.54, 336.83, 336.44, 336.77], [336.8, 336.8, 336.8, 336.8]],"QQQ":[[650.73, 654.99, 650.19, 654.74], [654.71, 657.96, 654.54, 657.52], [657.49, 660.0, 656.44, 659.81], [659.79, 659.93, 658.14, 658.61], [658.63, 659.05, 657.34, 658.99], [658.97, 659.97, 658.7, 659.08], [659.08, 661.19, 658.81, 661.11], [661.11, 662.25, 660.62, 662.2], [662.22, 662.8, 662.05, 662.3], [662.49, 662.49, 662.49, 662.49]],"SPY":[[704.91, 708.74, 704.86, 708.32], [708.3, 711.03, 707.98, 710.82], [710.85, 712.86, 710.11, 712.6], [712.6, 712.71, 711.46, 711.9], [711.9, 712.38, 711.11, 712.32], [712.3, 712.9, 712.0, 712.19], [712.22, 713.81, 711.94, 713.76], [713.78, 714.72, 713.4, 714.45], [714.46, 715.23, 714.46, 714.8], [714.9, 714.9, 714.9, 714.9]],"MARA":[[4.6, 4.83, 4.59, 4.8], [4.8, 4.92, 4.77, 4.89], [4.89, 4.94, 4.86, 4.93], [4.93, 4.93, 4.82, 4.84], [4.84, 4.87, 4.8, 4.86], [4.86, 4.89, 4.82, 4.84], [4.84, 4.85, 4.8, 4.81], [4.81, 4.82, 4.78, 4.81], [4.8, 4.81, 4.77, 4.79], [4.79, 4.79, 4.79, 4.79]],"CVX":[[195.21, 195.63, 194.45, 195.28], [195.26, 196.28, 195.24, 195.26], [195.25, 195.99, 195.07, 195.97], [195.95, 196.79, 195.88, 196.77], [196.78, 196.88, 196.55, 196.88], [196.86, 196.96, 196.3, 196.53], [196.53, 196.81, 196.43, 196.68], [196.65, 196.65, 196.07, 196.17], [196.16, 196.56, 196.11, 196.48], [196.56, 196.56, 196.56, 196.56]],"SLB":[[42.22, 42.83, 42.18, 42.76], [42.75, 42.99, 42.72, 42.85], [42.86, 43.22, 42.79, 43.2], [43.19, 43.26, 42.99, 43.13], [43.13, 43.22, 43.04, 43.13], [43.14, 43.19, 42.97, 42.98], [42.99, 43.06, 42.88, 42.99], [42.98, 43.12, 42.97, 43.09], [43.1, 43.3, 43.1, 43.25], [43.28, 43.28, 43.28, 43.28]],"NU":[[12.43, 12.52, 12.39, 12.44], [12.44, 12.68, 12.43, 12.67], [12.66, 12.8, 12.62, 12.79], [12.78, 12.8, 12.67, 12.7], [12.7, 12.75, 12.69, 12.73], [12.73, 12.76, 12.69, 12.73], [12.73, 12.73, 12.69, 12.71], [12.72, 12.73, 12.7, 12.73], [12.73, 12.76, 12.73, 12.74], [12.74, 12.74, 12.74, 12.74]]};
       var WC_META = {
-        NAS100: { label: "NAS100 · 15M", src: "Source: Yahoo Finance (NQ=F) 15m candles · snapshot baked Thu Dec 17, 2026, 11:21 AM ET · playback animation, not a live feed", dec: 2 },
-        XAUUSD: { label: "XAU/USD · 15M", src: "Source: Yahoo Finance (GC=F) 15m candles · snapshot baked Thu Dec 17, 2026, 11:21 AM ET · playback animation, not a live feed", dec: 2 },
-        BTCUSD: { label: "BTC/USD · 15M", src: "Source: Binance klines (BTCUSDT) 15m · snapshot baked Thu Dec 17, 2026, 11:21 AM ET · playback animation; live BTC price polls in Feeds", dec: 2 }
-      };
+  "NAS100": {
+    "label": "NAS100 \u00b7 15M",
+    "short": "NAS100",
+    "src": "Source: Yahoo Finance (NQ=F) 15m candles \u00b7 snapshot baked Thu Dec 17, 2026, 11:40 AM ET \u00b7 playback animation, not a live feed",
+    "dec": 2,
+    "chg": 3.72,
+    "live": false
+  },
+  "XAUUSD": {
+    "label": "XAU/USD \u00b7 GOLD \u00b7 15M",
+    "short": "XAU/USD",
+    "src": "Source: Yahoo Finance (GC=F) 15m candles \u00b7 snapshot baked Thu Dec 17, 2026, 11:40 AM ET \u00b7 playback animation, not a live feed",
+    "dec": 2,
+    "chg": 1.51,
+    "live": false
+  },
+  "BTCUSD": {
+    "label": "BTC/USD \u00b7 15M",
+    "short": "BTC/USD",
+    "src": "Source: Binance klines (BTCUSDT) 15m candles \u00b7 snapshot baked Thu Dec 17, 2026, 11:40 AM ET \u00b7 playback animation; live BTC/USD price polls Binance every ~30s while this page is open",
+    "dec": 2,
+    "chg": 7.01,
+    "live": true
+  },
+  "ETHUSD": {
+    "label": "ETH/USD \u00b7 15M",
+    "short": "ETH/USD",
+    "src": "Source: Binance klines (ETHUSDT) 15m candles \u00b7 snapshot baked Thu Dec 17, 2026, 11:40 AM ET \u00b7 playback animation; live ETH/USD price polls Binance every ~30s while this page is open",
+    "dec": 2,
+    "chg": 12.13,
+    "live": true
+  },
+  "USOIL": {
+    "label": "WTI CRUDE \u00b7 USOIL \u00b7 15M",
+    "short": "WTI",
+    "src": "Source: Yahoo Finance (CL=F) 15m candles \u00b7 snapshot baked Thu Dec 17, 2026, 11:40 AM ET \u00b7 playback animation, not a live feed",
+    "dec": 2,
+    "chg": 3.87,
+    "live": false
+  },
+  "UKOIL": {
+    "label": "BRENT \u00b7 UKOIL \u00b7 15M",
+    "short": "BRENT",
+    "src": "Source: Yahoo Finance (BZ=F) 15m candles \u00b7 snapshot baked Thu Dec 17, 2026, 11:40 AM ET \u00b7 playback animation, not a live feed",
+    "dec": 2,
+    "chg": 3.19,
+    "live": false
+  },
+  "MNQ": {
+    "label": "/MNQ \u00b7 MICRO NAS100 \u00b7 15M",
+    "short": "/MNQ",
+    "src": "Source: Yahoo Finance (MNQ=F) 15m candles \u00b7 snapshot baked Thu Dec 17, 2026, 11:40 AM ET \u00b7 playback animation, not a live feed",
+    "dec": 2,
+    "chg": 3.71,
+    "live": false
+  },
+  "MCL": {
+    "label": "/MCL \u00b7 MICRO CRUDE \u00b7 15M",
+    "short": "/MCL",
+    "src": "Source: Yahoo Finance (MCL=F) 15m candles \u00b7 snapshot baked Thu Dec 17, 2026, 11:40 AM ET \u00b7 playback animation, not a live feed",
+    "dec": 2,
+    "chg": 3.87,
+    "live": false
+  },
+  "MGC": {
+    "label": "/MGC \u00b7 MICRO GOLD \u00b7 15M",
+    "short": "/MGC",
+    "src": "Source: Yahoo Finance (MGC=F) 15m candles \u00b7 snapshot baked Thu Dec 17, 2026, 11:40 AM ET \u00b7 playback animation, not a live feed",
+    "dec": 2,
+    "chg": 1.51,
+    "live": false
+  },
+  "MES": {
+    "label": "/MES \u00b7 MICRO S&P 500 \u00b7 15M",
+    "short": "/MES",
+    "src": "Source: Yahoo Finance (MES=F) 15m candles \u00b7 snapshot baked Thu Dec 17, 2026, 11:40 AM ET \u00b7 playback animation, not a live feed",
+    "dec": 2,
+    "chg": 2.71,
+    "live": false
+  },
+  "NDX": {
+    "label": "NDX \u00b7 NASDAQ-100 \u00b7 15M",
+    "short": "NDX",
+    "src": "Source: Yahoo Finance (^NDX) 15m candles \u00b7 snapshot baked Thu Dec 17, 2026, 11:40 AM ET \u00b7 playback animation, not a live feed",
+    "dec": 2,
+    "chg": 3.63,
+    "live": false
+  },
+  "USO": {
+    "label": "USO \u00b7 US OIL FUND \u00b7 15M",
+    "short": "USO",
+    "src": "Source: Yahoo Finance (USO) 15m candles \u00b7 snapshot baked Thu Dec 17, 2026, 11:40 AM ET \u00b7 playback animation, not a live feed",
+    "dec": 2,
+    "chg": 3.8,
+    "live": false
+  },
+  "GLD": {
+    "label": "GLD \u00b7 SPDR GOLD \u00b7 15M",
+    "short": "GLD",
+    "src": "Source: Yahoo Finance (GLD) 15m candles \u00b7 snapshot baked Thu Dec 17, 2026, 11:40 AM ET \u00b7 playback animation, not a live feed",
+    "dec": 2,
+    "chg": 0.51,
+    "live": false
+  },
+  "QQQ": {
+    "label": "QQQ \u00b7 INVESCO QQQ \u00b7 15M",
+    "short": "QQQ",
+    "src": "Source: Yahoo Finance (QQQ) 15m candles \u00b7 snapshot baked Thu Dec 17, 2026, 11:40 AM ET \u00b7 playback animation, not a live feed",
+    "dec": 2,
+    "chg": 3.69,
+    "live": false
+  },
+  "SPY": {
+    "label": "SPY \u00b7 SPDR S&P 500 \u00b7 15M",
+    "short": "SPY",
+    "src": "Source: Yahoo Finance (SPY) 15m candles \u00b7 snapshot baked Thu Dec 17, 2026, 11:40 AM ET \u00b7 playback animation, not a live feed",
+    "dec": 2,
+    "chg": 2.69,
+    "live": false
+  },
+  "MARA": {
+    "label": "MARA \u00b7 MARA HOLDINGS \u00b7 15M",
+    "short": "MARA",
+    "src": "Source: Yahoo Finance (MARA) 15m candles \u00b7 snapshot baked Thu Dec 17, 2026, 11:40 AM ET \u00b7 playback animation, not a live feed",
+    "dec": 2,
+    "chg": 10.11,
+    "live": false
+  },
+  "CVX": {
+    "label": "CVX \u00b7 CHEVRON \u00b7 15M",
+    "short": "CVX",
+    "src": "Source: Yahoo Finance (CVX) 15m candles \u00b7 snapshot baked Thu Dec 17, 2026, 11:40 AM ET \u00b7 playback animation, not a live feed",
+    "dec": 2,
+    "chg": 1.94,
+    "live": false
+  },
+  "SLB": {
+    "label": "SLB \u00b7 SLB LTD \u00b7 15M",
+    "short": "SLB",
+    "src": "Source: Yahoo Finance (SLB) 15m candles \u00b7 snapshot baked Thu Dec 17, 2026, 11:40 AM ET \u00b7 playback animation, not a live feed",
+    "dec": 2,
+    "chg": 3.29,
+    "live": false
+  },
+  "NU": {
+    "label": "NU \u00b7 NU HOLDINGS \u00b7 15M",
+    "short": "NU",
+    "src": "Source: Yahoo Finance (NU) 15m candles \u00b7 snapshot baked Thu Dec 17, 2026, 11:40 AM ET \u00b7 playback animation, not a live feed",
+    "dec": 2,
+    "chg": 3.41,
+    "live": false
+  }
+};
 
       function fmt(n, dec) {
         return n.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
@@ -632,19 +847,19 @@
       /* ---------- ticker tape ---------- */
       var TAPE_ITEMS = [
         ["NAS100 A+", "PF 2.38 VENUE-TRUE", "+"],
-        ["/MNQ", "27,388.50 ▲ +4.37%", "+"],
-        ["/MES", "7,204.00 ▲ +3.34%", "+"],
-        ["/MGC", "3,691.20 ▲ +2.07%", "+"],
-        ["/MCL", "80.75 ▲ +3.15%", "+"],
-        ["NDX", "27,153.36 ▲ +3.43%", "+"],
-        ["QQQ", "$661.21 ▲ +3.47%", "+"],
-        ["SPY", "$714.05 ▲ +2.56%", "+"],
-        ["MARA", "$4.80 ▲ +10.35%", "+"],
-        ["GLD", "$336.76 ▲ +0.50%", "+"],
-        ["USO", "$136.45 ▲ +3.13%", "+"],
-        ["CVX", "196.45 ▲ +1.90%", "+"],
-        ["SLB", "42.97 ▲ +2.58%", "+"],
-        ["NU", "12.72 ▲ +3.21%", "+"]
+        ["/MNQ", "27,505.25 ▲ +3.71%", "+"],
+        ["/MES", "7,223.50 ▲ +2.71%", "+"],
+        ["/MGC", "3,693.80 ▲ +1.51%", "+"],
+        ["/MCL", "80.96 ▲ +3.87%", "+"],
+        ["NDX", "27,204.86 ▲ +3.63%", "+"],
+        ["QQQ", "$662.49 ▲ +3.69%", "+"],
+        ["SPY", "$714.90 ▲ +2.69%", "+"],
+        ["MARA", "$4.79 ▲ +10.11%", "+"],
+        ["GLD", "$336.80 ▲ +0.51%", "+"],
+        ["USO", "$137.37 ▲ +3.80%", "+"],
+        ["CVX", "196.56 ▲ +1.94%", "+"],
+        ["SLB", "43.28 ▲ +3.29%", "+"],
+        ["NU", "12.74 ▲ +3.41%", "+"]
       ];
       function tapeHTML() {
         var h = "";
@@ -674,6 +889,7 @@
               var key = row.symbol === "BTCUSDT" ? "btc" : "eth";
               document.querySelectorAll("[data-" + key + "-price]").forEach(function (el) { el.textContent = fmt(px, 2); });
               document.querySelectorAll("[data-" + key + "-chg]").forEach(function (el) { setChg(el, pc); });
+              LIVE_PX[row.symbol === "BTCUSDT" ? "BTCUSD" : "ETHUSD"] = px;
             });
             var t = etNow();
             var pad = function (x) { return (x < 10 ? "0" : "") + x; };
@@ -686,6 +902,10 @@
             if (fl2) fl2.textContent = "Binance · live";
             var pill = document.querySelector("[data-live-pill]");
             if (pill) { pill.textContent = "Live"; pill.className = "pill good"; }
+            if (WC_META[wc.sym] && WC_META[wc.sym].live) {
+              var mp = document.getElementById("wcMode");
+              if (mp) { mp.textContent = "Live · Binance poll"; mp.className = "pill good"; }
+            }
           })
           .catch(function () { /* keep baked snapshot + its label */ });
       }
@@ -693,6 +913,7 @@
       setInterval(pollBinance, 30000);
 
       /* ---------- wall chart ---------- */
+      var LIVE_PX = {};
       var wc = { sym: "NAS100", reveal: REDUCED ? 1e9 : 12, flick: 0 };
       var wcCanvas = document.getElementById("wallCanvas");
       var wcCtx = wcCanvas.getContext("2d");
@@ -702,7 +923,7 @@
         var W = wcCanvas.width, H = wcCanvas.height;
         var n = Math.min(data.length, Math.floor(wc.reveal));
         if (n < 2) n = 2;
-        var view = data.slice(data.length - Math.min(data.length, 64), data.length - Math.min(data.length, 64) + n);
+        var view = data.slice(0, Math.max(2, Math.min(data.length, n)));
         if (view.length < 2) view = data.slice(-2);
         var hi = -Infinity, lo = Infinity;
         view.forEach(function (c) { hi = Math.max(hi, c[1]); lo = Math.min(lo, c[2]); });
@@ -710,7 +931,7 @@
         hi += padV; lo -= padV;
         var plotH = H - 18, plotW = W - 74;
         var x0 = 6, y0 = 6;
-        var bw = plotW / 64;
+        var bw = plotW / Math.max(view.length, 1);
         wcCtx.clearRect(0, 0, W, H);
         wcCtx.strokeStyle = "rgba(120,144,255,.14)";
         wcCtx.fillStyle = "rgba(184,201,221,.85)";
@@ -737,10 +958,16 @@
           wcCtx.fillRect(cx - bw * 0.32, top, bw * 0.64, hgt);
         });
         var last = view[view.length - 1];
-        var shown = last[3] + wc.flick;
+        var shown = (LIVE_PX[wc.sym] != null ? LIVE_PX[wc.sym] : last[3] + wc.flick);
         var lp = document.getElementById("wcLast");
         lp.textContent = fmt(shown, WC_META[wc.sym].dec);
         lp.style.color = last[3] >= last[0] ? "#4ade80" : "#fca5a5";
+        var cgEl = document.getElementById("wcChg");
+        var chgV = WC_META[wc.sym].chg;
+        if (cgEl && chgV != null) {
+          cgEl.textContent = (chgV >= 0 ? "▲ +" : "▼ ") + chgV.toFixed(2) + "% today";
+          cgEl.className = "chg " + (chgV >= 0 ? "pos" : "neg");
+        }
         document.getElementById("wcRange").textContent = "Session range " + fmt(lo + padV, WC_META[wc.sym].dec) + " – " + fmt(hi - padV, WC_META[wc.sym].dec);
       }
       function wcStep() {
@@ -751,17 +978,41 @@
         wc.flick = (Math.random() - 0.5) * (last[3] * 0.0006);
         drawWall();
       }
-      document.querySelectorAll("[data-wc]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          document.querySelectorAll("[data-wc]").forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
-          btn.setAttribute("aria-pressed", "true");
-          wc.sym = btn.getAttribute("data-wc");
-          wc.reveal = REDUCED ? 1e9 : 12;
-          wc.flick = 0;
-          document.getElementById("wcSym").textContent = WC_META[wc.sym].label;
-          document.getElementById("wcSrc").textContent = WC_META[wc.sym].src;
-          drawWall();
+      var WC_ORDER = ["NAS100", "XAUUSD", "BTCUSD", "ETHUSD", "USOIL", "UKOIL", "MNQ", "MCL", "MGC", "MES", "NDX", "USO", "GLD", "QQQ", "SPY", "MARA", "CVX", "SLB", "NU"];
+      var wcStrip = document.getElementById("wcStrip");
+      WC_ORDER.forEach(function (k) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = WC_META[k].short;
+        b.setAttribute("data-wcsym", k);
+        b.setAttribute("aria-pressed", k === wc.sym ? "true" : "false");
+        b.addEventListener("click", function () { setWC(k); });
+        wcStrip.appendChild(b);
+      });
+      function setWC(k) {
+        wc.sym = k;
+        wc.reveal = REDUCED ? 1e9 : 12;
+        wc.flick = 0;
+        document.querySelectorAll("[data-wcsym]").forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-wcsym") === k ? "true" : "false");
         });
+        var act = wcStrip.querySelector('[data-wcsym="' + k + '"]');
+        if (act && act.scrollIntoView) act.scrollIntoView({ block: "nearest", inline: "center" });
+        document.getElementById("wcSym").textContent = WC_META[k].label;
+        document.getElementById("wcSrc").textContent = WC_META[k].src;
+        var pill = document.getElementById("wcMode");
+        if (WC_META[k].live && LIVE_PX[k] != null) { pill.textContent = "Live · Binance poll"; pill.className = "pill good"; }
+        else if (WC_META[k].live) { pill.textContent = "Snapshot · live poll pending"; pill.className = "pill info"; }
+        else { pill.textContent = "Snapshot playback"; pill.className = "pill info"; }
+        drawWall();
+      }
+      document.getElementById("wcPrev").addEventListener("click", function () {
+        var i2 = WC_ORDER.indexOf(wc.sym);
+        setWC(WC_ORDER[(i2 - 1 + WC_ORDER.length) % WC_ORDER.length]);
+      });
+      document.getElementById("wcNext").addEventListener("click", function () {
+        var i2 = WC_ORDER.indexOf(wc.sym);
+        setWC(WC_ORDER[(i2 + 1) % WC_ORDER.length]);
       });
       drawWall();
       if (!REDUCED) setInterval(wcStep, 420);
@@ -819,6 +1070,112 @@
         el.addEventListener("click", function () { showDesk(el.getAttribute("data-desk")); });
       });
       showDesk("chief");
+      /* ---------- floor life: standing bots, SOCIAL gauge, courier comms ---------- */
+      if (!REDUCED) {
+        var allBots = document.querySelectorAll(".desk[data-desk] .bot");
+        setInterval(function () {
+          var b = allBots[Math.floor(Math.random() * allBots.length)];
+          if (!b) return;
+          b.classList.add("standing");
+          setTimeout(function () { b.classList.remove("standing"); }, 2300);
+        }, 6500);
+      }
+      var socNeedle = document.getElementById("socNeedle");
+      if (socNeedle && !REDUCED) {
+        var gPhase = 0;
+        setInterval(function () {
+          gPhase += 0.35;
+          var burst = Math.sin(gPhase * 0.23) > 0.86 ? 34 : 0; /* an item finishes processing */
+          var ang = -30 + Math.sin(gPhase) * 26 + Math.sin(gPhase * 0.37) * 14 + burst;
+          ang = Math.max(-78, Math.min(78, ang));
+          socNeedle.style.transform = "rotate(" + ang + "deg)";
+        }, 700);
+      }
+      var DESK_COLORS = {
+        scan: ["#f87171", "#b91c1c"], vet: ["#fbcfe8", "#db2777"], chief: ["#e2e8f0", "#475569"],
+        fills: ["#fde68a", "#d97706"], size: ["#bfdbfe", "#2563eb"], social: ["#bbf7d0", "#16a34a"],
+        risk: ["#fcd34d", "#92400e"], crawler: ["#ddd6fe", "#7c3aed"]
+      };
+      var ROUTES = [
+        { from: "scan", to: "chief", tag: "SCAN → CHIEF · DELIVERY",
+          msg: "Dec 17 shadow session: no signal logged in the entry window — session stands as MISSED, not certified. Nothing reconstructed." },
+        { from: "social", to: "chief", tag: "SOCIAL → CHIEF · SENTIMENT BRIEF",
+          msg: "Watches: Canton map · BRICS counter-thesis · Argentina FX · deep search. No trigger-grade items — context only." },
+        { from: "vet", to: "chief", tag: "VET → CHIEF · REGISTRY",
+          msg: "Registry: 1 stream admitted (Setup A+ + extension), 7 excluded on evidence. No new proposals." },
+        { from: "risk", to: "chief", tag: "RISK → CHIEF · GOVERNOR",
+          msg: "Governor check: max open risk 2.0% — within limits. Kill switch −5% armed. Caps holding." },
+        { from: "chief", to: "risk", tag: "CHIEF → RISK · DISPATCH",
+          msg: "Re-check caps on every admitted stream and confirm the gate light green.", dispatch: true }
+      ];
+      var courier = document.getElementById("courier");
+      var bubble = document.getElementById("commsBubble");
+      function deskPt(key) {
+        var el = document.querySelector('.desk[data-desk="' + key + '"]');
+        var fr = floorBox.getBoundingClientRect();
+        var r = el.getBoundingClientRect();
+        return { x: r.left - fr.left + r.width / 2, yBot: r.bottom - fr.top, yTop: r.top - fr.top, el: el };
+      }
+      function travel(x1, y1, x2, y2, walkY) {
+        var d1 = Math.abs(walkY - y1), d2 = Math.abs(x2 - x1), d3 = Math.abs(walkY - y2);
+        var tot = Math.max(d1 + d2 + d3, 1);
+        var dur = Math.min(4200, Math.max(1500, tot * 5.0));
+        var f1 = Math.min(0.98, d1 / tot), f2 = Math.min(0.99, Math.max(f1 + 0.01, (d1 + d2) / tot));
+        var frames = [
+          { transform: "translate(" + (x1 - 11) + "px," + (y1 - 30) + "px)", offset: 0 },
+          { transform: "translate(" + (x1 - 11) + "px," + (walkY - 30) + "px)", offset: Math.max(f1, 0.001) },
+          { transform: "translate(" + (x2 - 11) + "px," + (walkY - 30) + "px)", offset: f2 },
+          { transform: "translate(" + (x2 - 11) + "px," + (y2 - 30) + "px)", offset: 1 }
+        ];
+        var anim = courier.animate(frames, { duration: dur, easing: "linear", fill: "forwards" });
+        return anim.finished.catch(function () {});
+      }
+      function showBubble(pt, route) {
+        bubble.innerHTML = '<span class="bfrom">' + route.tag + "</span>" + route.msg;
+        var fw = floorBox.clientWidth;
+        var bx = Math.max(8, Math.min(pt.x - 24, fw - 256));
+        var by = Math.max(6, pt.yTop - 84);
+        bubble.style.left = bx + "px";
+        bubble.style.top = by + "px";
+        bubble.classList.add("show");
+      }
+      function runRoute(i) {
+        var route = ROUTES[i % ROUTES.length];
+        var cols = DESK_COLORS[route.from];
+        courier.querySelector(".chead").style.background = cols[0];
+        courier.querySelector(".cbody").style.background = cols[1];
+        var a = deskPt(route.from), b = deskPt(route.to);
+        var walkY = Math.max(a.yBot, b.yBot) + 34;
+        courier.style.opacity = "1";
+        courier.style.transform = "translate(" + (a.x - 11) + "px," + (a.yBot - 28) + "px)";
+        courier.classList.add("walk");
+        travel(a.x, a.yBot + 2, b.x, b.yBot + 2, walkY).then(function () {
+          courier.classList.remove("walk");
+          showBubble(b, route);
+          var targetBot = b.el.querySelector(".bot");
+          if (route.to === "chief" && targetBot) {
+            targetBot.classList.add("reviewing");
+            var st = document.getElementById("chiefStamp");
+            if (st) { st.classList.remove("pop"); void st.offsetWidth; st.classList.add("pop"); }
+          }
+          if (route.dispatch) {
+            var gl = document.getElementById("riskLight");
+            if (gl) { gl.classList.add("amber"); setTimeout(function () { gl.classList.remove("amber"); }, 1600); }
+          }
+          setTimeout(function () {
+            bubble.classList.remove("show");
+            if (targetBot) targetBot.classList.remove("reviewing");
+            courier.classList.add("walk");
+            travel(b.x, b.yBot + 2, a.x, a.yBot + 2, walkY).then(function () {
+              courier.classList.remove("walk");
+              courier.style.opacity = "0";
+              setTimeout(function () { runRoute(i + 1); }, 2400 + Math.random() * 2000);
+            });
+          }, 3100);
+        });
+      }
+      if (courier && !REDUCED) setTimeout(function () { runRoute(0); }, 2000);
+
     </script>
   </body>
 </html>
